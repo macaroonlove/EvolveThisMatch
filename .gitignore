@@ -61,3 +61,8 @@ sysinfo.txt
 # Crashlytics generated file
 crashlytics-build.properties
 
+
+# Asset Inventory (editor tool, not part of the game)
+/Assets/AssetInventory/
+/Assets/AssetInventory.meta
+
