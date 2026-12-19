@@ -42,6 +42,7 @@ namespace EvolveThisMatch.Lobby
             _skillDescription.text = template.description;
 
             _icon.sprite = template.sprite;
+            _icon.gameObject.SetActive(template.sprite != null);
 
             if (template is ActiveSkillTemplate activeSkillTemplate)
             {

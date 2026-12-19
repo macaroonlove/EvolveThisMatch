@@ -89,10 +89,15 @@ namespace EvolveThisMatch.Core
         #endregion
 
         #region 승격 제한 업그레이드
-        public void PrepareUpgradeLimit(int token)
+        public int PrepareUpgradeLimit()
         {
+            // 외부에서 메서드에 직접 접근할 경우를 대비하여 단발성 토큰 부여
+            int token = UnityEngine.Random.Range(int.MinValue, int.MaxValue);
+
             _antiCheatToken = token;
             _antiCheatFrame = Time.frameCount;
+
+            return token;
         }
 
         /// <returns>-1: 비정상적인 접근 | 0: 실패 | 1: 성공 | 2: 대성공 | 3: 승화 | 4: 초월</returns>
@@ -104,7 +109,7 @@ namespace EvolveThisMatch.Core
             var newLimit = limit.agentLimitData.GetUpgradeLimitResult();
             if (newLimit == null) return 0;
 
-            int result = newLimit.rarity - limit.rarity;
+            int result = limit.rarity - newLimit.rarity;
             limit = newLimit;
             _antiCheatToken = 0;
 

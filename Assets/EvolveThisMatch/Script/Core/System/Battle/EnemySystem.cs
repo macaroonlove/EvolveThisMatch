@@ -806,56 +806,12 @@ namespace EvolveThisMatch.Core
         #endregion
 
         /// <summary>
-        /// 범위 내에서
-        /// 1. 성벽(x=0)에 가장 가까운 적
-        /// 2. 그중에서 unitPos와 가장 가까운 적
+        /// 범위 내 
+        /// 1. 공격이 가능한 적
+        /// 2. 성벽에 가까운 적
+        /// 3. 가장 가까운 적
         /// 을 반환
         /// </summary>
-        //internal EnemyUnit GetNearestEnemy(Vector2 unitPos, float radius)
-        //{
-        //    EnemyUnit enemyUnit = null;
-        //    radius *= radius;
-        //    float minWallDistance = Mathf.Infinity;
-        //    float minUnitDistance = Mathf.Infinity;
-
-        //    foreach (EnemyUnit enemy in _enemies)
-        //    {
-        //        if (enemy != null && enemy.isActiveAndEnabled)
-        //        {
-        //            Vector2 enemyPos = enemy.cellPos;
-
-        //            // 이동할 수 있는 범위를 넘어선 위치에 있는 적은 무시
-        //            if (enemyPos.x > 6f) continue;
-
-        //            float unitDistance = (enemyPos - unitPos).sqrMagnitude;
-
-        //            // 적이 범위 내에 존재하는지 확인
-        //            if (unitDistance > radius) continue;
-
-        //            float wallDistance = Mathf.Abs(enemyPos.x);
-
-        //            // 성벽에 가장 가까운 적을 체크
-        //            if (wallDistance < minWallDistance)
-        //            {
-        //                enemyUnit = enemy;
-        //                minWallDistance = wallDistance;
-        //                minUnitDistance = unitDistance;
-        //            }
-        //            // 적과 성벽 사이의 거리가 비슷하다면, unitPos와 가장 가까운 적
-        //            else if (Mathf.Approximately(wallDistance, minUnitDistance))
-        //            {
-        //                if (unitDistance < minUnitDistance)
-        //                {
-        //                    enemyUnit = enemy;
-        //                    minUnitDistance = unitDistance;
-        //                }
-        //            }
-        //        }
-        //    }
-
-        //    return enemyUnit;
-        //}
-
         internal EnemyUnit GetNearestEnemy(Vector2 unitPos, float radius, float attackRange)
         {
             EnemyUnit bestInAttackRange = null;

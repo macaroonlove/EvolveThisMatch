@@ -38,7 +38,6 @@ namespace EvolveThisMatch.Core
             return BattleManager.Instance.GetSubSystem<ElementalSystem>().GetLevel(_elementalType);
         }
 
-#if UNITY_EDITOR
         [SerializeField] private int _previewElementalLevel = 1;
 
         public int GetPreviewValue(int value)
@@ -53,6 +52,7 @@ namespace EvolveThisMatch.Core
             return value * multiplier;
         }
 
+#if UNITY_EDITOR
         public void ForceDisable() => _enabled = false;
         public int GetHeight() => 20 * GetNumberRows() + (_enabled ? 4 : 0);
         public int GetNumRows() => GetNumberRows() + (_enabled ? 1 : 0);

@@ -68,6 +68,8 @@ namespace EvolveThisMatch.Lobby
 
         public void Hide()
         {
+            ClearSpawn();
+
             SaveManager.Instance.agentData.VerifyTalents(() =>
             {
                 _view.Clear();

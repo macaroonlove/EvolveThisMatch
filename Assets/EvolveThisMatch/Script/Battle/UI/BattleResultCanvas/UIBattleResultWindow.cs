@@ -3,6 +3,7 @@ using FrameWork.Loading;
 using FrameWork.UIBinding;
 using TMPro;
 using UnityEngine;
+using FrameWork.Service;
 
 namespace EvolveThisMatch.Battle
 {

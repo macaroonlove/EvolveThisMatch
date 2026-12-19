@@ -28,10 +28,7 @@ namespace EvolveThisMatch.Battle
 
             if (!_crystalSystem.PayCrystal(needCrystal)) return -3;
 
-            // 외부에서 메서드에 직접 접근할 경우를 대비하여 단발성 토큰 부여
-            int token = Random.Range(int.MinValue, int.MaxValue);
-            
-            data.PrepareUpgradeLimit(token);
+            var token = data.PrepareUpgradeLimit();
             return data.ApplyUpgradeLimit(token);
         }
     }

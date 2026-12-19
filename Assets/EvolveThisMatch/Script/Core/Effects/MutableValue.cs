@@ -65,7 +65,6 @@ namespace EvolveThisMatch.Core
             return scaleBase;
         }
 
-#if UNITY_EDITOR
         [SerializeField] private int _previewScaleBase = 2;
 
         public int GetPreviewValue(int value)
@@ -78,6 +77,7 @@ namespace EvolveThisMatch.Core
             return value + (_previewScaleBase * _scaleFactor);
         }
 
+#if UNITY_EDITOR
         public void ForceDisable() => _enabled = false;
         public int GetHeight() => 20 * GetNumberRows() + (_enabled ? 4 : 0) + (_scaleBase == EEffectScaleBase.Talent ? 20 : 0);
         public int GetNumRows() => GetNumberRows() + (_enabled ? 1 : 0) + (_scaleBase == EEffectScaleBase.Talent ? 1 : 0);

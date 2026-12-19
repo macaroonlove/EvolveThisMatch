@@ -98,5 +98,34 @@ namespace EvolveThisMatch.Core
             return _agentRarityLibrary.UpgradeProbabilityLevel();
         }
         #endregion
+
+#if UNITY_EDITOR
+        // TODO: 에디터용 임시코드 추후 삭제 예정
+        int timeScale;
+
+        private void Start()
+        {
+            timeScale = 1;
+            Time.timeScale = timeScale;
+        }
+
+        private void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.KeypadPlus))
+                SetScale(timeScale + 1);
+
+            if (Input.GetKeyDown(KeyCode.KeypadMinus))
+                SetScale(timeScale - 1);
+        }
+
+        private void SetScale(int scale)
+        {
+            timeScale = Mathf.Clamp(scale, 1, 10);
+            Time.timeScale = timeScale;
+            Time.fixedDeltaTime = 0.02f * timeScale;
+
+            Debug.Log($"[Dev] TimeScale x{timeScale}");
+        }
+#endif
     }
 }

@@ -512,6 +512,9 @@ namespace EvolveThisMatch.Core
                 // 공격 대상이 아니라면 타겟에 추가하지 않음
                 if (ally.GetAbility<HitAbility>().finalTargetOfAttack == false) continue;
 
+                // 배치되어있는 유닛은 타겟에 추가하지 않음
+                if (ally.GetAbility<DeployAbility>().isSortie) continue;
+
                 attackableAllies.Add(ally);
             }
 

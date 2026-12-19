@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: "\uC138\uACC4\uC11D"
   m_EditorClassIdentifier: 
   _value:
-    currentCryptoKey: 1722522550
-    hiddenValue: 1722522550
-    fakeValue: 0
+    currentCryptoKey: 1689024566
+    hiddenValue: 1688998265
+    fakeValue: 26959
     fakeValueActive: 1
     inited: 1
   _readOnly: 0

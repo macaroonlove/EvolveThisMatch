@@ -103,7 +103,7 @@ MonoBehaviour:
         _elementalType: {fileID: 11400000, guid: 4de51a13e3a546249bc22572b87bdd5c, type: 2}
         _previewElementalLevel: 1
       _applyType: 4
-      _amount: 50
+      _amount: 0.5
 --- !u!114 &3718583319418719731
 MonoBehaviour:
   m_ObjectHideFlags: 2

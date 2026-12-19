@@ -58,7 +58,6 @@ namespace EvolveThisMatch.Core
         }
         #endregion
 
-#if UNITY_EDITOR
         [SerializeField] protected int _previewScaleBase = 2;
 
         public virtual int GetPreviewValue(int value)
@@ -75,6 +74,7 @@ namespace EvolveThisMatch.Core
             return value;
         }
 
+#if UNITY_EDITOR
         public override int GetNumRows() => _mutableValue.GetNumRows() + _elementalValue.GetNumRows();
 
         public override void Draw(Rect rect)

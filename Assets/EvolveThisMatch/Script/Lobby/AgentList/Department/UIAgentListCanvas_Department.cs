@@ -13,19 +13,16 @@ namespace EvolveThisMatch.Lobby
 
         internal void Show(List<int> deployList)
         {
-            foreach (var deploy in deployList)
+            foreach (var item in _agentListItems)
             {
-                foreach (var item in _agentListItems)
+                // 이미 배치된 유닛이면 잠금
+                if (deployList.Contains(item.template.id))
                 {
-                    // 이미 배치된 유닛이면 잠금
-                    if (item.template.id == deploy)
-                    {
-                        item.Lock();
-                    }
-                    else
-                    {
-                        item.UnLock();
-                    }
+                    item.Lock();
+                }
+                else
+                {
+                    item.UnLock();
                 }
             }
         }

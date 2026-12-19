@@ -45,7 +45,7 @@ namespace EvolveThisMatch.Battle
         private void OnEnemyKilled(Unit unit)
         {
             if (_isEnd) return;
-
+            Debug.Log($"웨이브 종료? {_waveSystem.isWaveEnd}, 스폰 종료? {_waveSystem.isSpawnEnd}, 적이 존재하지 않는지? {_enemySystem.enemyCount == 0}");
             if (_waveSystem.isWaveEnd && _waveSystem.isSpawnEnd && _enemySystem.enemyCount == 0)
             {
                 EndBattle(true);

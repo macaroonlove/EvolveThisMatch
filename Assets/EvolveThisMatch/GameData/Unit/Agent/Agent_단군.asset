@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: "Agent_\uB2E8\uAD70"
   m_EditorClassIdentifier: 
   _id: 6
-  _rarity: {fileID: 11400000, guid: 3f5b5c01cbd48654eb24dcb18e2dad86, type: 2}
+  _rarity: {fileID: 11400000, guid: fb2889f4fd9e6884ebd857fff8efefe7, type: 2}
   _job: {fileID: 11400000, guid: 48c32fea8eb7a0e4192a3135cdc6515e, type: 2}
   _synergy:
   - {fileID: 11400000, guid: af97757279e3e9245934235a9d02c93a, type: 2}

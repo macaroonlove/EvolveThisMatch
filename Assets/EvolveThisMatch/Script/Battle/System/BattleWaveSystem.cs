@@ -44,8 +44,17 @@ namespace EvolveThisMatch.Battle
 
                 var currentWave = chapter.waves[currentWaveIndex];
 
+                bool isBossWave = currentWave.id % 10 == 0;
+
                 // 웨이브 시작
-                StartCoroutine(SpawnWave(currentWave));
+                if (isBossWave)
+                {
+                    StartCoroutine(SpawnBossWave(currentWave));
+                }
+                else
+                {
+                    StartCoroutine(SpawnWave(currentWave));
+                }
 
                 // 현재 웨이브 시간 알림
                 onWaveChanged?.Invoke(totalWaveIndex, currentWave.waveTime);
@@ -55,6 +64,31 @@ namespace EvolveThisMatch.Battle
 
                 currentWaveIndex++;
                 totalWaveIndex++;
+            }
+        }
+
+        protected IEnumerator SpawnBossWave(WaveTemplate wave)
+        {
+            isSpawnEnd = false;
+
+            // 연출 대기
+            yield return new WaitForSeconds(1.5f);
+
+            // 중앙 생성
+            Vector3 spawnPos = spawnPoint.position;
+            spawnPos.y = 3.15f;
+
+            var bossData = wave.GetEnemyData(EEnemyRarity.Boss);
+
+            _enemySpawnSystem.SpawnUnit(bossData, spawnPos);
+
+            isSpawnEnd = true;
+
+            Debug.Log($"보스 {_currentChapterIndex + 1} >= {waveCategory.chapters.Count}");
+            if (_currentChapterIndex + 1 >= waveCategory.chapters.Count)
+            {
+                Debug.Log("웨이브 종료");
+                isWaveEnd = true;
             }
         }
     }
