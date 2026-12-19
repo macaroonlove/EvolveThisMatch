@@ -1,6 +1,7 @@
 using UnityEditor;
 using UnityEngine;
 
+#if UNITY_EDITOR
 namespace FrameWork.Editor
 {
     [CustomPropertyDrawer(typeof(TileRangeAttribute))]
@@ -117,3 +118,4 @@ namespace FrameWork.Editor
         }
     }
 }
+#endif
