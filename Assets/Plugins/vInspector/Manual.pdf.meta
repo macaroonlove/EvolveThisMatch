@@ -5,3 +5,10 @@ DefaultImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 245000
+  packageName: vInspector
+  packageVersion: 1.2.32
+  assetPath: Assets/Plugins/vInspector/Manual.pdf
+  uploadId: 669916

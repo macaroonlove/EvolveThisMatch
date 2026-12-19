@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace SpriteShadersUltimate
 {
-    [AddComponentMenu("Sprite Shaders Ultimate/Utility/Shader Fader")]
+    [AddComponentMenu("Sprite Shaders Ultimate/Utility/Shader Fader SSU")]
     public class ShaderFaderSSU : MonoBehaviour
     {
         //Fading:

@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace SpriteShadersUltimate
 {
-    [AddComponentMenu("Sprite Shaders Ultimate/Utility/Material Instancer")]
+    [AddComponentMenu("Sprite Shaders Ultimate/Utility/Material Instancer SSU")]
     public class MaterialInstancerSSU : InstancerSSU
     {
         void Awake()

@@ -4,14 +4,15 @@ using UnityEngine;
 
 namespace SpriteShadersUltimate
 {
-    [AddComponentMenu("Sprite Shaders Ultimate/Utility/Unscaled Time")]
+    [AddComponentMenu("Sprite Shaders Ultimate/Utility/Unscaled Time SSU")]
+    [ExecuteAlways]
     public class UnscaledTimeSSU : MonoBehaviour
     {
         public bool dontDestroyOnLoad;
 
         void Awake()
         {
-            if(dontDestroyOnLoad)
+            if(dontDestroyOnLoad && Application.isPlaying)
             {
                 DontDestroyOnLoad(gameObject);
             }

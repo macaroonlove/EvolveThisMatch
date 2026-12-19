@@ -9,7 +9,7 @@ namespace SpriteShadersUltimate
     /// Attach this to sprite renderers or images with a sprite shaders ultimate material.
     /// Enable Sprite Sheet Fix and let this component update the Sprite Sheet Rect variable.
     /// </summary>
-    [AddComponentMenu("Sprite Shaders Ultimate/Utility/Sprite Sheet")]
+    [AddComponentMenu("Sprite Shaders Ultimate/Utility/Sprite Sheet SSU")]
     public class SpriteSheetSSU : MonoBehaviour
     {
         public bool updateChanges = false;
@@ -29,12 +29,15 @@ namespace SpriteShadersUltimate
             {
                 image.material = Instantiate<Material>(image.material);
             }
+        }
 
+        void Start()
+        {
             //Update Rect:
             UpdateSpriteRect();
 
             //Disable if updateChanges is disabled.
-            if(updateChanges == false)
+            if (updateChanges == false)
             {
                 enabled = false;
             }
@@ -63,17 +66,7 @@ namespace SpriteShadersUltimate
             {
                 if (spriteRenderer != null)
                 {
-                    if(spriteRenderer.HasPropertyBlock())
-                    {
-                        MaterialPropertyBlock mpb = new MaterialPropertyBlock();
-                        spriteRenderer.GetPropertyBlock(mpb);
-                        mpb.SetVector("_SpriteSheetRect", GetSheetVector(lastSprite));
-                        spriteRenderer.SetPropertyBlock(mpb);
-                    }
-                    else
-                    {
-                        spriteRenderer.material.SetVector("_SpriteSheetRect", GetSheetVector(lastSprite));
-                    }
+                    spriteRenderer.material.SetVector("_SpriteSheetRect", GetSheetVector(lastSprite));
                 }
                 else if (image != null)
                 {

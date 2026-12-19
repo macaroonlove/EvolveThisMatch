@@ -1,0 +1,14 @@
+apply plugin: 'com.android.library'
+
+android {
+    namespace "com.google.unity.ads.override"
+    compileSdk 34
+
+    defaultConfig {
+        minSdk 23
+    }
+}
+
+if (file('packaging_options.gradle').exists()) {
+    apply from: 'packaging_options.gradle'
+}

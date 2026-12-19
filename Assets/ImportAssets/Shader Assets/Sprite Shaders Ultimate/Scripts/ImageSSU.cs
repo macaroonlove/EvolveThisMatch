@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace SpriteShadersUltimate
 {
-    [AddComponentMenu("Sprite Shaders Ultimate/Utility/Image")]
+    [AddComponentMenu("Sprite Shaders Ultimate/Utility/Image SSU")]
     public class ImageSSU : InstancerSSU
     {
         //Updates material when RectTransform changes.

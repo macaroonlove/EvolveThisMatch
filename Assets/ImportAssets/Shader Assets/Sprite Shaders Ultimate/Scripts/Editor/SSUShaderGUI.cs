@@ -38,7 +38,8 @@ namespace SpriteShadersUltimate
         Dictionary<string, int> shaderDictionary;
         Shader lastShader;
         bool newCategory; //Used to avoid drawing lines at the beginning of a new category.
-        bool isDisabled; //Skip shaders.
+        bool isEffectHidden; // Is the effect disabled or collapsed
+        bool isEffectEnabled; // Is the effect enabled
         bool isHidden; //Used to skip hidden properties.
         bool skipGUI; //Skip GUI refresh after changing the shader.
         float shaderSpace; //Used to skip hidden properties.
@@ -57,6 +58,7 @@ namespace SpriteShadersUltimate
         static Material[] materials;
         bool wasWarned;
         bool requiresFullRectMesh, requiresSpriteSheetFix, requiresInstancing, requiresTiling;
+        HashSet<string> strippedTextureProperties = new HashSet<string>();
 
         public override void OnGUI(MaterialEditor materialEditor, MaterialProperty[] properties)
         {
@@ -71,7 +73,7 @@ namespace SpriteShadersUltimate
 
             //Properties:
             enabledShaders = new HashSet<string>();
-            isDisabled = false;
+            isEffectHidden = false;
             isHidden = false;
             EditorGUILayout.BeginVertical();
             for (int n = 0; n < properties.Length; n++)
@@ -104,16 +106,38 @@ namespace SpriteShadersUltimate
                 //Enable:
                 if (enableProperties.Contains(prop.name))
                 {
-                    isDisabled = DrawShaderToggle(materialEditor, prop);
+                    isEffectHidden = DrawShaderToggle(materialEditor, prop);
                     isHidden = false;
 
                     continue; //Dont display shader toggle twice.
                 }
                 else
                 {
-                    if (isDisabled)
+                    if (isEffectHidden)
                     {
-                        continue; //Skip disabled properties.
+                        // Strip textures
+                        if (isEffectEnabled == false && prop.propertyType == UnityEngine.Rendering.ShaderPropertyType.Texture)
+                        {
+                            // Cache as stripped texture property
+                            if (strippedTextureProperties.Contains(prop.name) == false)
+                            {
+                                strippedTextureProperties.Add(prop.name);
+                            }
+
+                            // Remove texture to reduce build size
+                            prop.textureValue = null;
+                        }
+
+                        continue; //Skip disabled properties
+                    }
+                    else
+                    {
+                        // Add stripped textures back
+                        if (prop.propertyType == UnityEngine.Rendering.ShaderPropertyType.Texture && prop.textureValue == null && strippedTextureProperties.Contains(prop.name))
+                        {
+                            prop.textureValue = defaultMaterial.GetTexture(prop.name);
+                            strippedTextureProperties.Remove(prop.name);
+                        }
                     }
                 }
 
@@ -299,11 +323,11 @@ namespace SpriteShadersUltimate
 
                 //Display:
                 EditorGUILayout.BeginHorizontal();
-                if (prop.type == MaterialProperty.PropType.Texture)
+                if (prop.propertyType == UnityEngine.Rendering.ShaderPropertyType.Texture)
                 {
                     prop.textureValue = (Texture)EditorGUILayout.ObjectField(displayContent, prop.textureValue, typeof(Texture), false, GUILayout.Height(50));
                 }
-                else if (prop.type == MaterialProperty.PropType.Vector)
+                else if (prop.propertyType == UnityEngine.Rendering.ShaderPropertyType.Vector)
                 {
                     if(prop.name == "_SpriteSheetRect")
                     {
@@ -314,7 +338,7 @@ namespace SpriteShadersUltimate
                         prop.vectorValue = EditorGUI.Vector2Field(PropertyLabel(displayContent), GUIContent.none, prop.vectorValue);
                     }
                 }
-                else if (prop.type == MaterialProperty.PropType.Range)
+                else if (prop.propertyType == UnityEngine.Rendering.ShaderPropertyType.Range)
                 {
                     bool isSlider = true;
                     if (prop.name == "_FadingFade" && Mathf.RoundToInt(shaderFading) == 4)
@@ -331,7 +355,7 @@ namespace SpriteShadersUltimate
                         prop.floatValue = EditorGUI.FloatField(GetPropertySize(prop, isKeyword), displayContent, prop.floatValue);
                     }
                 }
-                else if (prop.type == MaterialProperty.PropType.Color)
+                else if (prop.propertyType == UnityEngine.Rendering.ShaderPropertyType.Color)
                 {
                     EditorGUI.BeginChangeCheck();
                     EditorGUI.showMixedValue = prop.hasMixedValue;
@@ -400,6 +424,10 @@ namespace SpriteShadersUltimate
                 {
                     DisplayHint("- Fixes issues with <b>tiling</b> shaders.");
                     DisplayHint("- This is only required on <b>sprite sheets</b>.");
+                }
+                if (prop.name == "_ResizableTexture" && prop.floatValue > 0.5f)
+                {
+                    DisplayHint("- Fixes inconsistencies with some effects when the texture's <b>size</b> is changed.");
                 }
                 if (prop.name == "_PixelPerfectSpace" && prop.floatValue > 0.5f)
                 {
@@ -611,6 +639,7 @@ namespace SpriteShadersUltimate
                 alwaysHiddenProperties.Add("_texcoord");
                 alwaysHiddenProperties.Add("_EmissionColor");
                 alwaysHiddenProperties.Add("_AlphaCutoff");
+                alwaysHiddenProperties.Add("_UIVertexColorAlwaysGammaSpace");
 
                 linesAboveProperties = new HashSet<string>();
                 linesAboveProperties.Add("_MaskMap");
@@ -976,7 +1005,7 @@ namespace SpriteShadersUltimate
             DisplaySupportInformation();
             EditorGUILayout.EndVertical();
 
-            //Export Material Feature:
+            //Export Sprite Feature:
             GUI.color = new Color(0.9f, 0.7f, 1f, EditorGUIUtility.isProSkin ? 1f : 0.7f);
             EditorGUILayout.BeginVertical(GUI.skin.box);
             GUI.color = new Color(0.95f, 0.85f, 1, 1f);
@@ -1594,6 +1623,7 @@ namespace SpriteShadersUltimate
                 }
             }
 
+            isEffectEnabled = isEnabled;
             return !isEnabled || isCollapsed;
         }
 
@@ -1777,7 +1807,7 @@ namespace SpriteShadersUltimate
             resetButton.text = "R";
             resetButton.tooltip = "Resets this property.";
 
-            if (prop.type == MaterialProperty.PropType.Color)
+            if (prop.propertyType == UnityEngine.Rendering.ShaderPropertyType.Color)
             {
                 Color defaultValue = defaultMaterial.GetColor(prop.name);
 
@@ -1791,7 +1821,7 @@ namespace SpriteShadersUltimate
                     prop.colorValue = defaultValue;
                 }
             }
-            else if (prop.type == MaterialProperty.PropType.Vector)
+            else if (prop.propertyType == UnityEngine.Rendering.ShaderPropertyType.Vector)
             {
                 Vector4 defaultValue = defaultMaterial.GetVector(prop.name);
 
@@ -1805,7 +1835,7 @@ namespace SpriteShadersUltimate
                     prop.vectorValue = defaultValue;
                 }
             }
-            else if (prop.type == MaterialProperty.PropType.Float || prop.type == MaterialProperty.PropType.Range)
+            else if (prop.propertyType == UnityEngine.Rendering.ShaderPropertyType.Float || prop.propertyType == UnityEngine.Rendering.ShaderPropertyType.Range)
             {
                 float defaultValue = defaultMaterial.GetFloat(prop.name);
 
@@ -1819,7 +1849,7 @@ namespace SpriteShadersUltimate
                     prop.floatValue = defaultValue;
                 }
             }
-            else if (prop.type == MaterialProperty.PropType.Texture)
+            else if (prop.propertyType == UnityEngine.Rendering.ShaderPropertyType.Texture)
             {
                 Texture defaultValue = defaultMaterial.GetTexture(prop.name);
 
@@ -1843,7 +1873,7 @@ namespace SpriteShadersUltimate
             infoButton.text = "<size=1> </size>C<size=10>#</size>";
             infoButton.tooltip = "Useful information for programmers.";
 
-            if (GUILayout.Button(infoButton, buttonStyle, GUILayout.Width(26), GUILayout.Height((prop.type == MaterialProperty.PropType.Texture) ? 50 : 20)))
+            if (GUILayout.Button(infoButton, buttonStyle, GUILayout.Width(26), GUILayout.Height((prop.propertyType == UnityEngine.Rendering.ShaderPropertyType.Texture) ? 50 : 20)))
             {
                 CodingHelper.Open(displayContent, prop, shader, EditorGUIUtility.currentViewWidth);
             }
@@ -1899,7 +1929,7 @@ namespace SpriteShadersUltimate
             EditorGUIUtility.fieldWidth = fieldRect.width;
             EditorGUIUtility.labelWidth = labelRect.width;
 
-            if (prop.type == MaterialProperty.PropType.Range)
+            if (prop.propertyType == UnityEngine.Rendering.ShaderPropertyType.Range)
             {
                 EditorGUIUtility.fieldWidth = 50;
                 EditorGUIUtility.labelWidth = labelRect.width;
@@ -1915,7 +1945,7 @@ namespace SpriteShadersUltimate
 
         public static bool IsKeyword(string propertyName)
         {
-            if (propertyName.StartsWith("_Toggle") || propertyName.EndsWith("Toggle") || propertyName.EndsWith("Invert") || propertyName == "PixelSnap" || propertyName == "_ShaderSpace" || propertyName == "_ShaderFading" || propertyName == "_BakedMaterial" || propertyName == "_SmokeVertexSeed" || propertyName == "_SpriteSheetFix" || propertyName == "_UseUIAlphaClip" || propertyName == "_IsText" || propertyName == "_IsTextMeshPro" || propertyName == "_TilingFix" || propertyName == "_ForceAlpha" || propertyName == "_VertexTintFirst" || propertyName == "_PixelPerfectSpace" || propertyName == "_PixelPerfectUV" || propertyName == "_WindLocalWind" || propertyName == "_WindHighQualityNoise" || propertyName == "_WindIsParallax" || propertyName == "_WindFlip" || propertyName == "_SquishFlip")
+            if (propertyName.StartsWith("_Toggle") || propertyName.EndsWith("Toggle") || propertyName.EndsWith("Invert") || propertyName == "PixelSnap" || propertyName == "_ShaderSpace" || propertyName == "_ShaderFading" || propertyName == "_BakedMaterial" || propertyName == "_SmokeVertexSeed" || propertyName == "_SpriteSheetFix" || propertyName == "_UseUIAlphaClip" || propertyName == "_IsText" || propertyName == "_IsTextMeshPro" || propertyName == "_ResizableTexture" || propertyName == "_TilingFix" || propertyName == "_ForceAlpha" || propertyName == "_VertexTintFirst" || propertyName == "_PixelPerfectSpace" || propertyName == "_PixelPerfectUV" || propertyName == "_WindLocalWind" || propertyName == "_WindHighQualityNoise" || propertyName == "_WindIsParallax" || propertyName == "_WindFlip" || propertyName == "_SquishFlip")
             {
                 return true;
             }
@@ -1990,6 +2020,8 @@ namespace SpriteShadersUltimate
         {
             //Enable Baked Material:
             Undo.RecordObject(spriteMaterial, "Switched baked material setting.");
+            Shader previousShader = spriteMaterial.shader;
+            spriteMaterial.shader = Shader.Find("Sprite Shaders Ultimate/Standard SSU");
             spriteMaterial.EnableKeyword("_BAKEDMATERIAL_ON");
             spriteMaterial.SetFloat("_BakedMaterial", 1f);
 
@@ -2024,6 +2056,7 @@ namespace SpriteShadersUltimate
             //Disable Baked Material:
             spriteMaterial.DisableKeyword("_BAKEDMATERIAL_ON");
             spriteMaterial.SetFloat("_BakedMaterial", 0f);
+            spriteMaterial.shader = previousShader;
 
             //Get Paths:
             string oldPath = AssetDatabase.GetAssetPath(spriteTexture);

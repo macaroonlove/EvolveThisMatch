@@ -332,6 +332,8 @@ namespace VFolders
 
                 palette.SelectInInspector(frameInProject: false);
 
+                EditorWindow.GetWindow(typeof(Editor).Assembly.GetType("UnityEditor.InspectorWindow"))?.Show();
+
                 this.Close();
 
             }
@@ -689,6 +691,7 @@ namespace VFolders
         }
 
         public List<string> guids = new();
+        [System.NonSerialized]
         public List<FolderDataWrapper> folderDatas = new();
 
         public List<string> iconNamesOrGuids_initial = new();

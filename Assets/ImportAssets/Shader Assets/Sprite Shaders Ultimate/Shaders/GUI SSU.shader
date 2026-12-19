@@ -1,4 +1,4 @@
-// Made with Amplify Shader Editor v1.9.8.1
+// Made with Amplify Shader Editor v1.9.9.5
 // Available at the Unity Asset Store - http://u3d.as/y3X 
 Shader "Sprite Shaders Ultimate/GUI SSU"
 {
@@ -17,514 +17,515 @@ Shader "Sprite Shaders Ultimate/GUI SSU"
 
         [Toggle(UNITY_UI_ALPHACLIP)] _UseUIAlphaClip ("Use Alpha Clip", Float) = 0
 
-        [Toggle(_ISTEXT_ON)] _IsText("Is Text", Float) = 0
-        [Toggle(_ISTEXTMESHPRO_ON)] _IsTextMeshPro("Is Text Mesh Pro", Float) = 0
-        _TMPThickness("TMP: Thickness", Range( -0.99 , 0)) = -0.45
-        _TMPSmoothness("TMP: Smoothness", Float) = 5
-        [HideInInspector]_UIVertexColorAlwaysGammaSpace("UIVertexColorAlwaysGammaSpace", Int) = 0
-        [Toggle(_VERTEXTINTFIRST_ON)] _VertexTintFirst("Vertex Tint First", Float) = 0
-        [Toggle(_PIXELPERFECTSPACE_ON)] _PixelPerfectSpace("Pixel Perfect Space", Float) = 0
-        [Toggle(_PIXELPERFECTUV_ON)] _PixelPerfectUV("Pixel Perfect UV", Float) = 0
-        [Toggle(_SPRITESHEETFIX_ON)] _SpriteSheetFix("Sprite Sheet Fix", Float) = 0
-        _SpriteSheetRect("Sprite Sheet Rect", Vector) = (0,0,1,1)
-        [Toggle(_TILINGFIX_ON)] _TilingFix("Tiling Fix", Float) = 0
-        [Toggle(_BAKEDMATERIAL_ON)] _BakedMaterial("Baked Material", Float) = 0
-        [KeywordEnum(UV,UV_Raw,Object,Object_Scaled,World,UI_Graphic,Screen)] _ShaderSpace("Shader Space", Float) = 0
-        _PixelsPerUnit("Pixels Per Unit", Float) = 100
-        _ScreenWidthUnits("Screen Width Units", Float) = 10
-        _RectWidth("Rect Width", Float) = 100
-        _RectHeight("Rect Height", Float) = 100
-        [KeywordEnum(None,Full,Mask,Dissolve,Spread)] _ShaderFading("Shader Fading", Float) = 0
-        _FadingFade("Fading: Fade", Range( 0 , 1)) = 1
-        _FadingPosition("Fading: Position", Vector) = (0,0,0,0)
-        _FadingWidth("Fading: Width", Float) = 0.3
-        _FadingNoiseFactor("Fading: Noise Factor", Float) = 0.2
-        _FadingNoiseScale("Fading: Noise Scale", Vector) = (0.2,0.2,0,0)
-        _FadingMask("Fading: Mask", 2D) = "white" {}
-        [Toggle(_TOGGLEUNSCALEDTIME_ON)] _ToggleUnscaledTime("Toggle: Unscaled Time", Float) = 0
-        [Toggle(_TOGGLECUSTOMTIME_ON)] _ToggleCustomTime("Toggle: Custom Time", Float) = 0
-        _TimeValue("Time: Value", Float) = 0
-        [Toggle(_TOGGLETIMESPEED_ON)] _ToggleTimeSpeed("Toggle: Time Speed", Float) = 0
-        _TimeSpeed("Time: Speed", Float) = 1
-        [Toggle(_TOGGLETIMEFPS_ON)] _ToggleTimeFPS("Toggle: Time FPS", Float) = 0
-        _TimeFPS("Time: FPS", Float) = 5
-        [Toggle(_TOGGLETIMEFREQUENCY_ON)] _ToggleTimeFrequency("Toggle: Time Frequency", Float) = 0
-        _TimeFrequency("Time: Frequency", Float) = 2
-        _TimeRange("Time: Range", Float) = 0.5
-        _UberNoiseTexture("Uber Noise Texture", 2D) = "white" {}
-        [Toggle(_ENABLESTRONGTINT_ON)] _EnableStrongTint("Enable Strong Tint", Float) = 0
-        _StrongTintFade("Strong Tint: Fade", Range( 0 , 1)) = 1
-        [HDR][NoAlpha]_StrongTintTint("Strong Tint: Tint", Color) = (1,1,1,1)
-        [Toggle(_STRONGTINTCONTRASTTOGGLE_ON)] _StrongTintContrastToggle("Strong Tint: Contrast Toggle", Float) = 0
-        _StrongTintContrast("Strong Tint: Contrast", Float) = 0
-        [Toggle(_STRONGTINTMASKTOGGLE_ON)] _StrongTintMaskToggle("Strong Tint: Mask Toggle", Float) = 0
-        _StrongTintMask("Strong Tint: Mask", 2D) = "white" {}
-        [Toggle(_ENABLEADDCOLOR_ON)] _EnableAddColor("Enable Add Color", Float) = 0
-        _AddColorFade("Add Color: Fade", Range( 0 , 1)) = 1
-        [HDR]_AddColorColor("Add Color: Color", Color) = (2.996078,0,0,0)
-        [Toggle(_ADDCOLORCONTRASTTOGGLE_ON)] _AddColorContrastToggle("Add Color: Contrast Toggle", Float) = 0
-        _AddColorContrast("Add Color: Contrast", Float) = 0.5
-        [Toggle(_ADDCOLORMASKTOGGLE_ON)] _AddColorMaskToggle("Add Color: Mask Toggle", Float) = 0
-        _AddColorMask("Add Color: Mask", 2D) = "white" {}
-        [Toggle(_ENABLEALPHATINT_ON)] _EnableAlphaTint("Enable Alpha Tint", Float) = 0
-        _AlphaTintFade("Alpha Tint: Fade", Range( 0 , 1)) = 1
-        [HDR]_AlphaTintColor("Alpha Tint: Color", Color) = (95.87451,5.019608,95.87451,0)
-        _AlphaTintMinAlpha("Alpha Tint: Min Alpha", Range( 0 , 1)) = 0.02
-        [Toggle(_ENABLESHADOW_ON)] _EnableShadow("Enable Shadow", Float) = 0
-        _ShadowFade("Shadow: Fade", Range( 0 , 1)) = 1
-        _ShadowOffset("Shadow: Offset", Vector) = (0.05,-0.05,0,0)
-        _ShadowColor("Shadow: Color", Color) = (0,0,0,0)
-        [Toggle(_ENABLEBRIGHTNESS_ON)] _EnableBrightness("Enable Brightness", Float) = 0
-        _Brightness("Brightness", Float) = 1
-        [Toggle(_ENABLECONTRAST_ON)] _EnableContrast("Enable Contrast", Float) = 0
-        _Contrast("Contrast", Float) = 1
-        [Toggle(_ENABLESATURATION_ON)] _EnableSaturation("Enable Saturation", Float) = 0
-        _Saturation("Saturation", Float) = 1
-        [Toggle(_ENABLEHUE_ON)] _EnableHue("Enable Hue", Float) = 0
-        _Hue("Hue", Range( -1 , 1)) = 0
-        [Toggle(_ENABLERECOLORRGB_ON)] _EnableRecolorRGB("Enable Recolor RGB", Float) = 0
-        _RecolorRGBFade("Recolor RGB: Fade", Range( 0 , 1)) = 1
-        [HDR]_RecolorRGBRedTint("Recolor RGB: Red Tint", Color) = (1,1,1,0.5019608)
-        [HDR]_RecolorRGBGreenTint("Recolor RGB: Green Tint", Color) = (1,1,1,0.5019608)
-        [HDR]_RecolorRGBBlueTint("Recolor RGB: Blue Tint", Color) = (1,1,1,0.5019608)
-        [Toggle(_RECOLORRGBTEXTURETOGGLE_ON)] _RecolorRGBTextureToggle("Recolor RGB: Texture Toggle", Float) = 0
-        _RecolorRGBTexture("Recolor RGB: Texture", 2D) = "white" {}
-        [Toggle(_ENABLERECOLORRGBYCP_ON)] _EnableRecolorRGBYCP("Enable Recolor RGBYCP", Float) = 0
-        _RecolorRGBYCPFade("Recolor RGBYCP: Fade", Range( 0 , 1)) = 1
-        [HDR]_RecolorRGBYCPRedTint("Recolor RGBYCP: Red Tint", Color) = (1,1,1,0.5019608)
-        [HDR]_RecolorRGBYCPYellowTint("Recolor RGBYCP: Yellow Tint", Color) = (1,1,1,0.5019608)
-        [HDR]_RecolorRGBYCPGreenTint("Recolor RGBYCP: Green Tint", Color) = (1,1,1,0.5019608)
-        [HDR]_RecolorRGBYCPCyanTint("Recolor RGBYCP: Cyan Tint", Color) = (1,1,1,0.5019608)
-        [HDR]_RecolorRGBYCPBlueTint("Recolor RGBYCP: Blue Tint", Color) = (1,1,1,0.5019608)
-        [HDR]_RecolorRGBYCPPurpleTint("Recolor RGBYCP: Purple Tint", Color) = (1,1,1,0.5019608)
-        [Toggle(_RECOLORRGBYCPTEXTURETOGGLE_ON)] _RecolorRGBYCPTextureToggle("Recolor RGBYCP: Texture Toggle", Float) = 0
-        _RecolorRGBYCPTexture("Recolor RGBYCP: Texture", 2D) = "white" {}
-        [Toggle(_ENABLEINNEROUTLINE_ON)] _EnableInnerOutline("Enable Inner Outline", Float) = 0
-        _InnerOutlineFade("Inner Outline: Fade", Range( 0 , 1)) = 1
-        [HDR]_InnerOutlineColor("Inner Outline: Color", Color) = (11.98431,1.254902,1.254902,1)
-        _InnerOutlineWidth("Inner Outline: Width", Float) = 0.02
-        [Toggle(_INNEROUTLINEDISTORTIONTOGGLE_ON)] _InnerOutlineDistortionToggle("Inner Outline: Distortion Toggle", Float) = 0
-        _InnerOutlineDistortionIntensity("Inner Outline: Distortion Intensity", Vector) = (0.01,0.01,0,0)
-        _InnerOutlineNoiseScale("Inner Outline: Noise Scale", Vector) = (4,4,0,0)
-        _InnerOutlineNoiseSpeed("Inner Outline: Noise Speed", Vector) = (0,0.1,0,0)
-        [Toggle(_INNEROUTLINETEXTURETOGGLE_ON)] _InnerOutlineTextureToggle("Inner Outline: Texture Toggle", Float) = 0
-        _InnerOutlineTintTexture("Inner Outline: Tint Texture", 2D) = "white" {}
-        _InnerOutlineTextureSpeed("Inner Outline: Texture Speed", Vector) = (0.5,0,0,0)
-        [Toggle(_INNEROUTLINEOUTLINEONLYTOGGLE_ON)] _InnerOutlineOutlineOnlyToggle("Inner Outline: Outline Only Toggle", Float) = 0
-        [Toggle(_ENABLEOUTEROUTLINE_ON)] _EnableOuterOutline("Enable Outer Outline", Float) = 0
-        _OuterOutlineFade("Outer Outline: Fade", Range( 0 , 1)) = 1
-        [HDR]_OuterOutlineColor("Outer Outline: Color", Color) = (0,0,0,1)
-        _OuterOutlineWidth("Outer Outline: Width", Float) = 0.04
-        [Toggle(_OUTEROUTLINEDISTORTIONTOGGLE_ON)] _OuterOutlineDistortionToggle("Outer Outline: Distortion Toggle", Float) = 0
-        _OuterOutlineDistortionIntensity("Outer Outline: Distortion Intensity", Vector) = (0.01,0.01,0,0)
-        _OuterOutlineNoiseScale("Outer Outline: Noise Scale", Vector) = (4,4,0,0)
-        _OuterOutlineNoiseSpeed("Outer Outline: Noise Speed", Vector) = (0,0.1,0,0)
-        [Toggle(_OUTEROUTLINETEXTURETOGGLE_ON)] _OuterOutlineTextureToggle("Outer Outline: Texture Toggle", Float) = 0
-        _OuterOutlineTintTexture("Outer Outline: Tint Texture", 2D) = "white" {}
-        _OuterOutlineTextureSpeed("Outer Outline: Texture Speed", Vector) = (0.5,0,0,0)
-        [Toggle(_OUTEROUTLINEOUTLINEONLYTOGGLE_ON)] _OuterOutlineOutlineOnlyToggle("Outer Outline: Outline Only Toggle", Float) = 0
-        [Toggle(_ENABLEPIXELOUTLINE_ON)] _EnablePixelOutline("Enable Pixel Outline", Float) = 0
-        _PixelOutlineFade("Pixel Outline: Fade", Range( 0 , 1)) = 1
-        [HDR]_PixelOutlineColor("Pixel Outline: Color", Color) = (0,0,0,1)
-        _PixelOutlineWidth("Pixel Outline: Width", Float) = 1
-        _PixelOutlineAlphaLimit("Pixel Outline: Alpha Limit", Range( 0 , 1)) = 0.5
-        [Toggle(_PIXELOUTLINETEXTURETOGGLE_ON)] _PixelOutlineTextureToggle("Pixel Outline: Texture Toggle", Float) = 0
-        _PixelOutlineTintTexture("Pixel Outline: Tint Texture", 2D) = "white" {}
-        _PixelOutlineTextureSpeed("Pixel Outline: Texture Speed", Vector) = (0.5,0,0,0)
-        [Toggle(_PIXELOUTLINEOUTLINEONLYTOGGLE_ON)] _PixelOutlineOutlineOnlyToggle("Pixel Outline: Outline Only Toggle", Float) = 0
-        [Toggle(_ENABLEADDHUE_ON)] _EnableAddHue("Enable Add Hue", Float) = 0
-        _AddHueFade("Add Hue: Fade", Range( 0 , 1)) = 1
-        _AddHueSpeed("Add Hue: Speed", Float) = 1
-        _AddHueBrightness("Add Hue: Brightness", Float) = 2
-        _AddHueSaturation("Add Hue: Saturation", Range( 0 , 1)) = 1
-        _AddHueContrast("Add Hue: Contrast", Float) = 0.5
-        [Toggle(_ADDHUEMASKTOGGLE_ON)] _AddHueMaskToggle("Add Hue: Mask Toggle", Float) = 0
-        _AddHueMask("Add Hue: Mask", 2D) = "white" {}
-        [Toggle(_ENABLEPINGPONGGLOW_ON)] _EnablePingPongGlow("Enable Ping-Pong Glow", Float) = 0
-        _PingPongGlowFade("Ping-Pong Glow: Fade", Range( 0 , 1)) = 1
-        [HDR]_PingPongGlowFrom("Ping-Pong Glow: From", Color) = (5.992157,0.1882353,0.1882353,0)
-        [HDR]_PingPongGlowTo("Ping-Pong Glow: To", Color) = (0.1882353,0.1882353,5.992157,0)
-        _PingPongGlowFrequency("Ping-Pong Glow: Frequency", Float) = 3
-        _PingPongGlowContrast("Ping-Pong Glow: Contrast", Float) = 1
-        [Toggle(_ENABLESHIFTHUE_ON)] _EnableShiftHue("Enable Shift Hue", Float) = 0
-        _ShiftHueSpeed("Shift Hue: Speed", Float) = 0.5
-        [Toggle(_ENABLEINKSPREAD_ON)] _EnableInkSpread("Enable Ink Spread", Float) = 0
-        _InkSpreadFade("Ink Spread: Fade", Range( 0 , 1)) = 1
-        [HDR]_InkSpreadColor("Ink Spread: Color", Color) = (8.47419,5.013525,0.08873497,0)
-        _InkSpreadContrast("Ink Spread: Contrast", Float) = 2
-        _InkSpreadDistance("Ink Spread: Distance", Float) = 3
-        _InkSpreadPosition("Ink Spread: Position", Vector) = (0.5,-1,0,0)
-        _InkSpreadWidth("Ink Spread: Width", Float) = 0.2
-        _InkSpreadNoiseScale("Ink Spread: Noise Scale", Vector) = (0.4,0.4,0,0)
-        _InkSpreadNoiseFactor("Ink Spread: Noise Factor", Float) = 0.5
-        [Toggle(_ENABLEBLACKTINT_ON)] _EnableBlackTint("Enable Black Tint", Float) = 0
-        _BlackTintFade("Black Tint: Fade", Range( 0 , 1)) = 1
-        [HDR]_BlackTintColor("Black Tint: Color", Color) = (0,0,1,0)
-        _BlackTintPower("Black Tint: Power", Float) = 4
-        [Toggle(_ENABLESINEGLOW_ON)] _EnableSineGlow("Enable Sine Glow", Float) = 0
-        _SineGlowFade("Sine Glow: Fade", Range( 0 , 1)) = 1
-        [HDR]_SineGlowColor("Sine Glow: Color", Color) = (0,2.007843,2.996078,0)
-        _SineGlowContrast("Sine Glow: Contrast", Float) = 1
-        _SineGlowFrequency("Sine Glow: Frequency", Float) = 4
-        _SineGlowMin("Sine Glow: Min", Float) = 0
-        _SineGlowMax("Sine Glow: Max", Float) = 1
-        [Toggle(_SINEGLOWMASKTOGGLE_ON)] _SineGlowMaskToggle("Sine Glow: Mask Toggle", Float) = 0
-        _SineGlowMask("Sine Glow: Mask", 2D) = "white" {}
-        [Toggle(_ENABLESPLITTONING_ON)] _EnableSplitToning("Enable Split Toning", Float) = 0
-        _SplitToningFade("Split Toning: Fade", Range( 0 , 1)) = 1
-        [HDR]_SplitToningHighlightsColor("Split Toning: Highlights Color", Color) = (1,0.1,0.1,0)
-        [HDR]_SplitToningShadowsColor("Split Toning: Shadows Color", Color) = (0.1,0.4000002,1,0)
-        _SplitToningContrast("Split Toning: Contrast", Float) = 1
-        _SplitToningBalance("Split Toning: Balance", Float) = 1
-        _SplitToningShift("Split Toning: Shift", Range( -1 , 1)) = 0
-        [Toggle(_ENABLECOLORREPLACE_ON)] _EnableColorReplace("Enable Color Replace", Float) = 0
-        _ColorReplaceFade("Color Replace: Fade", Range( 0 , 1)) = 1
-        _ColorReplaceFromColor("Color Replace: From Color", Color) = (0,0,0,0)
-        [HDR]_ColorReplaceToColor("Color Replace: To Color", Color) = (0,0,0.2,0)
-        _ColorReplaceRange("Color Replace: Range", Float) = 0.05
-        _ColorReplaceSmoothness("Color Replace: Smoothness", Float) = 0.1
-        _ColorReplaceContrast("Color Replace: Contrast", Float) = 1
-        [Toggle(_ENABLENEGATIVE_ON)] _EnableNegative("Enable Negative", Float) = 0
-        _NegativeFade("Negative: Fade", Range( 0 , 1)) = 1
-        [Toggle(_ENABLEHOLOGRAM_ON)] _EnableHologram("Enable Hologram", Float) = 0
-        _HologramFade("Hologram: Fade", Range( 0 , 1)) = 1
-        [HDR]_HologramTint("Hologram: Tint", Color) = (0.3137255,1.662745,2.996078,1)
-        _HologramContrast("Hologram: Contrast", Float) = 1
-        _HologramLineFrequency("Hologram: Line Frequency", Float) = 500
-        _HologramLineGap("Hologram: Line Gap", Range( 0 , 5)) = 3
-        _HologramLineSpeed("Hologram: Line Speed", Float) = 0.01
-        _HologramMinAlpha("Hologram: Min Alpha", Range( 0 , 1)) = 0.2
-        _HologramDistortionOffset("Hologram: Distortion Offset", Float) = 0.5
-        _HologramDistortionSpeed("Hologram: Distortion Speed", Float) = 2
-        _HologramDistortionDensity("Hologram: Distortion Density", Float) = 0.5
-        _HologramDistortionScale("Hologram: Distortion Scale", Float) = 10
-        [Toggle(_ENABLEGLITCH_ON)] _EnableGlitch("Enable Glitch", Float) = 0
-        _GlitchFade("Glitch: Fade", Range( 0 , 1)) = 1
-        _GlitchMaskMin("Glitch: Mask Min", Range( 0 , 1)) = 0.4
-        _GlitchMaskScale("Glitch: Mask Scale", Vector) = (0,0.2,0,0)
-        _GlitchMaskSpeed("Glitch: Mask Speed", Vector) = (0,4,0,0)
-        _GlitchHueSpeed("Glitch: Hue Speed", Float) = 1
-        _GlitchBrightness("Glitch: Brightness", Float) = 4
-        _GlitchNoiseScale("Glitch: Noise Scale", Vector) = (0,3,0,0)
-        _GlitchNoiseSpeed("Glitch: Noise Speed", Vector) = (0,1,0,0)
-        _GlitchDistortion("Glitch: Distortion", Vector) = (0.1,0,0,0)
-        _GlitchDistortionScale("Glitch: Distortion Scale", Vector) = (0,3,0,0)
-        _GlitchDistortionSpeed("Glitch: Distortion Speed", Vector) = (0,1,0,0)
-        [Toggle(_ENABLEFROZEN_ON)] _EnableFrozen("Enable Frozen", Float) = 0
-        _FrozenFade("Frozen: Fade", Range( 0 , 1)) = 1
-        [HDR]_FrozenTint("Frozen: Tint", Color) = (1.819608,4.611765,5.992157,0)
-        _FrozenContrast("Frozen: Contrast", Float) = 2
-        [HDR]_FrozenSnowColor("Frozen: Snow Color", Color) = (1.123529,1.373203,1.498039,0)
-        _FrozenSnowContrast("Frozen: Snow Contrast", Float) = 1
-        _FrozenSnowDensity("Frozen: Snow Density", Range( 0 , 1)) = 0.25
-        _FrozenSnowScale("Frozen: Snow Scale", Vector) = (0.1,0.1,0,0)
-        [HDR]_FrozenHighlightColor("Frozen: Highlight Color", Color) = (1.797647,4.604501,5.992157,1)
-        _FrozenHighlightContrast("Frozen: Highlight Contrast", Float) = 2
-        _FrozenHighlightDensity("Frozen: Highlight Density", Range( 0 , 1)) = 1
-        _FrozenHighlightSpeed("Frozen: Highlight Speed", Vector) = (0.1,0.1,0,0)
-        _FrozenHighlightScale("Frozen: Highlight Scale", Vector) = (0.2,0.2,0,0)
-        _FrozenHighlightDistortion("Frozen: Highlight Distortion", Vector) = (0.5,0.5,0,0)
-        _FrozenHighlightDistortionSpeed("Frozen: Highlight Distortion Speed", Vector) = (-0.05,-0.05,0,0)
-        _FrozenHighlightDistortionScale("Frozen: Highlight Distortion Scale", Vector) = (0.2,0.2,0,0)
-        [Toggle(_ENABLERAINBOW_ON)] _EnableRainbow("Enable Rainbow", Float) = 0
-        _RainbowFade("Rainbow: Fade", Range( 0 , 1)) = 1
-        _RainbowBrightness("Rainbow: Brightness", Float) = 2
-        _RainbowSaturation("Rainbow: Saturation", Range( 0 , 1)) = 1
-        _RainbowContrast("Rainbow: Contrast", Float) = 1
-        _RainbowSpeed("Rainbow: Speed", Float) = 1
-        _RainbowDensity("Rainbow: Density", Float) = 0.5
-        _RainbowCenter("Rainbow: Center", Vector) = (0,0,0,0)
-        _RainbowNoiseScale("Rainbow: Noise Scale", Vector) = (0.2,0.2,0,0)
-        _RainbowNoiseFactor("Rainbow: Noise Factor", Float) = 0.2
-        [Toggle(_ENABLECAMOUFLAGE_ON)] _EnableCamouflage("Enable Camouflage", Float) = 0
-        _CamouflageFade("Camouflage: Fade", Range( 0 , 1)) = 1
-        _CamouflageBaseColor("Camouflage: Base Color", Color) = (0.7450981,0.7254902,0.5686275,0)
-        _CamouflageContrast("Camouflage: Contrast", Float) = 1
-        _CamouflageColorA("Camouflage: Color A", Color) = (0.627451,0.5882353,0.4313726,0)
-        _CamouflageDensityA("Camouflage: Density A", Range( 0 , 1)) = 0.4
-        _CamouflageSmoothnessA("Camouflage: Smoothness A", Range( 0 , 1)) = 0.2
-        _CamouflageNoiseScaleA("Camouflage: Noise Scale A", Vector) = (0.25,0.25,0,0)
-        _CamouflageColorB("Camouflage: Color B", Color) = (0.4705882,0.4313726,0.3137255,0)
-        _CamouflageDensityB("Camouflage: Density B", Range( 0 , 1)) = 0.4
-        _CamouflageSmoothnessB("Camouflage: Smoothness B", Range( 0 , 1)) = 0.2
-        _CamouflageNoiseScaleB("Camouflage: Noise Scale B", Vector) = (0.25,0.25,0,0)
-        [Toggle(_CAMOUFLAGEANIMATIONTOGGLE_ON)] _CamouflageAnimationToggle("Camouflage: Animation Toggle", Float) = 0
-        _CamouflageDistortionSpeed("Camouflage: Distortion Speed", Vector) = (0.1,0.1,0,0)
-        _CamouflageDistortionIntensity("Camouflage: Distortion Intensity", Vector) = (0.1,0.1,0,0)
-        _CamouflageDistortionScale("Camouflage: Distortion Scale", Vector) = (0.5,0.5,0,0)
-        [Toggle(_ENABLEMETAL_ON)] _EnableMetal("Enable Metal", Float) = 0
-        _MetalFade("Metal: Fade", Range( 0 , 1)) = 1
-        [HDR]_MetalColor("Metal: Color", Color) = (5.992157,3.639216,0.3137255,1)
-        _MetalContrast("Metal: Contrast", Float) = 2
-        [HDR]_MetalHighlightColor("Metal: Highlight Color", Color) = (5.992157,3.796078,0.6588235,1)
-        _MetalHighlightDensity("Metal: Highlight Density", Range( 0 , 1)) = 1
-        _MetalHighlightContrast("Metal: Highlight Contrast", Float) = 2
-        _MetalNoiseScale("Metal: Noise Scale", Vector) = (0.25,0.25,0,0)
-        _MetalNoiseSpeed("Metal: Noise Speed", Vector) = (0.05,0.05,0,0)
-        _MetalNoiseDistortionScale("Metal: Noise Distortion Scale", Vector) = (0.2,0.2,0,0)
-        _MetalNoiseDistortionSpeed("Metal: Noise Distortion Speed", Vector) = (-0.05,-0.05,0,0)
-        _MetalNoiseDistortion("Metal: Noise Distortion", Vector) = (0.5,0.5,0,0)
-        [Toggle(_METALMASKTOGGLE_ON)] _MetalMaskToggle("Metal: Mask Toggle", Float) = 0
-        [NoScaleOffset]_MetalMask("Metal: Mask", 2D) = "white" {}
-        [Toggle(_ENABLESHINE_ON)] _EnableShine("Enable Shine", Float) = 0
-        _ShineFade("Shine: Fade", Range( 0 , 1)) = 1
-        [HDR]_ShineColor("Shine: Color", Color) = (11.98431,11.98431,11.98431,0)
-        _ShineSaturation("Shine: Saturation", Range( 0 , 1)) = 0.5
-        _ShineContrast("Shine: Contrast", Float) = 2
-        _ShineWidth("Shine: Width", Float) = 0.1
-        _ShineSpeed("Shine: Speed", Float) = 5
-        _ShineRotation("Shine: Rotation", Range( 0 , 360)) = 30
-        _ShineSmooth("Shine: Smoothness", Float) = 1
-        _ShineFrequency("Shine: Frequency", Float) = 0.3
-        [Toggle(_SHINEMASKTOGGLE_ON)] _ShineMaskToggle("Shine: Mask Toggle", Float) = 0
-        [NoScaleOffset]_ShineMask("Shine: Mask", 2D) = "white" {}
-        [Toggle(_ENABLEBURN_ON)] _EnableBurn("Enable Burn", Float) = 0
-        _BurnFade("Burn: Fade", Range( 0 , 1)) = 1
-        _BurnPosition("Burn: Position", Vector) = (0,5,0,0)
-        _BurnRadius("Burn: Radius", Float) = 5
-        [HDR]_BurnEdgeColor("Burn: Edge Color", Color) = (11.98431,1.129412,0.1254902,0)
-        _BurnWidth("Burn: Width", Float) = 0.1
-        _BurnEdgeNoiseScale("Burn: Edge Noise Scale", Vector) = (0.3,0.3,0,0)
-        _BurnEdgeNoiseFactor("Burn: Edge Noise Factor", Float) = 0.5
-        [HDR]_BurnInsideColor("Burn: Inside Color", Color) = (0.75,0.5625,0.525,0)
-        _BurnInsideContrast("Burn: Inside Contrast", Float) = 2
-        [HDR]_BurnInsideNoiseColor("Burn: Inside Noise Color", Color) = (3084.047,257.0039,0,0)
-        _BurnInsideNoiseFactor("Burn: Inside Noise Factor", Float) = 0.2
-        _BurnInsideNoiseScale("Burn: Inside Noise Scale", Vector) = (0.5,0.5,0,0)
-        _BurnSwirlFactor("Burn: Swirl Factor", Float) = 1
-        _BurnSwirlNoiseScale("Burn: Swirl Noise Scale", Vector) = (0.1,0.1,0,0)
-        [Toggle(_ENABLEPOISON_ON)] _EnablePoison("Enable Poison", Float) = 0
-        _PoisonFade("Poison: Fade", Range( 0 , 1)) = 1
-        [HDR]_PoisonColor("Poison: Color", Color) = (0.3137255,2.996078,0.3137255,0)
-        _PoisonDensity("Poison: Density", Float) = 3
-        _PoisonRecolorFactor("Poison: Recolor Factor", Range( 0 , 1)) = 0.5
-        _PoisonShiftSpeed("Poison: Shift Speed", Float) = 0.2
-        _PoisonNoiseBrightness("Poison: Noise Brightness", Float) = 2
-        _PoisonNoiseScale("Poison: Noise Scale", Vector) = (0.2,0.2,0,0)
-        _PoisonNoiseSpeed("Poison: Noise Speed", Vector) = (0,-0.2,0,0)
-        [Toggle(_ENABLEENCHANTED_ON)] _EnableEnchanted("Enable Enchanted", Float) = 0
-        _EnchantedFade("Enchanted: Fade", Range( 0 , 1)) = 1
-        _EnchantedSpeed("Enchanted: Speed", Vector) = (0,1,0,0)
-        _EnchantedScale("Enchanted: Scale", Vector) = (0.1,0.1,0,0)
-        _EnchantedBrightness("Enchanted: Brightness", Float) = 1
-        _EnchantedContrast("Enchanted: Contrast", Float) = 0.5
-        _EnchantedReduce("Enchanted: Reduce", Range( 0 , 2)) = 0
-        [Toggle(_ENCHANTEDRAINBOWTOGGLE_ON)] _EnchantedRainbowToggle("Enchanted: Rainbow Toggle", Float) = 0
-        _EnchantedRainbowSpeed("Enchanted: Rainbow Speed", Float) = 0.5
-        _EnchantedRainbowDensity("Enchanted: Rainbow Density", Float) = 0.5
-        _EnchantedRainbowSaturation("Enchanted: Rainbow Saturation", Float) = 0.8
-        [HDR]_EnchantedLowColor("Enchanted: Low Color", Color) = (2.996078,0,0,0)
-        [HDR]_EnchantedHighColor("Enchanted: High Color", Color) = (0,0.7098798,4.237095,0)
-        [Toggle(_ENCHANTEDLERPTOGGLE_ON)] _EnchantedLerpToggle("Enchanted: Lerp Toggle", Float) = 0
-        [Toggle(_ENABLESHIFTING_ON)] _EnableShifting("Enable Shifting", Float) = 0
-        _ShiftingFade("Shifting: Fade", Range( 0 , 1)) = 1
-        _ShiftingSpeed("Shifting: Speed", Float) = 0.5
-        _ShiftingDensity("Shifting: Density", Float) = 1.5
-        _ShiftingBrightness("Shifting: Brightness", Float) = 1
-        _ShiftingContrast("Shifting: Contrast", Float) = 0.5
-        [Toggle(_SHIFTINGRAINBOWTOGGLE_ON)] _ShiftingRainbowToggle("Shifting: Rainbow Toggle", Float) = 0
-        _ShiftingSaturation("Shifting: Saturation", Float) = 0.8
-        [HDR]_ShiftingColorA("Shifting: Color A", Color) = (1.498039,0,0,0)
-        [HDR]_ShiftingColorB("Shifting: Color B", Color) = (1.498039,0.7490196,0,0)
-        [Toggle(_ENABLETEXTURELAYER1_ON)] _EnableTextureLayer1("Enable Texture Layer 1", Float) = 0
-        _TextureLayer1Fade("Texture Layer 1: Fade", Range( 0 , 1)) = 1
-        _TextureLayer1Texture("Texture Layer 1: Texture", 2D) = "white" {}
-        [HDR]_TextureLayer1Color("Texture Layer 1: Color", Color) = (0.4494117,1.298301,2.996079,1)
-        _TextureLayer1Scale("Texture Layer 1: Scale", Vector) = (1,1,0,0)
-        _TextureLayer1Offset("Texture Layer 1: Offset", Vector) = (0,0,0,0)
-        [Toggle(_TEXTURELAYER1CONTRASTTOGGLE_ON)] _TextureLayer1ContrastToggle("Texture Layer 1: Contrast Toggle", Float) = 0
-        _TextureLayer1Contrast("Texture Layer 1: Contrast", Float) = 1
-        [Toggle(_TEXTURELAYER1SCROLLTOGGLE_ON)] _TextureLayer1ScrollToggle("Texture Layer 1: Scroll Toggle", Float) = 0
-        _TextureLayer1ScrollSpeed("Texture Layer 1: Scroll Speed", Vector) = (0,1,0,0)
-        [Toggle(_TEXTURELAYER1SHEETTOGGLE_ON)] _TextureLayer1SheetToggle("Texture Layer 1: Sheet Toggle", Float) = 1
-        _TextureLayer1Columns("Texture Layer 1: Columns", Int) = 3
-        _TextureLayer1Rows("Texture Layer 1: Rows", Int) = 3
-        _TextureLayer1Speed("Texture Layer 1: Speed", Float) = 20
-        _TextureLayer1StartFrame("Texture Layer 1: Start Frame", Int) = 0
-        _TextureLayer1EdgeClip("Texture Layer 1: Edge Clip", Range( 0 , 1)) = 0.005
-        [Toggle(_ENABLETEXTURELAYER2_ON)] _EnableTextureLayer2("Enable Texture Layer 2", Float) = 0
-        _TextureLayer2Fade("Texture Layer 2: Fade", Range( 0 , 1)) = 1
-        _TextureLayer2Texture("Texture Layer 2: Texture", 2D) = "white" {}
-        [HDR]_TextureLayer2Color("Texture Layer 2: Color", Color) = (0.4494117,1.298301,2.996079,1)
-        _TextureLayer2Scale("Texture Layer 2: Scale", Vector) = (1,1,0,0)
-        _TextureLayer2Offset("Texture Layer 2: Offset", Vector) = (0,0,0,0)
-        [Toggle(_TEXTURELAYER2CONTRASTTOGGLE_ON)] _TextureLayer2ContrastToggle("Texture Layer 2: Contrast Toggle", Float) = 0
-        _TextureLayer2Contrast("Texture Layer 2: Contrast", Float) = 1
-        [Toggle(_TEXTURELAYER2SCROLLTOGGLE_ON)] _TextureLayer2ScrollToggle("Texture Layer 2: Scroll Toggle", Float) = 0
-        _TextureLayer2ScrollSpeed("Texture Layer 2: Scroll Speed", Vector) = (0,1,0,0)
-        [Toggle(_TEXTURELAYER2SHEETTOGGLE_ON)] _TextureLayer2SheetToggle("Texture Layer 2: Sheet Toggle", Float) = 1
-        _TextureLayer2Columns("Texture Layer 2: Columns", Int) = 3
-        _TextureLayer2Rows("Texture Layer 2: Rows", Int) = 3
-        _TextureLayer2Speed("Texture Layer 2: Speed", Float) = 20
-        _TextureLayer2StartFrame("Texture Layer 2: Start Frame", Int) = 0
-        _TextureLayer2EdgeClip("Texture Layer 2: Edge Clip", Range( 0 , 1)) = 0.005
-        [Toggle(_ENABLEFULLALPHADISSOLVE_ON)] _EnableFullAlphaDissolve("Enable Full Alpha Dissolve", Float) = 0
-        _FullAlphaDissolveFade("Full Alpha Dissolve: Fade", Range( 0 , 1)) = 0.5
-        _FullAlphaDissolveWidth("Full Alpha Dissolve: Width", Float) = 0.5
-        _FullAlphaDissolveNoiseScale("Full Alpha Dissolve: Noise Scale", Vector) = (0.1,0.1,0,0)
-        [Toggle(_ENABLEFULLGLOWDISSOLVE_ON)] _EnableFullGlowDissolve("Enable Full Glow Dissolve", Float) = 0
-        _FullGlowDissolveFade("Full Glow Dissolve: Fade", Range( 0 , 1)) = 0.5
-        _FullGlowDissolveWidth("Full Glow Dissolve: Width", Float) = 0.5
-        [HDR]_FullGlowDissolveEdgeColor("Full Glow Dissolve: Edge Color", Color) = (11.98431,0.627451,0.627451,0)
-        _FullGlowDissolveNoiseScale("Full Glow Dissolve: Noise Scale", Vector) = (0.1,0.1,0,0)
-        [Toggle(_ENABLESOURCEALPHADISSOLVE_ON)] _EnableSourceAlphaDissolve("Enable Source Alpha Dissolve", Float) = 0
-        _SourceAlphaDissolveFade("Source Alpha Dissolve: Fade", Float) = 1
-        _SourceAlphaDissolvePosition("Source Alpha Dissolve: Position", Vector) = (0,0,0,0)
-        _SourceAlphaDissolveWidth("Source Alpha Dissolve: Width", Float) = 0.2
-        _SourceAlphaDissolveNoiseScale("Source Alpha Dissolve: Noise Scale", Vector) = (0.3,0.3,0,0)
-        _SourceAlphaDissolveNoiseFactor("Source Alpha Dissolve: Noise Factor", Float) = 0.2
-        [Toggle]_SourceAlphaDissolveInvert("Source Alpha Dissolve: Invert", Float) = 0
-        [Toggle(_ENABLESOURCEGLOWDISSOLVE_ON)] _EnableSourceGlowDissolve("Enable Source Glow Dissolve", Float) = 0
-        _SourceGlowDissolveFade("Source Glow Dissolve: Fade", Float) = 1
-        _SourceGlowDissolvePosition("Source Glow Dissolve: Position", Vector) = (0,0,0,0)
-        _SourceGlowDissolveWidth("Source Glow Dissolve: Width", Float) = 0.1
-        [HDR]_SourceGlowDissolveEdgeColor("Source Glow Dissolve: Edge Color", Color) = (11.98431,0.627451,0.627451,0)
-        _SourceGlowDissolveNoiseScale("Source Glow Dissolve: Noise Scale", Vector) = (0.3,0.3,0,0)
-        _SourceGlowDissolveNoiseFactor("Source Glow Dissolve: Noise Factor", Float) = 0.2
-        [Toggle]_SourceGlowDissolveInvert("Source Glow Dissolve: Invert", Float) = 0
-        [Toggle(_ENABLEHALFTONE_ON)] _EnableHalftone("Enable Halftone", Float) = 0
-        _HalftoneFade("Halftone: Fade", Float) = 1
-        _HalftonePosition("Halftone: Position", Vector) = (0,0,0,0)
-        _HalftoneTiling("Halftone: Tiling", Float) = 4
-        _HalftoneFadeWidth("Halftone: Width", Float) = 1.5
-        [Toggle]_HalftoneInvert("Halftone: Invert", Float) = 0
-        [Toggle(_ENABLEDIRECTIONALALPHAFADE_ON)] _EnableDirectionalAlphaFade("Enable Directional Alpha Fade", Float) = 0
-        _DirectionalAlphaFadeFade("Directional Alpha Fade: Fade", Float) = 0
-        _DirectionalAlphaFadeRotation("Directional Alpha Fade: Rotation", Range( 0 , 360)) = 0
-        _DirectionalAlphaFadeWidth("Directional Alpha Fade: Width", Float) = 0.2
-        _DirectionalAlphaFadeNoiseScale("Directional Alpha Fade: Noise Scale", Vector) = (0.3,0.3,0,0)
-        _DirectionalAlphaFadeNoiseFactor("Directional Alpha Fade: Noise Factor", Float) = 0.2
-        [Toggle]_DirectionalAlphaFadeInvert("Directional Alpha Fade: Invert", Float) = 0
-        [Toggle(_ENABLEDIRECTIONALGLOWFADE_ON)] _EnableDirectionalGlowFade("Enable Directional Glow Fade", Float) = 0
-        _DirectionalGlowFadeFade("Directional Glow Fade: Fade", Float) = 0
-        _DirectionalGlowFadeRotation("Directional Glow Fade: Rotation", Range( 0 , 360)) = 0
-        [HDR]_DirectionalGlowFadeEdgeColor("Directional Glow Fade: Edge Color", Color) = (11.98431,0.6901961,0.6901961,0)
-        _DirectionalGlowFadeWidth("Directional Glow Fade: Width", Float) = 0.1
-        _DirectionalGlowFadeNoiseScale("Directional Glow Fade: Noise Scale", Vector) = (0.4,0.4,0,0)
-        _DirectionalGlowFadeNoiseFactor("Directional Glow Fade: Noise Factor", Float) = 0.2
-        [Toggle]_DirectionalGlowFadeInvert("Directional Glow Fade: Invert", Float) = 0
-        [Toggle(_ENABLEDIRECTIONALDISTORTION_ON)] _EnableDirectionalDistortion("Enable Directional Distortion", Float) = 0
-        _DirectionalDistortionFade("Directional Distortion: Fade", Float) = 0
-        _DirectionalDistortionRotation("Directional Distortion: Rotation", Range( 0 , 360)) = 0
-        _DirectionalDistortionWidth("Directional Distortion: Width", Float) = 0.5
-        _DirectionalDistortionNoiseScale("Directional Distortion: Noise Scale", Vector) = (0.4,0.4,0,0)
-        _DirectionalDistortionNoiseFactor("Directional Distortion: Noise Factor", Float) = 0.2
-        _DirectionalDistortionDistortion("Directional Distortion: Distortion", Vector) = (0,0.1,0,0)
-        _DirectionalDistortionRandomDirection("Directional Distortion: Random Direction", Range( 0 , 1)) = 0.1
-        _DirectionalDistortionDistortionScale("Directional Distortion: Distortion Scale", Vector) = (1,1,0,0)
-        [Toggle]_DirectionalDistortionInvert("Directional Distortion: Invert", Float) = 0
-        [Toggle(_ENABLEFULLDISTORTION_ON)] _EnableFullDistortion("Enable Full Distortion", Float) = 0
-        _FullDistortionFade("Full Distortion: Fade", Range( 0 , 1)) = 1
-        _FullDistortionDistortion("Full Distortion: Distortion", Vector) = (0.2,0.2,0,0)
-        _FullDistortionNoiseScale("Full Distortion: Noise Scale", Vector) = (0.5,0.5,0,0)
-        [Toggle(_ENABLEPIXELATE_ON)] _EnablePixelate("Enable Pixelate", Float) = 0
-        _PixelateFade("Pixelate: Fade", Range( 0 , 1)) = 1
-        _PixelatePixelsPerUnit("Pixelate: Pixels Per Unit", Float) = 100
-        _PixelatePixelDensity("Pixelate: Pixel Density", Float) = 16
-        [Toggle(_ENABLESQUEEZE_ON)] _EnableSqueeze("Enable Squeeze", Float) = 0
-        _SqueezeFade("Squeeze: Fade", Range( 0 , 1)) = 1
-        _SqueezeScale("Squeeze: Scale", Vector) = (2,0,0,0)
-        _SqueezePower("Squeeze: Power", Float) = 1
-        _SqueezeCenter("Squeeze: Center", Vector) = (0.5,0.5,0,0)
-        [Toggle(_ENABLEUVDISTORT_ON)] _EnableUVDistort("Enable UV Distort", Float) = 0
-        _UVDistortFade("UV Distort: Fade", Range( 0 , 1)) = 1
-        _UVDistortFrom("UV Distort: From", Vector) = (-0.02,-0.02,0,0)
-        _UVDistortTo("UV Distort: To", Vector) = (0.02,0.02,0,0)
-        _UVDistortSpeed("UV Distort: Speed", Vector) = (2,2,0,0)
-        _UVDistortNoiseScale("UV Distort: Noise Scale", Vector) = (0.1,0.1,0,0)
-        [Toggle(_UVDISTORTMASKTOGGLE_ON)] _UVDistortMaskToggle("UV Distort: Mask Toggle", Float) = 0
-        [NoScaleOffset]_UVDistortMask("UV Distort: Mask", 2D) = "white" {}
-        [Toggle(_ENABLEUVSCROLL_ON)] _EnableUVScroll("Enable UV Scroll", Float) = 0
-        _UVScrollSpeed("UV Scroll: Speed", Vector) = (0.2,0,0,0)
-        [Toggle(_ENABLEUVROTATE_ON)] _EnableUVRotate("Enable UV Rotate", Float) = 0
-        _UVRotateSpeed("UV Rotate: Speed", Float) = 1
-        _UVRotatePivot("UV Rotate: Pivot", Vector) = (0.5,0.5,0,0)
-        [Toggle(_ENABLESINEROTATE_ON)] _EnableSineRotate("Enable Sine Rotate", Float) = 0
-        _SineRotateFade("Sine Rotate: Fade", Range( 0 , 1)) = 1
-        _SineRotateAngle("Sine Rotate: Angle", Float) = 15
-        _SineRotateFrequency("Sine Rotate: Frequency", Float) = 1
-        _SineRotatePivot("Sine Rotate: Pivot", Vector) = (0.5,0.5,0,0)
-        [Toggle(_ENABLEWIGGLE_ON)] _EnableWiggle("Enable Wiggle", Float) = 0
-        _WiggleFade("Wiggle: Fade", Range( 0 , 1)) = 1
-        _WiggleSpeed("Wiggle: Speed", Float) = 2
-        _WiggleFrequency("Wiggle: Frequency", Float) = 2
-        _WiggleOffset("Wiggle: Offset", Float) = 0.02
-        [Toggle(_WIGGLEFIXEDGROUNDTOGGLE_ON)] _WiggleFixedGroundToggle("Wiggle: Fixed Ground Toggle", Float) = 0
-        [Toggle(_ENABLEUVSCALE_ON)] _EnableUVScale("Enable UV Scale", Float) = 0
-        _UVScaleScale("UV Scale: Scale", Vector) = (1,1,0,0)
-        _UVScalePivot("UV Scale: Pivot", Vector) = (0.5,0.5,0,0)
-        [Toggle(_ENABLESINEMOVE_ON)] _EnableSineMove("Enable Sine Move", Float) = 0
-        _SineMoveFade("Sine Move: Fade", Range( 0 , 1)) = 1
-        _SineMoveOffset("Sine Move: Offset", Vector) = (0,0.5,0,0)
-        _SineMoveFrequency("Sine Move: Frequency", Vector) = (1,1,0,0)
-        [Toggle(_ENABLESINESCALE_ON)] _EnableSineScale("Enable Sine Scale", Float) = 0
-        _SineScaleFrequency("Sine Scale: Frequency", Float) = 2
-        _SineScaleFactor("Sine Scale: Factor", Vector) = (0.2,0.2,0,0)
-        [Toggle(_ENABLEVIBRATE_ON)] _EnableVibrate("Enable Vibrate", Float) = 0
-        _VibrateFade("Vibrate: Fade", Range( 0 , 1)) = 1
-        _VibrateOffset("Vibrate: Offset", Float) = 0.04
-        _VibrateFrequency("Vibrate: Frequency", Float) = 100
-        _VibrateRotation("Vibrate: Rotation", Float) = 4
-        [Toggle(_ENABLEWIND_ON)] _EnableWind("Enable Wind", Float) = 0
-        _WindRotation("Wind: Rotation", Float) = 0
-        _WindMaxRotation("Wind: Max Rotation", Float) = 2
-        _WindRotationWindFactor("Wind: Rotation Wind Factor", Float) = 1
-        _WindSquishFactor("Wind: Squish Factor", Float) = 0.3
-        _WindSquishWindFactor("Wind: Squish Wind Factor", Range( 0 , 1)) = 0
-        [Toggle(_WINDLOCALWIND_ON)] _WindLocalWind("Wind: Local Wind", Float) = 0
-        _WindNoiseScale("Wind: Noise Scale", Float) = 0.1
-        _WindNoiseSpeed("Wind: Noise Speed", Float) = 1
-        _WindMinIntensity("Wind: Min Intensity", Float) = -0.4
-        _WindMaxIntensity("Wind: Max Intensity", Float) = 0.4
-        [Toggle(_WINDHIGHQUALITYNOISE_ON)] _WindHighQualityNoise("Wind: High Quality Noise", Float) = 0
-        [Toggle(_WINDISPARALLAX_ON)] _WindIsParallax("Wind: Is Parallax", Float) = 0
-        _WindXPosition("Wind: X Position", Float) = 0
-        _WindFlip("Wind: Flip", Float) = 0
-        [Toggle(_ENABLESQUISH_ON)] _EnableSquish("Enable Squish", Float) = 0
-        _SquishFade("Squish: Fade", Range( 0 , 1)) = 1
-        _SquishStretch("Squish: Stretch", Float) = 0.1
-        _SquishSquish("Squish: Squish", Float) = 0.1
-        _SquishFlip("Squish: Flip", Range( -1 , 0)) = 0
-        [Toggle(_ENABLECHECKERBOARD_ON)] _EnableCheckerboard("Enable Checkerboard", Float) = 0
-        _CheckerboardDarken("Checkerboard: Darken", Range( 0 , 1)) = 0.5
-        _CheckerboardTiling("Checkerboard: Tiling", Float) = 1
-        [Toggle(_ENABLEFLAME_ON)] _EnableFlame("Enable Flame", Float) = 0
-        _FlameBrightness("Flame: Brightness", Float) = 10
-        _FlameSmooth("Flame: Smooth", Float) = 2
-        _FlameRadius("Flame: Radius", Float) = 0.2
-        _FlameSpeed("Flame: Speed", Vector) = (0,-0.5,0,0)
-        _FlameNoiseFactor("Flame: Noise Factor", Float) = 2.5
-        _FlameNoiseHeightFactor("Flame: Noise Height Factor", Float) = 1.5
-        _FlameNoiseScale("Flame: Noise Scale", Vector) = (1.2,0.8,0,0)
-        [Toggle(_ENABLEGAUSSIANBLUR_ON)] _EnableGaussianBlur("Enable Gaussian Blur", Float) = 0
-        _GaussianBlurFade("Gaussian Blur: Fade", Range( 0 , 1)) = 1
-        _GaussianBlurOffset("Gaussian Blur: Offset", Float) = 0.5
-        [Toggle(_ENABLESHARPEN_ON)] _EnableSharpen("Enable Sharpen", Float) = 0
-        _SharpenFade("Sharpen: Fade", Range( 0 , 1)) = 1
-        _SharpenFactor("Sharpen: Factor", Float) = 4
-        _SharpenOffset("Sharpen: Offset", Float) = 2
-        [Toggle(_ENABLESMOOTHPIXELART_ON)] _EnableSmoothPixelArt("Enable Smooth Pixel Art", Float) = 0
-        [Toggle(_ENABLESMOKE_ON)] _EnableSmoke("Enable Smoke", Float) = 0
-        _SmokeAlpha("Smoke: Alpha", Range( 0 , 1)) = 1
-        _SmokeSmoothness("Smoke: Smoothness", Float) = 1
-        _SmokeNoiseScale("Smoke: Noise Scale", Float) = 0.5
-        _SmokeNoiseFactor("Smoke: Noise Factor", Range( 0 , 1)) = 0.4
-        _SmokeDarkEdge("Smoke: Dark Edge", Range( 0 , 1.5)) = 1
-        [Toggle]_SmokeVertexSeed("Smoke: Vertex Seed", Float) = 0
-        [Toggle(_ENABLECUSTOMFADE_ON)] _EnableCustomFade("Enable Custom Fade", Float) = 0
-        _CustomFadeFadeMask("Custom Fade: Fade Mask", 2D) = "white" {}
-        _CustomFadeSmoothness("Custom Fade: Smoothness", Float) = 2
-        _CustomFadeNoiseScale("Custom Fade: Noise Scale", Vector) = (1,1,0,0)
-        _CustomFadeNoiseFactor("Custom Fade: Noise Factor", Range( 0 , 0.5)) = 0
-        _CustomFadeAlpha("Custom Fade: Alpha", Range( 0 , 1)) = 1
-        [Toggle(_ENABLEWORLDTILING_ON)] _EnableWorldTiling("Enable World Tiling", Float) = 0
-        _WorldTilingScale("World Tiling: Scale", Vector) = (1,1,0,0)
-        _WorldTilingOffset("World Tiling: Offset", Vector) = (0,0,0,0)
-        _WorldTilingPixelsPerUnit("World Tiling: Pixels Per Unit", Float) = 100
-        [Toggle(_ENABLESCREENTILING_ON)] _EnableScreenTiling("Enable Screen Tiling", Float) = 0
-        _ScreenTilingScale("Screen Tiling: Scale", Vector) = (1,1,0,0)
-        _ScreenTilingOffset("Screen Tiling: Offset", Vector) = (0,0,0,0)
-        _ScreenTilingPixelsPerUnit("Screen Tiling: Pixels Per Unit", Float) = 100
+        [Toggle( _ISTEXT_ON )] _IsText( "Is Text", Float ) = 0
+        [Toggle( _ISTEXTMESHPRO_ON )] _IsTextMeshPro( "Is Text Mesh Pro", Float ) = 0
+        _TMPThickness( "TMP: Thickness", Range( -0.99, 0 ) ) = -0.45
+        _TMPSmoothness( "TMP: Smoothness", Float ) = 5
+        [HideInInspector] _UIVertexColorAlwaysGammaSpace( "UIVertexColorAlwaysGammaSpace", Int ) = 0
+        [Toggle( _VERTEXTINTFIRST_ON )] _VertexTintFirst( "Vertex Tint First", Float ) = 0
+        [Toggle( _PIXELPERFECTSPACE_ON )] _PixelPerfectSpace( "Pixel Perfect Space", Float ) = 0
+        [Toggle( _PIXELPERFECTUV_ON )] _PixelPerfectUV( "Pixel Perfect UV", Float ) = 0
+        [Toggle( _SPRITESHEETFIX_ON )] _SpriteSheetFix( "Sprite Sheet Fix", Float ) = 0
+        _SpriteSheetRect( "Sprite Sheet Rect", Vector ) = ( 0, 0, 1, 1 )
+        [Toggle( _TILINGFIX_ON )] _TilingFix( "Tiling Fix", Float ) = 0
+        [Toggle( _RESIZABLETEXTURE_ON )] _ResizableTexture( "Resizable Texture", Float ) = 0
+        [Toggle( _BAKEDMATERIAL_ON )] _BakedMaterial( "Baked Material", Float ) = 0
+        [KeywordEnum( UV,UV_Raw,Object,Object_Scaled,World,UI_Graphic,Screen )] _ShaderSpace( "Shader Space", Float ) = 0
+        _PixelsPerUnit( "Pixels Per Unit", Float ) = 100
+        _ScreenWidthUnits( "Screen Width Units", Float ) = 10
+        _RectWidth( "Rect Width", Float ) = 100
+        _RectHeight( "Rect Height", Float ) = 100
+        [KeywordEnum( None,Full,Mask,Dissolve,Spread )] _ShaderFading( "Shader Fading", Float ) = 0
+        _FadingFade( "Fading: Fade", Range( 0, 1 ) ) = 1
+        _FadingPosition( "Fading: Position", Vector ) = ( 0, 0, 0, 0 )
+        _FadingWidth( "Fading: Width", Float ) = 0.3
+        _FadingNoiseFactor( "Fading: Noise Factor", Float ) = 0.2
+        _FadingNoiseScale( "Fading: Noise Scale", Vector ) = ( 0.2, 0.2, 0, 0 )
+        _FadingMask( "Fading: Mask", 2D ) = "white" {}
+        [Toggle( _TOGGLEUNSCALEDTIME_ON )] _ToggleUnscaledTime( "Toggle: Unscaled Time", Float ) = 0
+        [Toggle( _TOGGLECUSTOMTIME_ON )] _ToggleCustomTime( "Toggle: Custom Time", Float ) = 0
+        _TimeValue( "Time: Value", Float ) = 0
+        [Toggle( _TOGGLETIMESPEED_ON )] _ToggleTimeSpeed( "Toggle: Time Speed", Float ) = 0
+        _TimeSpeed( "Time: Speed", Float ) = 1
+        [Toggle( _TOGGLETIMEFPS_ON )] _ToggleTimeFPS( "Toggle: Time FPS", Float ) = 0
+        _TimeFPS( "Time: FPS", Float ) = 5
+        [Toggle( _TOGGLETIMEFREQUENCY_ON )] _ToggleTimeFrequency( "Toggle: Time Frequency", Float ) = 0
+        _TimeFrequency( "Time: Frequency", Float ) = 2
+        _TimeRange( "Time: Range", Float ) = 0.5
+        _UberNoiseTexture( "Uber Noise Texture", 2D ) = "white" {}
+        [Toggle( _ENABLESTRONGTINT_ON )] _EnableStrongTint( "Enable Strong Tint", Float ) = 0
+        _StrongTintFade( "Strong Tint: Fade", Range( 0, 1 ) ) = 1
+        [HDR][NoAlpha] _StrongTintTint( "Strong Tint: Tint", Color ) = ( 1, 1, 1, 1 )
+        [Toggle( _STRONGTINTCONTRASTTOGGLE_ON )] _StrongTintContrastToggle( "Strong Tint: Contrast Toggle", Float ) = 0
+        _StrongTintContrast( "Strong Tint: Contrast", Float ) = 0
+        [Toggle( _STRONGTINTMASKTOGGLE_ON )] _StrongTintMaskToggle( "Strong Tint: Mask Toggle", Float ) = 0
+        _StrongTintMask( "Strong Tint: Mask", 2D ) = "white" {}
+        [Toggle( _ENABLEADDCOLOR_ON )] _EnableAddColor( "Enable Add Color", Float ) = 0
+        _AddColorFade( "Add Color: Fade", Range( 0, 1 ) ) = 1
+        [HDR] _AddColorColor( "Add Color: Color", Color ) = ( 2.996078, 0, 0, 0 )
+        [Toggle( _ADDCOLORCONTRASTTOGGLE_ON )] _AddColorContrastToggle( "Add Color: Contrast Toggle", Float ) = 0
+        _AddColorContrast( "Add Color: Contrast", Float ) = 0.5
+        [Toggle( _ADDCOLORMASKTOGGLE_ON )] _AddColorMaskToggle( "Add Color: Mask Toggle", Float ) = 0
+        _AddColorMask( "Add Color: Mask", 2D ) = "white" {}
+        [Toggle( _ENABLEALPHATINT_ON )] _EnableAlphaTint( "Enable Alpha Tint", Float ) = 0
+        _AlphaTintFade( "Alpha Tint: Fade", Range( 0, 1 ) ) = 1
+        [HDR] _AlphaTintColor( "Alpha Tint: Color", Color ) = ( 95.87451, 5.019608, 95.87451, 0 )
+        _AlphaTintMinAlpha( "Alpha Tint: Min Alpha", Range( 0, 1 ) ) = 0.02
+        [Toggle( _ENABLESHADOW_ON )] _EnableShadow( "Enable Shadow", Float ) = 0
+        _ShadowFade( "Shadow: Fade", Range( 0, 1 ) ) = 1
+        _ShadowOffset( "Shadow: Offset", Vector ) = ( 0.05, -0.05, 0, 0 )
+        _ShadowColor( "Shadow: Color", Color ) = ( 0, 0, 0, 0 )
+        [Toggle( _ENABLEBRIGHTNESS_ON )] _EnableBrightness( "Enable Brightness", Float ) = 0
+        _Brightness( "Brightness", Float ) = 1
+        [Toggle( _ENABLECONTRAST_ON )] _EnableContrast( "Enable Contrast", Float ) = 0
+        _Contrast( "Contrast", Float ) = 1
+        [Toggle( _ENABLESATURATION_ON )] _EnableSaturation( "Enable Saturation", Float ) = 0
+        _Saturation( "Saturation", Float ) = 1
+        [Toggle( _ENABLEHUE_ON )] _EnableHue( "Enable Hue", Float ) = 0
+        _Hue( "Hue", Range( -1, 1 ) ) = 0
+        [Toggle( _ENABLERECOLORRGB_ON )] _EnableRecolorRGB( "Enable Recolor RGB", Float ) = 0
+        _RecolorRGBFade( "Recolor RGB: Fade", Range( 0, 1 ) ) = 1
+        [HDR] _RecolorRGBRedTint( "Recolor RGB: Red Tint", Color ) = ( 1, 1, 1, 0.5019608 )
+        [HDR] _RecolorRGBGreenTint( "Recolor RGB: Green Tint", Color ) = ( 1, 1, 1, 0.5019608 )
+        [HDR] _RecolorRGBBlueTint( "Recolor RGB: Blue Tint", Color ) = ( 1, 1, 1, 0.5019608 )
+        [Toggle( _RECOLORRGBTEXTURETOGGLE_ON )] _RecolorRGBTextureToggle( "Recolor RGB: Texture Toggle", Float ) = 0
+        _RecolorRGBTexture( "Recolor RGB: Texture", 2D ) = "white" {}
+        [Toggle( _ENABLERECOLORRGBYCP_ON )] _EnableRecolorRGBYCP( "Enable Recolor RGBYCP", Float ) = 0
+        _RecolorRGBYCPFade( "Recolor RGBYCP: Fade", Range( 0, 1 ) ) = 1
+        [HDR] _RecolorRGBYCPRedTint( "Recolor RGBYCP: Red Tint", Color ) = ( 1, 1, 1, 0.5019608 )
+        [HDR] _RecolorRGBYCPYellowTint( "Recolor RGBYCP: Yellow Tint", Color ) = ( 1, 1, 1, 0.5019608 )
+        [HDR] _RecolorRGBYCPGreenTint( "Recolor RGBYCP: Green Tint", Color ) = ( 1, 1, 1, 0.5019608 )
+        [HDR] _RecolorRGBYCPCyanTint( "Recolor RGBYCP: Cyan Tint", Color ) = ( 1, 1, 1, 0.5019608 )
+        [HDR] _RecolorRGBYCPBlueTint( "Recolor RGBYCP: Blue Tint", Color ) = ( 1, 1, 1, 0.5019608 )
+        [HDR] _RecolorRGBYCPPurpleTint( "Recolor RGBYCP: Purple Tint", Color ) = ( 1, 1, 1, 0.5019608 )
+        [Toggle( _RECOLORRGBYCPTEXTURETOGGLE_ON )] _RecolorRGBYCPTextureToggle( "Recolor RGBYCP: Texture Toggle", Float ) = 0
+        _RecolorRGBYCPTexture( "Recolor RGBYCP: Texture", 2D ) = "white" {}
+        [Toggle( _ENABLEINNEROUTLINE_ON )] _EnableInnerOutline( "Enable Inner Outline", Float ) = 0
+        _InnerOutlineFade( "Inner Outline: Fade", Range( 0, 1 ) ) = 1
+        [HDR] _InnerOutlineColor( "Inner Outline: Color", Color ) = ( 11.98431, 1.254902, 1.254902, 1 )
+        _InnerOutlineWidth( "Inner Outline: Width", Float ) = 0.02
+        [Toggle( _INNEROUTLINEDISTORTIONTOGGLE_ON )] _InnerOutlineDistortionToggle( "Inner Outline: Distortion Toggle", Float ) = 0
+        _InnerOutlineDistortionIntensity( "Inner Outline: Distortion Intensity", Vector ) = ( 0.01, 0.01, 0, 0 )
+        _InnerOutlineNoiseScale( "Inner Outline: Noise Scale", Vector ) = ( 4, 4, 0, 0 )
+        _InnerOutlineNoiseSpeed( "Inner Outline: Noise Speed", Vector ) = ( 0, 0.1, 0, 0 )
+        [Toggle( _INNEROUTLINETEXTURETOGGLE_ON )] _InnerOutlineTextureToggle( "Inner Outline: Texture Toggle", Float ) = 0
+        _InnerOutlineTintTexture( "Inner Outline: Tint Texture", 2D ) = "white" {}
+        _InnerOutlineTextureSpeed( "Inner Outline: Texture Speed", Vector ) = ( 0.5, 0, 0, 0 )
+        [Toggle( _INNEROUTLINEOUTLINEONLYTOGGLE_ON )] _InnerOutlineOutlineOnlyToggle( "Inner Outline: Outline Only Toggle", Float ) = 0
+        [Toggle( _ENABLEOUTEROUTLINE_ON )] _EnableOuterOutline( "Enable Outer Outline", Float ) = 0
+        _OuterOutlineFade( "Outer Outline: Fade", Range( 0, 1 ) ) = 1
+        [HDR] _OuterOutlineColor( "Outer Outline: Color", Color ) = ( 0, 0, 0, 1 )
+        _OuterOutlineWidth( "Outer Outline: Width", Float ) = 0.04
+        [Toggle( _OUTEROUTLINEDISTORTIONTOGGLE_ON )] _OuterOutlineDistortionToggle( "Outer Outline: Distortion Toggle", Float ) = 0
+        _OuterOutlineDistortionIntensity( "Outer Outline: Distortion Intensity", Vector ) = ( 0.01, 0.01, 0, 0 )
+        _OuterOutlineNoiseScale( "Outer Outline: Noise Scale", Vector ) = ( 4, 4, 0, 0 )
+        _OuterOutlineNoiseSpeed( "Outer Outline: Noise Speed", Vector ) = ( 0, 0.1, 0, 0 )
+        [Toggle( _OUTEROUTLINETEXTURETOGGLE_ON )] _OuterOutlineTextureToggle( "Outer Outline: Texture Toggle", Float ) = 0
+        _OuterOutlineTintTexture( "Outer Outline: Tint Texture", 2D ) = "white" {}
+        _OuterOutlineTextureSpeed( "Outer Outline: Texture Speed", Vector ) = ( 0.5, 0, 0, 0 )
+        [Toggle( _OUTEROUTLINEOUTLINEONLYTOGGLE_ON )] _OuterOutlineOutlineOnlyToggle( "Outer Outline: Outline Only Toggle", Float ) = 0
+        [Toggle( _ENABLEPIXELOUTLINE_ON )] _EnablePixelOutline( "Enable Pixel Outline", Float ) = 0
+        _PixelOutlineFade( "Pixel Outline: Fade", Range( 0, 1 ) ) = 1
+        [HDR] _PixelOutlineColor( "Pixel Outline: Color", Color ) = ( 0, 0, 0, 1 )
+        _PixelOutlineWidth( "Pixel Outline: Width", Float ) = 1
+        _PixelOutlineAlphaLimit( "Pixel Outline: Alpha Limit", Range( 0, 1 ) ) = 0.5
+        [Toggle( _PIXELOUTLINETEXTURETOGGLE_ON )] _PixelOutlineTextureToggle( "Pixel Outline: Texture Toggle", Float ) = 0
+        _PixelOutlineTintTexture( "Pixel Outline: Tint Texture", 2D ) = "white" {}
+        _PixelOutlineTextureSpeed( "Pixel Outline: Texture Speed", Vector ) = ( 0.5, 0, 0, 0 )
+        [Toggle( _PIXELOUTLINEOUTLINEONLYTOGGLE_ON )] _PixelOutlineOutlineOnlyToggle( "Pixel Outline: Outline Only Toggle", Float ) = 0
+        [Toggle( _ENABLEADDHUE_ON )] _EnableAddHue( "Enable Add Hue", Float ) = 0
+        _AddHueFade( "Add Hue: Fade", Range( 0, 1 ) ) = 1
+        _AddHueSpeed( "Add Hue: Speed", Float ) = 1
+        _AddHueBrightness( "Add Hue: Brightness", Float ) = 2
+        _AddHueSaturation( "Add Hue: Saturation", Range( 0, 1 ) ) = 1
+        _AddHueContrast( "Add Hue: Contrast", Float ) = 0.5
+        [Toggle( _ADDHUEMASKTOGGLE_ON )] _AddHueMaskToggle( "Add Hue: Mask Toggle", Float ) = 0
+        _AddHueMask( "Add Hue: Mask", 2D ) = "white" {}
+        [Toggle( _ENABLEPINGPONGGLOW_ON )] _EnablePingPongGlow( "Enable Ping-Pong Glow", Float ) = 0
+        _PingPongGlowFade( "Ping-Pong Glow: Fade", Range( 0, 1 ) ) = 1
+        [HDR] _PingPongGlowFrom( "Ping-Pong Glow: From", Color ) = ( 5.992157, 0.1882353, 0.1882353, 0 )
+        [HDR] _PingPongGlowTo( "Ping-Pong Glow: To", Color ) = ( 0.1882353, 0.1882353, 5.992157, 0 )
+        _PingPongGlowFrequency( "Ping-Pong Glow: Frequency", Float ) = 3
+        _PingPongGlowContrast( "Ping-Pong Glow: Contrast", Float ) = 1
+        [Toggle( _ENABLESHIFTHUE_ON )] _EnableShiftHue( "Enable Shift Hue", Float ) = 0
+        _ShiftHueSpeed( "Shift Hue: Speed", Float ) = 0.5
+        [Toggle( _ENABLEINKSPREAD_ON )] _EnableInkSpread( "Enable Ink Spread", Float ) = 0
+        _InkSpreadFade( "Ink Spread: Fade", Range( 0, 1 ) ) = 1
+        [HDR] _InkSpreadColor( "Ink Spread: Color", Color ) = ( 8.47419, 5.013525, 0.08873497, 0 )
+        _InkSpreadContrast( "Ink Spread: Contrast", Float ) = 2
+        _InkSpreadDistance( "Ink Spread: Distance", Float ) = 3
+        _InkSpreadPosition( "Ink Spread: Position", Vector ) = ( 0.5, -1, 0, 0 )
+        _InkSpreadWidth( "Ink Spread: Width", Float ) = 0.2
+        _InkSpreadNoiseScale( "Ink Spread: Noise Scale", Vector ) = ( 0.4, 0.4, 0, 0 )
+        _InkSpreadNoiseFactor( "Ink Spread: Noise Factor", Float ) = 0.5
+        [Toggle( _ENABLEBLACKTINT_ON )] _EnableBlackTint( "Enable Black Tint", Float ) = 0
+        _BlackTintFade( "Black Tint: Fade", Range( 0, 1 ) ) = 1
+        [HDR] _BlackTintColor( "Black Tint: Color", Color ) = ( 0, 0, 1, 0 )
+        _BlackTintPower( "Black Tint: Power", Float ) = 4
+        [Toggle( _ENABLESINEGLOW_ON )] _EnableSineGlow( "Enable Sine Glow", Float ) = 0
+        _SineGlowFade( "Sine Glow: Fade", Range( 0, 1 ) ) = 1
+        [HDR] _SineGlowColor( "Sine Glow: Color", Color ) = ( 0, 2.007843, 2.996078, 0 )
+        _SineGlowContrast( "Sine Glow: Contrast", Float ) = 1
+        _SineGlowFrequency( "Sine Glow: Frequency", Float ) = 4
+        _SineGlowMin( "Sine Glow: Min", Float ) = 0
+        _SineGlowMax( "Sine Glow: Max", Float ) = 1
+        [Toggle( _SINEGLOWMASKTOGGLE_ON )] _SineGlowMaskToggle( "Sine Glow: Mask Toggle", Float ) = 0
+        _SineGlowMask( "Sine Glow: Mask", 2D ) = "white" {}
+        [Toggle( _ENABLESPLITTONING_ON )] _EnableSplitToning( "Enable Split Toning", Float ) = 0
+        _SplitToningFade( "Split Toning: Fade", Range( 0, 1 ) ) = 1
+        [HDR] _SplitToningHighlightsColor( "Split Toning: Highlights Color", Color ) = ( 1, 0.1, 0.1, 0 )
+        [HDR] _SplitToningShadowsColor( "Split Toning: Shadows Color", Color ) = ( 0.1, 0.4000002, 1, 0 )
+        _SplitToningContrast( "Split Toning: Contrast", Float ) = 1
+        _SplitToningBalance( "Split Toning: Balance", Float ) = 1
+        _SplitToningShift( "Split Toning: Shift", Range( -1, 1 ) ) = 0
+        [Toggle( _ENABLECOLORREPLACE_ON )] _EnableColorReplace( "Enable Color Replace", Float ) = 0
+        _ColorReplaceFade( "Color Replace: Fade", Range( 0, 1 ) ) = 1
+        _ColorReplaceFromColor( "Color Replace: From Color", Color ) = ( 0, 0, 0, 0 )
+        [HDR] _ColorReplaceToColor( "Color Replace: To Color", Color ) = ( 0, 0, 0.2, 0 )
+        _ColorReplaceRange( "Color Replace: Range", Float ) = 0.05
+        _ColorReplaceSmoothness( "Color Replace: Smoothness", Float ) = 0.1
+        _ColorReplaceContrast( "Color Replace: Contrast", Float ) = 1
+        [Toggle( _ENABLENEGATIVE_ON )] _EnableNegative( "Enable Negative", Float ) = 0
+        _NegativeFade( "Negative: Fade", Range( 0, 1 ) ) = 1
+        [Toggle( _ENABLEHOLOGRAM_ON )] _EnableHologram( "Enable Hologram", Float ) = 0
+        _HologramFade( "Hologram: Fade", Range( 0, 1 ) ) = 1
+        [HDR] _HologramTint( "Hologram: Tint", Color ) = ( 0.3137255, 1.662745, 2.996078, 1 )
+        _HologramContrast( "Hologram: Contrast", Float ) = 1
+        _HologramLineFrequency( "Hologram: Line Frequency", Float ) = 500
+        _HologramLineGap( "Hologram: Line Gap", Range( 0, 5 ) ) = 3
+        _HologramLineSpeed( "Hologram: Line Speed", Float ) = 0.01
+        _HologramMinAlpha( "Hologram: Min Alpha", Range( 0, 1 ) ) = 0.2
+        _HologramDistortionOffset( "Hologram: Distortion Offset", Float ) = 0.5
+        _HologramDistortionSpeed( "Hologram: Distortion Speed", Float ) = 2
+        _HologramDistortionDensity( "Hologram: Distortion Density", Float ) = 0.5
+        _HologramDistortionScale( "Hologram: Distortion Scale", Float ) = 10
+        [Toggle( _ENABLEGLITCH_ON )] _EnableGlitch( "Enable Glitch", Float ) = 0
+        _GlitchFade( "Glitch: Fade", Range( 0, 1 ) ) = 1
+        _GlitchMaskMin( "Glitch: Mask Min", Range( 0, 1 ) ) = 0.4
+        _GlitchMaskScale( "Glitch: Mask Scale", Vector ) = ( 0, 0.2, 0, 0 )
+        _GlitchMaskSpeed( "Glitch: Mask Speed", Vector ) = ( 0, 4, 0, 0 )
+        _GlitchHueSpeed( "Glitch: Hue Speed", Float ) = 1
+        _GlitchBrightness( "Glitch: Brightness", Float ) = 4
+        _GlitchNoiseScale( "Glitch: Noise Scale", Vector ) = ( 0, 3, 0, 0 )
+        _GlitchNoiseSpeed( "Glitch: Noise Speed", Vector ) = ( 0, 1, 0, 0 )
+        _GlitchDistortion( "Glitch: Distortion", Vector ) = ( 0.1, 0, 0, 0 )
+        _GlitchDistortionScale( "Glitch: Distortion Scale", Vector ) = ( 0, 3, 0, 0 )
+        _GlitchDistortionSpeed( "Glitch: Distortion Speed", Vector ) = ( 0, 1, 0, 0 )
+        [Toggle( _ENABLEFROZEN_ON )] _EnableFrozen( "Enable Frozen", Float ) = 0
+        _FrozenFade( "Frozen: Fade", Range( 0, 1 ) ) = 1
+        [HDR] _FrozenTint( "Frozen: Tint", Color ) = ( 1.819608, 4.611765, 5.992157, 0 )
+        _FrozenContrast( "Frozen: Contrast", Float ) = 2
+        [HDR] _FrozenSnowColor( "Frozen: Snow Color", Color ) = ( 1.123529, 1.373203, 1.498039, 0 )
+        _FrozenSnowContrast( "Frozen: Snow Contrast", Float ) = 1
+        _FrozenSnowDensity( "Frozen: Snow Density", Range( 0, 1 ) ) = 0.25
+        _FrozenSnowScale( "Frozen: Snow Scale", Vector ) = ( 0.1, 0.1, 0, 0 )
+        [HDR] _FrozenHighlightColor( "Frozen: Highlight Color", Color ) = ( 1.797647, 4.604501, 5.992157, 1 )
+        _FrozenHighlightContrast( "Frozen: Highlight Contrast", Float ) = 2
+        _FrozenHighlightDensity( "Frozen: Highlight Density", Range( 0, 1 ) ) = 1
+        _FrozenHighlightSpeed( "Frozen: Highlight Speed", Vector ) = ( 0.1, 0.1, 0, 0 )
+        _FrozenHighlightScale( "Frozen: Highlight Scale", Vector ) = ( 0.2, 0.2, 0, 0 )
+        _FrozenHighlightDistortion( "Frozen: Highlight Distortion", Vector ) = ( 0.5, 0.5, 0, 0 )
+        _FrozenHighlightDistortionSpeed( "Frozen: Highlight Distortion Speed", Vector ) = ( -0.05, -0.05, 0, 0 )
+        _FrozenHighlightDistortionScale( "Frozen: Highlight Distortion Scale", Vector ) = ( 0.2, 0.2, 0, 0 )
+        [Toggle( _ENABLERAINBOW_ON )] _EnableRainbow( "Enable Rainbow", Float ) = 0
+        _RainbowFade( "Rainbow: Fade", Range( 0, 1 ) ) = 1
+        _RainbowBrightness( "Rainbow: Brightness", Float ) = 2
+        _RainbowSaturation( "Rainbow: Saturation", Range( 0, 1 ) ) = 1
+        _RainbowContrast( "Rainbow: Contrast", Float ) = 1
+        _RainbowSpeed( "Rainbow: Speed", Float ) = 1
+        _RainbowDensity( "Rainbow: Density", Float ) = 0.5
+        _RainbowCenter( "Rainbow: Center", Vector ) = ( 0, 0, 0, 0 )
+        _RainbowNoiseScale( "Rainbow: Noise Scale", Vector ) = ( 0.2, 0.2, 0, 0 )
+        _RainbowNoiseFactor( "Rainbow: Noise Factor", Float ) = 0.2
+        [Toggle( _ENABLECAMOUFLAGE_ON )] _EnableCamouflage( "Enable Camouflage", Float ) = 0
+        _CamouflageFade( "Camouflage: Fade", Range( 0, 1 ) ) = 1
+        _CamouflageBaseColor( "Camouflage: Base Color", Color ) = ( 0.7450981, 0.7254902, 0.5686275, 0 )
+        _CamouflageContrast( "Camouflage: Contrast", Float ) = 1
+        _CamouflageColorA( "Camouflage: Color A", Color ) = ( 0.627451, 0.5882353, 0.4313726, 0 )
+        _CamouflageDensityA( "Camouflage: Density A", Range( 0, 1 ) ) = 0.4
+        _CamouflageSmoothnessA( "Camouflage: Smoothness A", Range( 0, 1 ) ) = 0.2
+        _CamouflageNoiseScaleA( "Camouflage: Noise Scale A", Vector ) = ( 0.25, 0.25, 0, 0 )
+        _CamouflageColorB( "Camouflage: Color B", Color ) = ( 0.4705882, 0.4313726, 0.3137255, 0 )
+        _CamouflageDensityB( "Camouflage: Density B", Range( 0, 1 ) ) = 0.4
+        _CamouflageSmoothnessB( "Camouflage: Smoothness B", Range( 0, 1 ) ) = 0.2
+        _CamouflageNoiseScaleB( "Camouflage: Noise Scale B", Vector ) = ( 0.25, 0.25, 0, 0 )
+        [Toggle( _CAMOUFLAGEANIMATIONTOGGLE_ON )] _CamouflageAnimationToggle( "Camouflage: Animation Toggle", Float ) = 0
+        _CamouflageDistortionSpeed( "Camouflage: Distortion Speed", Vector ) = ( 0.1, 0.1, 0, 0 )
+        _CamouflageDistortionIntensity( "Camouflage: Distortion Intensity", Vector ) = ( 0.1, 0.1, 0, 0 )
+        _CamouflageDistortionScale( "Camouflage: Distortion Scale", Vector ) = ( 0.5, 0.5, 0, 0 )
+        [Toggle( _ENABLEMETAL_ON )] _EnableMetal( "Enable Metal", Float ) = 0
+        _MetalFade( "Metal: Fade", Range( 0, 1 ) ) = 1
+        [HDR] _MetalColor( "Metal: Color", Color ) = ( 5.992157, 3.639216, 0.3137255, 1 )
+        _MetalContrast( "Metal: Contrast", Float ) = 2
+        [HDR] _MetalHighlightColor( "Metal: Highlight Color", Color ) = ( 5.992157, 3.796078, 0.6588235, 1 )
+        _MetalHighlightDensity( "Metal: Highlight Density", Range( 0, 1 ) ) = 1
+        _MetalHighlightContrast( "Metal: Highlight Contrast", Float ) = 2
+        _MetalNoiseScale( "Metal: Noise Scale", Vector ) = ( 0.25, 0.25, 0, 0 )
+        _MetalNoiseSpeed( "Metal: Noise Speed", Vector ) = ( 0.05, 0.05, 0, 0 )
+        _MetalNoiseDistortionScale( "Metal: Noise Distortion Scale", Vector ) = ( 0.2, 0.2, 0, 0 )
+        _MetalNoiseDistortionSpeed( "Metal: Noise Distortion Speed", Vector ) = ( -0.05, -0.05, 0, 0 )
+        _MetalNoiseDistortion( "Metal: Noise Distortion", Vector ) = ( 0.5, 0.5, 0, 0 )
+        [Toggle( _METALMASKTOGGLE_ON )] _MetalMaskToggle( "Metal: Mask Toggle", Float ) = 0
+        [NoScaleOffset] _MetalMask( "Metal: Mask", 2D ) = "white" {}
+        [Toggle( _ENABLESHINE_ON )] _EnableShine( "Enable Shine", Float ) = 0
+        _ShineFade( "Shine: Fade", Range( 0, 1 ) ) = 1
+        [HDR] _ShineColor( "Shine: Color", Color ) = ( 11.98431, 11.98431, 11.98431, 0 )
+        _ShineSaturation( "Shine: Saturation", Range( 0, 1 ) ) = 0.5
+        _ShineContrast( "Shine: Contrast", Float ) = 2
+        _ShineWidth( "Shine: Width", Float ) = 0.1
+        _ShineSpeed( "Shine: Speed", Float ) = 5
+        _ShineRotation( "Shine: Rotation", Range( 0, 360 ) ) = 30
+        _ShineSmooth( "Shine: Smoothness", Float ) = 1
+        _ShineFrequency( "Shine: Frequency", Float ) = 0.3
+        [Toggle( _SHINEMASKTOGGLE_ON )] _ShineMaskToggle( "Shine: Mask Toggle", Float ) = 0
+        [NoScaleOffset] _ShineMask( "Shine: Mask", 2D ) = "white" {}
+        [Toggle( _ENABLEBURN_ON )] _EnableBurn( "Enable Burn", Float ) = 0
+        _BurnFade( "Burn: Fade", Range( 0, 1 ) ) = 1
+        _BurnPosition( "Burn: Position", Vector ) = ( 0, 5, 0, 0 )
+        _BurnRadius( "Burn: Radius", Float ) = 5
+        [HDR] _BurnEdgeColor( "Burn: Edge Color", Color ) = ( 11.98431, 1.129412, 0.1254902, 0 )
+        _BurnWidth( "Burn: Width", Float ) = 0.1
+        _BurnEdgeNoiseScale( "Burn: Edge Noise Scale", Vector ) = ( 0.3, 0.3, 0, 0 )
+        _BurnEdgeNoiseFactor( "Burn: Edge Noise Factor", Float ) = 0.5
+        [HDR] _BurnInsideColor( "Burn: Inside Color", Color ) = ( 0.75, 0.5625, 0.525, 0 )
+        _BurnInsideContrast( "Burn: Inside Contrast", Float ) = 2
+        [HDR] _BurnInsideNoiseColor( "Burn: Inside Noise Color", Color ) = ( 3084.047, 257.0039, 0, 0 )
+        _BurnInsideNoiseFactor( "Burn: Inside Noise Factor", Float ) = 0.2
+        _BurnInsideNoiseScale( "Burn: Inside Noise Scale", Vector ) = ( 0.5, 0.5, 0, 0 )
+        _BurnSwirlFactor( "Burn: Swirl Factor", Float ) = 1
+        _BurnSwirlNoiseScale( "Burn: Swirl Noise Scale", Vector ) = ( 0.1, 0.1, 0, 0 )
+        [Toggle( _ENABLEPOISON_ON )] _EnablePoison( "Enable Poison", Float ) = 0
+        _PoisonFade( "Poison: Fade", Range( 0, 1 ) ) = 1
+        [HDR] _PoisonColor( "Poison: Color", Color ) = ( 0.3137255, 2.996078, 0.3137255, 0 )
+        _PoisonDensity( "Poison: Density", Float ) = 3
+        _PoisonRecolorFactor( "Poison: Recolor Factor", Range( 0, 1 ) ) = 0.5
+        _PoisonShiftSpeed( "Poison: Shift Speed", Float ) = 0.2
+        _PoisonNoiseBrightness( "Poison: Noise Brightness", Float ) = 2
+        _PoisonNoiseScale( "Poison: Noise Scale", Vector ) = ( 0.2, 0.2, 0, 0 )
+        _PoisonNoiseSpeed( "Poison: Noise Speed", Vector ) = ( 0, -0.2, 0, 0 )
+        [Toggle( _ENABLEENCHANTED_ON )] _EnableEnchanted( "Enable Enchanted", Float ) = 0
+        _EnchantedFade( "Enchanted: Fade", Range( 0, 1 ) ) = 1
+        _EnchantedSpeed( "Enchanted: Speed", Vector ) = ( 0, 1, 0, 0 )
+        _EnchantedScale( "Enchanted: Scale", Vector ) = ( 0.1, 0.1, 0, 0 )
+        _EnchantedBrightness( "Enchanted: Brightness", Float ) = 1
+        _EnchantedContrast( "Enchanted: Contrast", Float ) = 0.5
+        _EnchantedReduce( "Enchanted: Reduce", Range( 0, 2 ) ) = 0
+        [Toggle( _ENCHANTEDRAINBOWTOGGLE_ON )] _EnchantedRainbowToggle( "Enchanted: Rainbow Toggle", Float ) = 0
+        _EnchantedRainbowSpeed( "Enchanted: Rainbow Speed", Float ) = 0.5
+        _EnchantedRainbowDensity( "Enchanted: Rainbow Density", Float ) = 0.5
+        _EnchantedRainbowSaturation( "Enchanted: Rainbow Saturation", Float ) = 0.8
+        [HDR] _EnchantedLowColor( "Enchanted: Low Color", Color ) = ( 2.996078, 0, 0, 0 )
+        [HDR] _EnchantedHighColor( "Enchanted: High Color", Color ) = ( 0, 0.7098798, 4.237095, 0 )
+        [Toggle( _ENCHANTEDLERPTOGGLE_ON )] _EnchantedLerpToggle( "Enchanted: Lerp Toggle", Float ) = 0
+        [Toggle( _ENABLESHIFTING_ON )] _EnableShifting( "Enable Shifting", Float ) = 0
+        _ShiftingFade( "Shifting: Fade", Range( 0, 1 ) ) = 1
+        _ShiftingSpeed( "Shifting: Speed", Float ) = 0.5
+        _ShiftingDensity( "Shifting: Density", Float ) = 1.5
+        _ShiftingBrightness( "Shifting: Brightness", Float ) = 1
+        _ShiftingContrast( "Shifting: Contrast", Float ) = 0.5
+        [Toggle( _SHIFTINGRAINBOWTOGGLE_ON )] _ShiftingRainbowToggle( "Shifting: Rainbow Toggle", Float ) = 0
+        _ShiftingSaturation( "Shifting: Saturation", Float ) = 0.8
+        [HDR] _ShiftingColorA( "Shifting: Color A", Color ) = ( 1.498039, 0, 0, 0 )
+        [HDR] _ShiftingColorB( "Shifting: Color B", Color ) = ( 1.498039, 0.7490196, 0, 0 )
+        [Toggle( _ENABLETEXTURELAYER1_ON )] _EnableTextureLayer1( "Enable Texture Layer 1", Float ) = 0
+        _TextureLayer1Fade( "Texture Layer 1: Fade", Range( 0, 1 ) ) = 1
+        _TextureLayer1Texture( "Texture Layer 1: Texture", 2D ) = "white" {}
+        [HDR] _TextureLayer1Color( "Texture Layer 1: Color", Color ) = ( 0.4494117, 1.298301, 2.996079, 1 )
+        _TextureLayer1Scale( "Texture Layer 1: Scale", Vector ) = ( 1, 1, 0, 0 )
+        _TextureLayer1Offset( "Texture Layer 1: Offset", Vector ) = ( 0, 0, 0, 0 )
+        [Toggle( _TEXTURELAYER1CONTRASTTOGGLE_ON )] _TextureLayer1ContrastToggle( "Texture Layer 1: Contrast Toggle", Float ) = 0
+        _TextureLayer1Contrast( "Texture Layer 1: Contrast", Float ) = 1
+        [Toggle( _TEXTURELAYER1SCROLLTOGGLE_ON )] _TextureLayer1ScrollToggle( "Texture Layer 1: Scroll Toggle", Float ) = 0
+        _TextureLayer1ScrollSpeed( "Texture Layer 1: Scroll Speed", Vector ) = ( 0, 1, 0, 0 )
+        [Toggle( _TEXTURELAYER1SHEETTOGGLE_ON )] _TextureLayer1SheetToggle( "Texture Layer 1: Sheet Toggle", Float ) = 1
+        _TextureLayer1Columns( "Texture Layer 1: Columns", Int ) = 3
+        _TextureLayer1Rows( "Texture Layer 1: Rows", Int ) = 3
+        _TextureLayer1Speed( "Texture Layer 1: Speed", Float ) = 20
+        _TextureLayer1StartFrame( "Texture Layer 1: Start Frame", Int ) = 0
+        _TextureLayer1EdgeClip( "Texture Layer 1: Edge Clip", Range( 0, 1 ) ) = 0.005
+        [Toggle( _ENABLETEXTURELAYER2_ON )] _EnableTextureLayer2( "Enable Texture Layer 2", Float ) = 0
+        _TextureLayer2Fade( "Texture Layer 2: Fade", Range( 0, 1 ) ) = 1
+        _TextureLayer2Texture( "Texture Layer 2: Texture", 2D ) = "white" {}
+        [HDR] _TextureLayer2Color( "Texture Layer 2: Color", Color ) = ( 0.4494117, 1.298301, 2.996079, 1 )
+        _TextureLayer2Scale( "Texture Layer 2: Scale", Vector ) = ( 1, 1, 0, 0 )
+        _TextureLayer2Offset( "Texture Layer 2: Offset", Vector ) = ( 0, 0, 0, 0 )
+        [Toggle( _TEXTURELAYER2CONTRASTTOGGLE_ON )] _TextureLayer2ContrastToggle( "Texture Layer 2: Contrast Toggle", Float ) = 0
+        _TextureLayer2Contrast( "Texture Layer 2: Contrast", Float ) = 1
+        [Toggle( _TEXTURELAYER2SCROLLTOGGLE_ON )] _TextureLayer2ScrollToggle( "Texture Layer 2: Scroll Toggle", Float ) = 0
+        _TextureLayer2ScrollSpeed( "Texture Layer 2: Scroll Speed", Vector ) = ( 0, 1, 0, 0 )
+        [Toggle( _TEXTURELAYER2SHEETTOGGLE_ON )] _TextureLayer2SheetToggle( "Texture Layer 2: Sheet Toggle", Float ) = 1
+        _TextureLayer2Columns( "Texture Layer 2: Columns", Int ) = 3
+        _TextureLayer2Rows( "Texture Layer 2: Rows", Int ) = 3
+        _TextureLayer2Speed( "Texture Layer 2: Speed", Float ) = 20
+        _TextureLayer2StartFrame( "Texture Layer 2: Start Frame", Int ) = 0
+        _TextureLayer2EdgeClip( "Texture Layer 2: Edge Clip", Range( 0, 1 ) ) = 0.005
+        [Toggle( _ENABLEFULLALPHADISSOLVE_ON )] _EnableFullAlphaDissolve( "Enable Full Alpha Dissolve", Float ) = 0
+        _FullAlphaDissolveFade( "Full Alpha Dissolve: Fade", Range( 0, 1 ) ) = 0.5
+        _FullAlphaDissolveWidth( "Full Alpha Dissolve: Width", Float ) = 0.5
+        _FullAlphaDissolveNoiseScale( "Full Alpha Dissolve: Noise Scale", Vector ) = ( 0.1, 0.1, 0, 0 )
+        [Toggle( _ENABLEFULLGLOWDISSOLVE_ON )] _EnableFullGlowDissolve( "Enable Full Glow Dissolve", Float ) = 0
+        _FullGlowDissolveFade( "Full Glow Dissolve: Fade", Range( 0, 1 ) ) = 0.5
+        _FullGlowDissolveWidth( "Full Glow Dissolve: Width", Float ) = 0.5
+        [HDR] _FullGlowDissolveEdgeColor( "Full Glow Dissolve: Edge Color", Color ) = ( 11.98431, 0.627451, 0.627451, 0 )
+        _FullGlowDissolveNoiseScale( "Full Glow Dissolve: Noise Scale", Vector ) = ( 0.1, 0.1, 0, 0 )
+        [Toggle( _ENABLESOURCEALPHADISSOLVE_ON )] _EnableSourceAlphaDissolve( "Enable Source Alpha Dissolve", Float ) = 0
+        _SourceAlphaDissolveFade( "Source Alpha Dissolve: Fade", Float ) = 1
+        _SourceAlphaDissolvePosition( "Source Alpha Dissolve: Position", Vector ) = ( 0, 0, 0, 0 )
+        _SourceAlphaDissolveWidth( "Source Alpha Dissolve: Width", Float ) = 0.2
+        _SourceAlphaDissolveNoiseScale( "Source Alpha Dissolve: Noise Scale", Vector ) = ( 0.3, 0.3, 0, 0 )
+        _SourceAlphaDissolveNoiseFactor( "Source Alpha Dissolve: Noise Factor", Float ) = 0.2
+        [Toggle] _SourceAlphaDissolveInvert( "Source Alpha Dissolve: Invert", Float ) = 0
+        [Toggle( _ENABLESOURCEGLOWDISSOLVE_ON )] _EnableSourceGlowDissolve( "Enable Source Glow Dissolve", Float ) = 0
+        _SourceGlowDissolveFade( "Source Glow Dissolve: Fade", Float ) = 1
+        _SourceGlowDissolvePosition( "Source Glow Dissolve: Position", Vector ) = ( 0, 0, 0, 0 )
+        _SourceGlowDissolveWidth( "Source Glow Dissolve: Width", Float ) = 0.1
+        [HDR] _SourceGlowDissolveEdgeColor( "Source Glow Dissolve: Edge Color", Color ) = ( 11.98431, 0.627451, 0.627451, 0 )
+        _SourceGlowDissolveNoiseScale( "Source Glow Dissolve: Noise Scale", Vector ) = ( 0.3, 0.3, 0, 0 )
+        _SourceGlowDissolveNoiseFactor( "Source Glow Dissolve: Noise Factor", Float ) = 0.2
+        [Toggle] _SourceGlowDissolveInvert( "Source Glow Dissolve: Invert", Float ) = 0
+        [Toggle( _ENABLEHALFTONE_ON )] _EnableHalftone( "Enable Halftone", Float ) = 0
+        _HalftoneFade( "Halftone: Fade", Float ) = 1
+        _HalftonePosition( "Halftone: Position", Vector ) = ( 0, 0, 0, 0 )
+        _HalftoneTiling( "Halftone: Tiling", Float ) = 4
+        _HalftoneFadeWidth( "Halftone: Width", Float ) = 1.5
+        [Toggle] _HalftoneInvert( "Halftone: Invert", Float ) = 0
+        [Toggle( _ENABLEDIRECTIONALALPHAFADE_ON )] _EnableDirectionalAlphaFade( "Enable Directional Alpha Fade", Float ) = 0
+        _DirectionalAlphaFadeFade( "Directional Alpha Fade: Fade", Float ) = 0
+        _DirectionalAlphaFadeRotation( "Directional Alpha Fade: Rotation", Range( 0, 360 ) ) = 0
+        _DirectionalAlphaFadeWidth( "Directional Alpha Fade: Width", Float ) = 0.2
+        _DirectionalAlphaFadeNoiseScale( "Directional Alpha Fade: Noise Scale", Vector ) = ( 0.3, 0.3, 0, 0 )
+        _DirectionalAlphaFadeNoiseFactor( "Directional Alpha Fade: Noise Factor", Float ) = 0.2
+        [Toggle] _DirectionalAlphaFadeInvert( "Directional Alpha Fade: Invert", Float ) = 0
+        [Toggle( _ENABLEDIRECTIONALGLOWFADE_ON )] _EnableDirectionalGlowFade( "Enable Directional Glow Fade", Float ) = 0
+        _DirectionalGlowFadeFade( "Directional Glow Fade: Fade", Float ) = 0
+        _DirectionalGlowFadeRotation( "Directional Glow Fade: Rotation", Range( 0, 360 ) ) = 0
+        [HDR] _DirectionalGlowFadeEdgeColor( "Directional Glow Fade: Edge Color", Color ) = ( 11.98431, 0.6901961, 0.6901961, 0 )
+        _DirectionalGlowFadeWidth( "Directional Glow Fade: Width", Float ) = 0.1
+        _DirectionalGlowFadeNoiseScale( "Directional Glow Fade: Noise Scale", Vector ) = ( 0.4, 0.4, 0, 0 )
+        _DirectionalGlowFadeNoiseFactor( "Directional Glow Fade: Noise Factor", Float ) = 0.2
+        [Toggle] _DirectionalGlowFadeInvert( "Directional Glow Fade: Invert", Float ) = 0
+        [Toggle( _ENABLEDIRECTIONALDISTORTION_ON )] _EnableDirectionalDistortion( "Enable Directional Distortion", Float ) = 0
+        _DirectionalDistortionFade( "Directional Distortion: Fade", Float ) = 0
+        _DirectionalDistortionRotation( "Directional Distortion: Rotation", Range( 0, 360 ) ) = 0
+        _DirectionalDistortionWidth( "Directional Distortion: Width", Float ) = 0.5
+        _DirectionalDistortionNoiseScale( "Directional Distortion: Noise Scale", Vector ) = ( 0.4, 0.4, 0, 0 )
+        _DirectionalDistortionNoiseFactor( "Directional Distortion: Noise Factor", Float ) = 0.2
+        _DirectionalDistortionDistortion( "Directional Distortion: Distortion", Vector ) = ( 0, 0.1, 0, 0 )
+        _DirectionalDistortionRandomDirection( "Directional Distortion: Random Direction", Range( 0, 1 ) ) = 0.1
+        _DirectionalDistortionDistortionScale( "Directional Distortion: Distortion Scale", Vector ) = ( 1, 1, 0, 0 )
+        [Toggle] _DirectionalDistortionInvert( "Directional Distortion: Invert", Float ) = 0
+        [Toggle( _ENABLEFULLDISTORTION_ON )] _EnableFullDistortion( "Enable Full Distortion", Float ) = 0
+        _FullDistortionFade( "Full Distortion: Fade", Range( 0, 1 ) ) = 1
+        _FullDistortionDistortion( "Full Distortion: Distortion", Vector ) = ( 0.2, 0.2, 0, 0 )
+        _FullDistortionNoiseScale( "Full Distortion: Noise Scale", Vector ) = ( 0.5, 0.5, 0, 0 )
+        [Toggle( _ENABLEPIXELATE_ON )] _EnablePixelate( "Enable Pixelate", Float ) = 0
+        _PixelateFade( "Pixelate: Fade", Range( 0, 1 ) ) = 1
+        _PixelatePixelsPerUnit( "Pixelate: Pixels Per Unit", Float ) = 100
+        _PixelatePixelDensity( "Pixelate: Pixel Density", Float ) = 16
+        [Toggle( _ENABLESQUEEZE_ON )] _EnableSqueeze( "Enable Squeeze", Float ) = 0
+        _SqueezeFade( "Squeeze: Fade", Range( 0, 1 ) ) = 1
+        _SqueezeScale( "Squeeze: Scale", Vector ) = ( 2, 0, 0, 0 )
+        _SqueezePower( "Squeeze: Power", Float ) = 1
+        _SqueezeCenter( "Squeeze: Center", Vector ) = ( 0.5, 0.5, 0, 0 )
+        [Toggle( _ENABLEUVDISTORT_ON )] _EnableUVDistort( "Enable UV Distort", Float ) = 0
+        _UVDistortFade( "UV Distort: Fade", Range( 0, 1 ) ) = 1
+        _UVDistortFrom( "UV Distort: From", Vector ) = ( -0.02, -0.02, 0, 0 )
+        _UVDistortTo( "UV Distort: To", Vector ) = ( 0.02, 0.02, 0, 0 )
+        _UVDistortSpeed( "UV Distort: Speed", Vector ) = ( 2, 2, 0, 0 )
+        _UVDistortNoiseScale( "UV Distort: Noise Scale", Vector ) = ( 0.1, 0.1, 0, 0 )
+        [Toggle( _UVDISTORTMASKTOGGLE_ON )] _UVDistortMaskToggle( "UV Distort: Mask Toggle", Float ) = 0
+        [NoScaleOffset] _UVDistortMask( "UV Distort: Mask", 2D ) = "white" {}
+        [Toggle( _ENABLEUVSCROLL_ON )] _EnableUVScroll( "Enable UV Scroll", Float ) = 0
+        _UVScrollSpeed( "UV Scroll: Speed", Vector ) = ( 0.2, 0, 0, 0 )
+        [Toggle( _ENABLEUVROTATE_ON )] _EnableUVRotate( "Enable UV Rotate", Float ) = 0
+        _UVRotateSpeed( "UV Rotate: Speed", Float ) = 1
+        _UVRotatePivot( "UV Rotate: Pivot", Vector ) = ( 0.5, 0.5, 0, 0 )
+        [Toggle( _ENABLESINEROTATE_ON )] _EnableSineRotate( "Enable Sine Rotate", Float ) = 0
+        _SineRotateFade( "Sine Rotate: Fade", Range( 0, 1 ) ) = 1
+        _SineRotateAngle( "Sine Rotate: Angle", Float ) = 15
+        _SineRotateFrequency( "Sine Rotate: Frequency", Float ) = 1
+        _SineRotatePivot( "Sine Rotate: Pivot", Vector ) = ( 0.5, 0.5, 0, 0 )
+        [Toggle( _ENABLEWIGGLE_ON )] _EnableWiggle( "Enable Wiggle", Float ) = 0
+        _WiggleFade( "Wiggle: Fade", Range( 0, 1 ) ) = 1
+        _WiggleSpeed( "Wiggle: Speed", Float ) = 2
+        _WiggleFrequency( "Wiggle: Frequency", Float ) = 2
+        _WiggleOffset( "Wiggle: Offset", Float ) = 0.02
+        [Toggle( _WIGGLEFIXEDGROUNDTOGGLE_ON )] _WiggleFixedGroundToggle( "Wiggle: Fixed Ground Toggle", Float ) = 0
+        [Toggle( _ENABLEUVSCALE_ON )] _EnableUVScale( "Enable UV Scale", Float ) = 0
+        _UVScaleScale( "UV Scale: Scale", Vector ) = ( 1, 1, 0, 0 )
+        _UVScalePivot( "UV Scale: Pivot", Vector ) = ( 0.5, 0.5, 0, 0 )
+        [Toggle( _ENABLESINEMOVE_ON )] _EnableSineMove( "Enable Sine Move", Float ) = 0
+        _SineMoveFade( "Sine Move: Fade", Range( 0, 1 ) ) = 1
+        _SineMoveOffset( "Sine Move: Offset", Vector ) = ( 0, 0.5, 0, 0 )
+        _SineMoveFrequency( "Sine Move: Frequency", Vector ) = ( 1, 1, 0, 0 )
+        [Toggle( _ENABLESINESCALE_ON )] _EnableSineScale( "Enable Sine Scale", Float ) = 0
+        _SineScaleFrequency( "Sine Scale: Frequency", Float ) = 2
+        _SineScaleFactor( "Sine Scale: Factor", Vector ) = ( 0.2, 0.2, 0, 0 )
+        [Toggle( _ENABLEVIBRATE_ON )] _EnableVibrate( "Enable Vibrate", Float ) = 0
+        _VibrateFade( "Vibrate: Fade", Range( 0, 1 ) ) = 1
+        _VibrateOffset( "Vibrate: Offset", Float ) = 0.04
+        _VibrateFrequency( "Vibrate: Frequency", Float ) = 100
+        _VibrateRotation( "Vibrate: Rotation", Float ) = 4
+        [Toggle( _ENABLEWIND_ON )] _EnableWind( "Enable Wind", Float ) = 0
+        _WindRotation( "Wind: Rotation", Float ) = 0
+        _WindMaxRotation( "Wind: Max Rotation", Float ) = 2
+        _WindRotationWindFactor( "Wind: Rotation Wind Factor", Float ) = 1
+        _WindSquishFactor( "Wind: Squish Factor", Float ) = 0.3
+        _WindSquishWindFactor( "Wind: Squish Wind Factor", Range( 0, 1 ) ) = 0
+        [Toggle( _WINDLOCALWIND_ON )] _WindLocalWind( "Wind: Local Wind", Float ) = 0
+        _WindNoiseScale( "Wind: Noise Scale", Float ) = 0.1
+        _WindNoiseSpeed( "Wind: Noise Speed", Float ) = 1
+        _WindMinIntensity( "Wind: Min Intensity", Float ) = -0.4
+        _WindMaxIntensity( "Wind: Max Intensity", Float ) = 0.4
+        [Toggle( _WINDHIGHQUALITYNOISE_ON )] _WindHighQualityNoise( "Wind: High Quality Noise", Float ) = 0
+        [Toggle( _WINDISPARALLAX_ON )] _WindIsParallax( "Wind: Is Parallax", Float ) = 0
+        _WindXPosition( "Wind: X Position", Float ) = 0
+        _WindFlip( "Wind: Flip", Float ) = 0
+        [Toggle( _ENABLESQUISH_ON )] _EnableSquish( "Enable Squish", Float ) = 0
+        _SquishFade( "Squish: Fade", Range( 0, 1 ) ) = 1
+        _SquishStretch( "Squish: Stretch", Float ) = 0.1
+        _SquishSquish( "Squish: Squish", Float ) = 0.1
+        _SquishFlip( "Squish: Flip", Range( -1, 0 ) ) = 0
+        [Toggle( _ENABLECHECKERBOARD_ON )] _EnableCheckerboard( "Enable Checkerboard", Float ) = 0
+        _CheckerboardDarken( "Checkerboard: Darken", Range( 0, 1 ) ) = 0.5
+        _CheckerboardTiling( "Checkerboard: Tiling", Float ) = 1
+        [Toggle( _ENABLEFLAME_ON )] _EnableFlame( "Enable Flame", Float ) = 0
+        _FlameBrightness( "Flame: Brightness", Float ) = 10
+        _FlameSmooth( "Flame: Smooth", Float ) = 2
+        _FlameRadius( "Flame: Radius", Float ) = 0.2
+        _FlameSpeed( "Flame: Speed", Vector ) = ( 0, -0.5, 0, 0 )
+        _FlameNoiseFactor( "Flame: Noise Factor", Float ) = 2.5
+        _FlameNoiseHeightFactor( "Flame: Noise Height Factor", Float ) = 1.5
+        _FlameNoiseScale( "Flame: Noise Scale", Vector ) = ( 1.2, 0.8, 0, 0 )
+        [Toggle( _ENABLEGAUSSIANBLUR_ON )] _EnableGaussianBlur( "Enable Gaussian Blur", Float ) = 0
+        _GaussianBlurFade( "Gaussian Blur: Fade", Range( 0, 1 ) ) = 1
+        _GaussianBlurOffset( "Gaussian Blur: Offset", Float ) = 0.5
+        [Toggle( _ENABLESHARPEN_ON )] _EnableSharpen( "Enable Sharpen", Float ) = 0
+        _SharpenFade( "Sharpen: Fade", Range( 0, 1 ) ) = 1
+        _SharpenFactor( "Sharpen: Factor", Float ) = 4
+        _SharpenOffset( "Sharpen: Offset", Float ) = 2
+        [Toggle( _ENABLESMOOTHPIXELART_ON )] _EnableSmoothPixelArt( "Enable Smooth Pixel Art", Float ) = 0
+        [Toggle( _ENABLESMOKE_ON )] _EnableSmoke( "Enable Smoke", Float ) = 0
+        _SmokeAlpha( "Smoke: Alpha", Range( 0, 1 ) ) = 1
+        _SmokeSmoothness( "Smoke: Smoothness", Float ) = 1
+        _SmokeNoiseScale( "Smoke: Noise Scale", Float ) = 0.5
+        _SmokeNoiseFactor( "Smoke: Noise Factor", Range( 0, 1 ) ) = 0.4
+        _SmokeDarkEdge( "Smoke: Dark Edge", Range( 0, 1.5 ) ) = 1
+        [Toggle] _SmokeVertexSeed( "Smoke: Vertex Seed", Float ) = 0
+        [Toggle( _ENABLECUSTOMFADE_ON )] _EnableCustomFade( "Enable Custom Fade", Float ) = 0
+        _CustomFadeFadeMask( "Custom Fade: Fade Mask", 2D ) = "white" {}
+        _CustomFadeSmoothness( "Custom Fade: Smoothness", Float ) = 2
+        _CustomFadeNoiseScale( "Custom Fade: Noise Scale", Vector ) = ( 1, 1, 0, 0 )
+        _CustomFadeNoiseFactor( "Custom Fade: Noise Factor", Range( 0, 0.5 ) ) = 0
+        _CustomFadeAlpha( "Custom Fade: Alpha", Range( 0, 1 ) ) = 1
+        [Toggle( _ENABLEWORLDTILING_ON )] _EnableWorldTiling( "Enable World Tiling", Float ) = 0
+        _WorldTilingScale( "World Tiling: Scale", Vector ) = ( 1, 1, 0, 0 )
+        _WorldTilingOffset( "World Tiling: Offset", Vector ) = ( 0, 0, 0, 0 )
+        _WorldTilingPixelsPerUnit( "World Tiling: Pixels Per Unit", Float ) = 100
+        [Toggle( _ENABLESCREENTILING_ON )] _EnableScreenTiling( "Enable Screen Tiling", Float ) = 0
+        _ScreenTilingScale( "Screen Tiling: Scale", Vector ) = ( 1, 1, 0, 0 )
+        _ScreenTilingOffset( "Screen Tiling: Offset", Vector ) = ( 0, 0, 0, 0 )
+        _ScreenTilingPixelsPerUnit( "Screen Tiling: Pixels Per Unit", Float ) = 100
         [HideInInspector] _texcoord( "", 2D ) = "white" {}
 
     }
@@ -556,8 +557,8 @@ Shader "Sprite Shaders Ultimate/GUI SSU"
         Pass
         {
             Name "Default"
-        CGPROGRAM
-            #define ASE_VERSION 19801
+            CGPROGRAM
+            #define ASE_VERSION 19905
 
             #pragma vertex vert
             #pragma fragment frag
@@ -570,9 +571,13 @@ Shader "Sprite Shaders Ultimate/GUI SSU"
             #pragma multi_compile_local _ UNITY_UI_ALPHACLIP
 
             #include "UnityShaderVariables.cginc"
+            #define ASE_NEEDS_TEXTURE_COORDINATES0
+            #define ASE_NEEDS_VERT_TEXTURE_COORDINATES0
             #define ASE_NEEDS_VERT_POSITION
+            #define ASE_NEEDS_FRAG_TEXTURE_COORDINATES0
             #define ASE_NEEDS_FRAG_POSITION
             #define ASE_NEEDS_FRAG_COLOR
+            #pragma shader_feature_local _RESIZABLETEXTURE_ON
             #pragma shader_feature_local _SHADERFADING_NONE _SHADERFADING_FULL _SHADERFADING_MASK _SHADERFADING_DISSOLVE _SHADERFADING_SPREAD
             #pragma shader_feature_local _ENABLESINESCALE_ON
             #pragma shader_feature _ENABLEVIBRATE_ON
@@ -1852,7 +1857,7 @@ Shader "Sprite Shaders Ultimate/GUI SSU"
                 float2 break10_g11660 = spriteRectMax377;
                 float2 break9_g11660 = float2( 0,0 );
                 float2 break8_g11660 = float2( 1,1 );
-                float2 appendResult15_g11660 = (float2((break9_g11660.x + (break14_g11660.x - break11_g11660.x) * (break8_g11660.x - break9_g11660.x) / (break10_g11660.x - break11_g11660.x)) , (break9_g11660.y + (break14_g11660.y - break11_g11660.y) * (break8_g11660.y - break9_g11660.y) / (break10_g11660.y - break11_g11660.y))));
+                float2 appendResult15_g11660 = (float2( (break9_g11660.x + ( break14_g11660.x - break11_g11660.x ) * ( break8_g11660.x - break9_g11660.x ) / ( break10_g11660.x - break11_g11660.x ) ) ,  (break9_g11660.y + ( break14_g11660.y - break11_g11660.y ) * ( break8_g11660.y - break9_g11660.y ) / ( break10_g11660.y - break11_g11660.y ) )));
                 float2 staticSwitch366 = appendResult15_g11660;
                 #else
                 float2 staticSwitch366 = uvAfterPixelArt450;
@@ -2057,7 +2062,7 @@ Shader "Sprite Shaders Ultimate/GUI SSU"
                 float2 break10_g11660 = spriteRectMax377;
                 float2 break9_g11660 = float2( 0,0 );
                 float2 break8_g11660 = float2( 1,1 );
-                float2 appendResult15_g11660 = (float2((break9_g11660.x + (break14_g11660.x - break11_g11660.x) * (break8_g11660.x - break9_g11660.x) / (break10_g11660.x - break11_g11660.x)) , (break9_g11660.y + (break14_g11660.y - break11_g11660.y) * (break8_g11660.y - break9_g11660.y) / (break10_g11660.y - break11_g11660.y))));
+                float2 appendResult15_g11660 = (float2( (break9_g11660.x + ( break14_g11660.x - break11_g11660.x ) * ( break8_g11660.x - break9_g11660.x ) / ( break10_g11660.x - break11_g11660.x ) ) ,  (break9_g11660.y + ( break14_g11660.y - break11_g11660.y ) * ( break8_g11660.y - break9_g11660.y ) / ( break10_g11660.y - break11_g11660.y ) )));
                 float2 staticSwitch366 = appendResult15_g11660;
                 #else
                 float2 staticSwitch366 = uvAfterPixelArt450;
@@ -2215,9 +2220,15 @@ Shader "Sprite Shaders Ultimate/GUI SSU"
                 float2 temp_cast_7 = (_HologramDistortionScale).xx;
                 float linValue16_g12895 = tex2D( _UberNoiseTexture, ( temp_cast_6 * temp_cast_7 ) ).r;
                 float localMyCustomExpression16_g12895 = MyCustomExpression16_g12895( linValue16_g12895 );
-                float2 appendResult2_g12893 = (float2(_MainTex_TexelSize.z , _MainTex_TexelSize.w));
+                float2 appendResult10_g12893 = (float2(_MainTex_TexelSize.z , _MainTex_TexelSize.w));
+                float2 appendResult2_g12893 = (float2(1.0 , ( _MainTex_TexelSize.z / _MainTex_TexelSize.w )));
+                #ifdef _RESIZABLETEXTURE_ON
+                float2 staticSwitch9_g12893 = appendResult2_g12893;
+                #else
+                float2 staticSwitch9_g12893 = ( float2( 100,100 ) / appendResult10_g12893 );
+                #endif
                 float hologramFade182 = _HologramFade;
-                float2 appendResult44_g12892 = (float2(( ( ( clampResult75_g12892 * ( localMyCustomExpression16_g12895 - 0.5 ) ) * _HologramDistortionOffset * ( 100.0 / appendResult2_g12893 ).x ) * hologramFade182 ) , 0.0));
+                float2 appendResult44_g12892 = (float2(( ( ( clampResult75_g12892 * ( localMyCustomExpression16_g12895 - 0.5 ) ) * _HologramDistortionOffset * staticSwitch9_g12893.x ) * hologramFade182 ) , 0.0));
                 float2 staticSwitch59 = ( staticSwitch82 + appendResult44_g12892 );
                 #else
                 float2 staticSwitch59 = staticSwitch82;
@@ -2241,7 +2252,13 @@ Shader "Sprite Shaders Ultimate/GUI SSU"
                 float linValue16_g12913 = tex2D( _UberNoiseTexture, ( ( temp_output_26_0_g12903 + ( _UVDistortSpeed * temp_output_25_0_g12903 ) ) * _UVDistortNoiseScale ) ).r;
                 float localMyCustomExpression16_g12913 = MyCustomExpression16_g12913( linValue16_g12913 );
                 float2 lerpResult21_g12910 = lerp( _UVDistortFrom , _UVDistortTo , localMyCustomExpression16_g12913);
-                float2 appendResult2_g12912 = (float2(_MainTex_TexelSize.z , _MainTex_TexelSize.w));
+                float2 appendResult10_g12912 = (float2(_MainTex_TexelSize.z , _MainTex_TexelSize.w));
+                float2 appendResult2_g12912 = (float2(1.0 , ( _MainTex_TexelSize.z / _MainTex_TexelSize.w )));
+                #ifdef _RESIZABLETEXTURE_ON
+                float2 staticSwitch9_g12912 = appendResult2_g12912;
+                #else
+                float2 staticSwitch9_g12912 = ( float2( 100,100 ) / appendResult10_g12912 );
+                #endif
                 float2 uv_UVDistortMask = IN.texcoord.xy * _UVDistortMask_ST.xy + _UVDistortMask_ST.zw;
                 float4 tex2DNode3_g12911 = tex2D( _UVDistortMask, uv_UVDistortMask );
                 #ifdef _UVDISTORTMASKTOGGLE_ON
@@ -2249,7 +2266,7 @@ Shader "Sprite Shaders Ultimate/GUI SSU"
                 #else
                 float staticSwitch29_g12910 = _UVDistortFade;
                 #endif
-                float2 staticSwitch5_g12903 = ( temp_output_1_0_g12903 + ( lerpResult21_g12910 * ( 100.0 / appendResult2_g12912 ) * staticSwitch29_g12910 ) );
+                float2 staticSwitch5_g12903 = ( temp_output_1_0_g12903 + ( lerpResult21_g12910 * staticSwitch9_g12912 * staticSwitch29_g12910 ) );
                 #else
                 float2 staticSwitch5_g12903 = temp_output_1_0_g12903;
                 #endif
@@ -2359,7 +2376,7 @@ Shader "Sprite Shaders Ultimate/GUI SSU"
                 float2 break10_g12915 = float2( 1,1 );
                 float2 break9_g12915 = spriteRectMin376;
                 float2 break8_g12915 = spriteRectMax377;
-                float2 appendResult15_g12915 = (float2((break9_g12915.x + (break14_g12915.x - break11_g12915.x) * (break8_g12915.x - break9_g12915.x) / (break10_g12915.x - break11_g12915.x)) , (break9_g12915.y + (break14_g12915.y - break11_g12915.y) * (break8_g12915.y - break9_g12915.y) / (break10_g12915.y - break11_g12915.y))));
+                float2 appendResult15_g12915 = (float2( (break9_g12915.x + ( break14_g12915.x - break11_g12915.x ) * ( break8_g12915.x - break9_g12915.x ) / ( break10_g12915.x - break11_g12915.x ) ) ,  (break9_g12915.y + ( break14_g12915.y - break11_g12915.y ) * ( break8_g12915.y - break9_g12915.y ) / ( break10_g12915.y - break11_g12915.y ) )));
                 float2 staticSwitch371 = min( max( appendResult15_g12915 , spriteRectMin376 ) , spriteRectMax377 );
                 #else
                 float2 staticSwitch371 = staticSwitch485;
@@ -2749,8 +2766,14 @@ Shader "Sprite Shaders Ultimate/GUI SSU"
                 float2 staticSwitch169_g13113 = float2( 0,0 );
                 #endif
                 float2 temp_output_131_0_g13113 = ( staticSwitch169_g13113 + temp_output_7_0_g13113 );
-                float2 appendResult2_g13114 = (float2(_MainTex_TexelSize.z , _MainTex_TexelSize.w));
-                float2 temp_output_25_0_g13113 = ( 100.0 / appendResult2_g13114 );
+                float2 appendResult10_g13114 = (float2(_MainTex_TexelSize.z , _MainTex_TexelSize.w));
+                float2 appendResult2_g13114 = (float2(1.0 , ( _MainTex_TexelSize.z / _MainTex_TexelSize.w )));
+                #ifdef _RESIZABLETEXTURE_ON
+                float2 staticSwitch9_g13114 = appendResult2_g13114;
+                #else
+                float2 staticSwitch9_g13114 = ( float2( 100,100 ) / appendResult10_g13114 );
+                #endif
+                float2 temp_output_25_0_g13113 = staticSwitch9_g13114;
                 float temp_output_178_0_g13113 = ( _InnerOutlineFade * ( 1.0 - min( min( min( min( min( min( min( tex2D( _MainTex, ( temp_output_131_0_g13113 + ( ( _InnerOutlineWidth * float2( 0,-1 ) ) * temp_output_25_0_g13113 ) ) ).a , tex2D( _MainTex, ( temp_output_131_0_g13113 + ( ( _InnerOutlineWidth * float2( 0,1 ) ) * temp_output_25_0_g13113 ) ) ).a ) , tex2D( _MainTex, ( temp_output_131_0_g13113 + ( ( _InnerOutlineWidth * float2( -1,0 ) ) * temp_output_25_0_g13113 ) ) ).a ) , tex2D( _MainTex, ( temp_output_131_0_g13113 + ( ( _InnerOutlineWidth * float2( 1,0 ) ) * temp_output_25_0_g13113 ) ) ).a ) , tex2D( _MainTex, ( temp_output_131_0_g13113 + ( ( _InnerOutlineWidth * float2( 0.705,0.705 ) ) * temp_output_25_0_g13113 ) ) ).a ) , tex2D( _MainTex, ( temp_output_131_0_g13113 + ( ( _InnerOutlineWidth * float2( -0.705,0.705 ) ) * temp_output_25_0_g13113 ) ) ).a ) , tex2D( _MainTex, ( temp_output_131_0_g13113 + ( ( _InnerOutlineWidth * float2( 0.705,-0.705 ) ) * temp_output_25_0_g13113 ) ) ).a ) , tex2D( _MainTex, ( temp_output_131_0_g13113 + ( ( _InnerOutlineWidth * float2( -0.705,-0.705 ) ) * temp_output_25_0_g13113 ) ) ).a ) ) );
                 float3 lerpResult176_g13113 = lerp( (temp_output_15_0_g13113).rgb , staticSwitch187_g13113 , temp_output_178_0_g13113);
                 #ifdef _INNEROUTLINEOUTLINEONLYTOGGLE_ON
@@ -2789,8 +2812,14 @@ Shader "Sprite Shaders Ultimate/GUI SSU"
                 float2 staticSwitch157_g13141 = float2( 0,0 );
                 #endif
                 float2 temp_output_131_0_g13141 = ( staticSwitch157_g13141 + temp_output_7_0_g13141 );
-                float2 appendResult2_g13143 = (float2(_MainTex_TexelSize.z , _MainTex_TexelSize.w));
-                float2 temp_output_25_0_g13141 = ( 100.0 / appendResult2_g13143 );
+                float2 appendResult10_g13143 = (float2(_MainTex_TexelSize.z , _MainTex_TexelSize.w));
+                float2 appendResult2_g13143 = (float2(1.0 , ( _MainTex_TexelSize.z / _MainTex_TexelSize.w )));
+                #ifdef _RESIZABLETEXTURE_ON
+                float2 staticSwitch9_g13143 = appendResult2_g13143;
+                #else
+                float2 staticSwitch9_g13143 = ( float2( 100,100 ) / appendResult10_g13143 );
+                #endif
+                float2 temp_output_25_0_g13141 = staticSwitch9_g13143;
                 float lerpResult168_g13141 = lerp( temp_output_15_0_g13141.a , min( ( max( max( max( max( max( max( max( tex2D( _MainTex, ( temp_output_131_0_g13141 + ( ( _OuterOutlineWidth * float2( 0,-1 ) ) * temp_output_25_0_g13141 ) ) ).a , tex2D( _MainTex, ( temp_output_131_0_g13141 + ( ( _OuterOutlineWidth * float2( 0,1 ) ) * temp_output_25_0_g13141 ) ) ).a ) , tex2D( _MainTex, ( temp_output_131_0_g13141 + ( ( _OuterOutlineWidth * float2( -1,0 ) ) * temp_output_25_0_g13141 ) ) ).a ) , tex2D( _MainTex, ( temp_output_131_0_g13141 + ( ( _OuterOutlineWidth * float2( 1,0 ) ) * temp_output_25_0_g13141 ) ) ).a ) , tex2D( _MainTex, ( temp_output_131_0_g13141 + ( ( _OuterOutlineWidth * float2( 0.705,0.705 ) ) * temp_output_25_0_g13141 ) ) ).a ) , tex2D( _MainTex, ( temp_output_131_0_g13141 + ( ( _OuterOutlineWidth * float2( -0.705,0.705 ) ) * temp_output_25_0_g13141 ) ) ).a ) , tex2D( _MainTex, ( temp_output_131_0_g13141 + ( ( _OuterOutlineWidth * float2( 0.705,-0.705 ) ) * temp_output_25_0_g13141 ) ) ).a ) , tex2D( _MainTex, ( temp_output_131_0_g13141 + ( ( _OuterOutlineWidth * float2( -0.705,-0.705 ) ) * temp_output_25_0_g13141 ) ) ).a ) * 3.0 ) , 1.0 ) , _OuterOutlineFade);
                 #ifdef _OUTEROUTLINEOUTLINEONLYTOGGLE_ON
                 float staticSwitch200_g13141 = ( temp_output_182_0_g13141 * lerpResult168_g13141 );
@@ -3301,8 +3330,14 @@ Shader "Sprite Shaders Ultimate/GUI SSU"
                 #ifdef _ENABLESHADOW_ON
                 float4 break4_g13236 = temp_output_2_0_g13234;
                 float3 appendResult5_g13236 = (float3(break4_g13236.r , break4_g13236.g , break4_g13236.b));
-                float2 appendResult2_g13235 = (float2(_MainTex_TexelSize.z , _MainTex_TexelSize.w));
-                float4 appendResult85_g13234 = (float4(_ShadowColor.r , _ShadowColor.g , _ShadowColor.b , ( _ShadowFade * tex2D( _MainTex, ( finalUV146 - ( ( 100.0 / appendResult2_g13235 ) * _ShadowOffset ) ) ).a )));
+                float2 appendResult10_g13235 = (float2(_MainTex_TexelSize.z , _MainTex_TexelSize.w));
+                float2 appendResult2_g13235 = (float2(1.0 , ( _MainTex_TexelSize.z / _MainTex_TexelSize.w )));
+                #ifdef _RESIZABLETEXTURE_ON
+                float2 staticSwitch9_g13235 = appendResult2_g13235;
+                #else
+                float2 staticSwitch9_g13235 = ( float2( 100,100 ) / appendResult10_g13235 );
+                #endif
+                float4 appendResult85_g13234 = (float4(_ShadowColor.r , _ShadowColor.g , _ShadowColor.b , ( _ShadowFade * tex2D( _MainTex, ( finalUV146 - ( staticSwitch9_g13235 * _ShadowOffset ) ) ).a )));
                 float4 break6_g13236 = appendResult85_g13234;
                 float3 appendResult7_g13236 = (float3(break6_g13236.r , break6_g13236.g , break6_g13236.b));
                 float temp_output_11_0_g13236 = ( ( 1.0 - break4_g13236.a ) * break6_g13236.a );
@@ -3381,256 +3416,249 @@ Shader "Sprite Shaders Ultimate/GUI SSU"
 	Fallback Off
 }
 /*ASEBEGIN
-Version=19801
-Node;AmplifyShaderEditor.TemplateShaderPropertyNode;30;1182.59,1001.108;Inherit;False;0;0;_MainTex;Shader;False;0;5;SAMPLER2D;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
-Node;AmplifyShaderEditor.RelayNode;105;1425.709,1004.581;Inherit;False;1;0;SAMPLER2D;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.RegisterLocalVarNode;157;1638.393,1000.485;Inherit;False;spriteTexture;-1;True;1;0;SAMPLER2D;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.GetLocalVarNode;411;-3081.191,-3627.324;Inherit;False;157;spriteTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.TextureCoordinatesNode;363;-3105.9,-3835.053;Inherit;False;0;-1;2;3;2;SAMPLER2D;;False;0;FLOAT2;1,1;False;1;FLOAT2;0,0;False;5;FLOAT2;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
-Node;AmplifyShaderEditor.FunctionNode;483;-2758.191,-3709.324;Inherit;False;_ScreenTiling;606;;11656;f5939d1b891718b468aa402ddf2c75e0;0;2;1;FLOAT2;0,0;False;12;SAMPLER2D;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.FunctionNode;482;-2458.77,-3622.03;Inherit;False;_WorldTiling;601;;11657;5075a3cd4854af640aa8d277732c8893;0;2;1;FLOAT2;0,0;False;12;SAMPLER2D;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.RegisterLocalVarNode;460;-2186.147,-3620.607;Inherit;False;originalUV;-1;True;1;0;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.TexelSizeNode;438;1931.978,1144.547;Inherit;False;-1;Create;1;0;SAMPLER2D;;False;5;FLOAT4;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
-Node;AmplifyShaderEditor.FunctionNode;469;-1956.314,-3488.134;Inherit;False;_PixelArtUV_1;-1;;11658;0e4f4d9760e013e4ea49a4cc7c42c155;0;2;1;FLOAT2;0,0;False;2;SAMPLER2D;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.Vector4Node;373;-2003.491,-3335.527;Inherit;False;Property;_SpriteSheetRect;Sprite Sheet Rect;10;0;Create;True;0;0;0;False;0;False;0,0,1,1;0,0,1,1;0;5;FLOAT4;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
-Node;AmplifyShaderEditor.TextureCoordinatesNode;435;2252.064,903.7132;Inherit;False;0;-1;2;3;2;SAMPLER2D;;False;0;FLOAT2;1,1;False;1;FLOAT2;0,0;False;5;FLOAT2;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
-Node;AmplifyShaderEditor.ComponentMaskNode;432;2227.661,1200.654;Inherit;False;False;False;True;True;1;0;FLOAT4;0,0,0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.SimpleMultiplyOpNode;434;2534.932,1066.922;Inherit;False;2;2;0;FLOAT2;0,0;False;1;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.DynamicAppendNode;374;-1729.456,-3326.936;Inherit;False;FLOAT2;4;0;FLOAT;0;False;1;FLOAT;0;False;2;FLOAT;0;False;3;FLOAT;0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.StaticSwitch;449;-1697.482,-3566.466;Inherit;False;Property;_Keyword1;Keyword 1;8;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Reference;427;True;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.DynamicAppendNode;375;-1731.491,-3207.527;Inherit;False;FLOAT2;4;0;FLOAT;0;False;1;FLOAT;0;False;2;FLOAT;0;False;3;FLOAT;0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.RegisterLocalVarNode;377;-1494.584,-3224.105;Inherit;False;spriteRectMax;-1;True;1;0;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.FloorOpNode;433;2745.127,1095.848;Inherit;False;1;0;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.RegisterLocalVarNode;450;-1448.75,-3526.053;Inherit;False;uvAfterPixelArt;-1;True;1;0;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.RegisterLocalVarNode;376;-1493.884,-3326.405;Inherit;False;spriteRectMin;-1;True;1;0;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.FunctionNode;370;-1198.361,-3311.903;Inherit;False;Remap2D;-1;;11660;f79f855c0a5c94649b58f3d8127375ae;0;5;13;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;1,1;False;5;FLOAT2;0,0;False;6;FLOAT2;1,1;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.FunctionNode;341;2716.61,1541.034;Inherit;False;ShaderTime;27;;11661;06a15e67904f217499045f361bad56e7;0;0;1;FLOAT;0
-Node;AmplifyShaderEditor.SimpleDivideOpNode;436;2945.127,1149.848;Inherit;False;2;0;FLOAT2;0,0;False;1;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.TexturePropertyNode;101;2238.417,1562.63;Inherit;True;Property;_UberNoiseTexture;Uber Noise Texture;38;0;Create;True;0;0;0;False;0;False;b8d18cd117976254d94a812a0bfc336e;b8d18cd117976254d94a812a0bfc336e;False;white;Auto;Texture2D;-1;0;2;SAMPLER2D;0;SAMPLERSTATE;1
-Node;AmplifyShaderEditor.StaticSwitch;366;-905.3608,-3353.903;Inherit;False;Property;_SpriteSheetFix;Sprite Sheet Fix;9;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Create;False;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.RegisterLocalVarNode;237;2948.598,1594.428;Inherit;False;shaderTime;-1;True;1;0;FLOAT;0;False;1;FLOAT;0
-Node;AmplifyShaderEditor.GetLocalVarNode;441;3148.675,1260.326;Inherit;False;157;spriteTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.StaticSwitch;437;3093.581,1032.267;Inherit;False;Property;_PixelPerfectSpace;Pixel Perfect Space;7;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Create;False;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.RelayNode;99;2506.903,1635.005;Inherit;False;1;0;SAMPLER2D;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.GetLocalVarNode;477;-582.6621,-3244.321;Inherit;False;237;shaderTime;1;0;OBJECT;;False;1;FLOAT;0
-Node;AmplifyShaderEditor.RegisterLocalVarNode;475;-584.1226,-3343.809;Inherit;False;fixedUV;-1;True;1;0;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.FunctionNode;439;3389.449,1182.896;Inherit;False;ShaderSpace;14;;11662;be729ef05db9c224caec82a3516038dc;0;2;61;FLOAT2;0,0;False;3;SAMPLER2D;0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.FunctionNode;365;-372.9774,-3275.82;Inherit;False;_UberInteractive;534;;11663;f8a4d7008519ad249b29e4a9381f963f;0;2;9;FLOAT;0;False;3;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.RegisterLocalVarNode;159;2660.32,1715.519;Inherit;False;uberNoiseTexture;-1;True;1;0;SAMPLER2D;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.RegisterLocalVarNode;235;3662.626,1220.644;Inherit;False;shaderPosition;-1;True;1;0;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.GetLocalVarNode;253;-334.9839,-3014.146;Inherit;False;235;shaderPosition;1;0;OBJECT;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.RelayNode;84;-178.5299,-3184.649;Inherit;False;1;0;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.GetLocalVarNode;184;-340.3444,-2931.6;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.FunctionNode;79;-47.4363,-2946.944;Inherit;False;_FullDistortion;468;;11665;62960fe27c1c398408207bb462ffd10e;0;3;195;FLOAT2;0,0;False;160;FLOAT2;0,0;False;194;SAMPLER2D;;False;2;FLOAT2;174;FLOAT;0
-Node;AmplifyShaderEditor.GetLocalVarNode;188;476.926,-2831.78;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.GetLocalVarNode;254;496.0161,-2937.146;Inherit;False;235;shaderPosition;1;0;OBJECT;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.StaticSwitch;83;355.5295,-3077.305;Inherit;False;Property;_EnableShine;Enable Shine;467;0;Create;True;0;0;0;False;0;False;1;0;0;True;;Toggle;2;Key0;Key1;Reference;77;True;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.FunctionNode;81;747.3577,-2918.135;Inherit;False;_DirectionalDistortion;456;;11668;30e6ac39427ee11419083602d572972f;0;3;182;FLOAT2;0,0;False;160;FLOAT2;0,0;False;181;SAMPLER2D;;False;2;FLOAT2;174;FLOAT;0
-Node;AmplifyShaderEditor.StaticSwitch;82;1064.56,-3052.917;Inherit;False;Property;_EnableShine;Enable Shine;455;0;Create;True;0;0;0;False;0;False;1;0;0;True;;Toggle;2;Key0;Key1;Reference;75;True;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.GetLocalVarNode;160;658.3505,-580.0461;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.RangedFloatNode;53;1165.579,-2580.498;Inherit;False;Property;_HologramFade;Hologram: Fade;201;0;Create;True;0;0;0;False;0;False;1;0;0;1;0;1;FLOAT;0
-Node;AmplifyShaderEditor.GetLocalVarNode;244;685.5539,-740.5018;Inherit;False;237;shaderTime;1;0;OBJECT;;False;1;FLOAT;0
-Node;AmplifyShaderEditor.GetLocalVarNode;243;665.8691,-664.6964;Inherit;False;235;shaderPosition;1;0;OBJECT;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.FunctionNode;102;919.0109,-667.4209;Inherit;False;_GlitchPre;216;;11671;b8ad29d751d87bd4d9cbf14898be6163;0;3;19;FLOAT;0;False;18;FLOAT2;0,0;False;16;SAMPLER2D;;False;2;FLOAT;15;FLOAT2;0
-Node;AmplifyShaderEditor.GetLocalVarNode;174;1562.277,-2362.367;Inherit;False;157;spriteTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.RelayNode;38;1602.103,-2721.81;Inherit;False;1;0;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.GetLocalVarNode;255;1530.016,-2640.146;Inherit;False;237;shaderTime;1;0;OBJECT;;False;1;FLOAT;0
-Node;AmplifyShaderEditor.GetLocalVarNode;173;1547.656,-2458.612;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.RegisterLocalVarNode;182;1537.252,-2554.561;Inherit;False;hologramFade;-1;True;1;0;FLOAT;0;False;1;FLOAT;0
-Node;AmplifyShaderEditor.ScreenPosInputsNode;500;1584,-2208;Float;False;0;False;0;5;FLOAT4;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
-Node;AmplifyShaderEditor.RangedFloatNode;499;1616,-2288;Inherit;False;Constant;_Float1;Float 1;102;0;Create;True;0;0;0;False;0;False;0.5;0;0;0;0;1;FLOAT;0
-Node;AmplifyShaderEditor.GetLocalVarNode;228;4626.359,2471.966;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.GetLocalVarNode;261;4535.53,1746.504;Inherit;False;235;shaderPosition;1;0;OBJECT;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.RangedFloatNode;122;3995.099,1279.389;Inherit;False;Property;_FadingFade;Fading: Fade;21;0;Create;True;0;0;0;False;0;False;1;0;0;1;0;1;FLOAT;0
-Node;AmplifyShaderEditor.GetLocalVarNode;219;4515.66,1836.189;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.Vector2Node;229;4660.594,2553.942;Inherit;False;Property;_FadingPosition;Fading: Position;22;0;Create;True;0;0;0;False;0;False;0,0;0.2,0.2;0;3;FLOAT2;0;FLOAT;1;FLOAT;2
-Node;AmplifyShaderEditor.Vector2Node;208;4401.642,1937.264;Inherit;False;Property;_FadingNoiseScale;Fading: Noise Scale;25;0;Create;True;0;0;0;False;0;False;0.2,0.2;0.2,0.2;0;3;FLOAT2;0;FLOAT;1;FLOAT;2
-Node;AmplifyShaderEditor.RegisterLocalVarNode;152;1246.533,-755.1426;Inherit;False;glitchFade;-1;True;1;0;FLOAT;0;False;1;FLOAT;0
-Node;AmplifyShaderEditor.RangedFloatNode;230;4630.415,2681.855;Inherit;False;Property;_FadingNoiseFactor;Fading: Noise Factor;24;0;Create;True;0;0;0;False;0;False;0.2;0;0;0;0;1;FLOAT;0
-Node;AmplifyShaderEditor.TexturePropertyNode;204;4801.255,1506.884;Inherit;True;Property;_FadingMask;Fading: Mask;26;0;Create;True;0;0;0;False;0;False;None;None;False;white;Auto;Texture2D;-1;0;2;SAMPLER2D;0;SAMPLERSTATE;1
-Node;AmplifyShaderEditor.RegisterLocalVarNode;154;1243.538,-600.6849;Inherit;False;glitchPosition;-1;True;1;0;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.RangedFloatNode;210;4416.092,2114.768;Inherit;False;Property;_FadingWidth;Fading: Width;23;0;Create;True;0;0;0;False;0;False;0.3;0;0;0;0;1;FLOAT;0
-Node;AmplifyShaderEditor.FunctionNode;507;1839.482,-2552.931;Inherit;False;_HologramUV;209;;12892;7c71b1b031ffcbe48805e17b94671163;0;7;77;FLOAT;0;False;55;FLOAT;0;False;76;SAMPLER2D;;False;37;FLOAT2;0,0;False;39;SAMPLER2D;;False;81;FLOAT;0;False;79;FLOAT;0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.GetLocalVarNode;153;2413.1,-2367.982;Inherit;False;152;glitchFade;1;0;OBJECT;;False;1;FLOAT;0
-Node;AmplifyShaderEditor.GetLocalVarNode;175;2375.652,-2434.015;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.FunctionNode;292;5091.561,1459.408;Inherit;False;ShaderMasker;-1;;12896;3d25b55dbfdd24f48b9bd371bdde0e97;0;2;1;FLOAT;0;False;2;SAMPLER2D;;False;1;FLOAT;0
-Node;AmplifyShaderEditor.GetLocalVarNode;155;2400.558,-2511.178;Inherit;False;154;glitchPosition;1;0;OBJECT;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.StaticSwitch;59;2242.011,-2636.393;Inherit;False;Property;_EnableShine;Enable Shine;200;0;Create;True;0;0;0;False;0;False;1;0;0;True;;Toggle;2;Key0;Key1;Reference;56;True;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.FunctionNode;223;4905.316,1828.167;Inherit;False;_UberDissolveFade;-1;;12897;cb957eb9b67f4f243aa8ba0547208263;0;5;21;FLOAT2;0,0;False;1;FLOAT;0;False;16;SAMPLER2D;0;False;18;FLOAT2;0,0;False;20;FLOAT;0;False;1;FLOAT;0
-Node;AmplifyShaderEditor.FunctionNode;231;4899.456,2440.854;Inherit;False;_UberSpreadFade;-1;;12899;777ca8ab10170fb48b24b7cd1c44f075;0;7;27;FLOAT2;0,0;False;22;FLOAT;0;False;18;SAMPLER2D;0;False;25;FLOAT2;0,0;False;23;FLOAT2;0,0;False;21;FLOAT;0;False;26;FLOAT;0;False;1;FLOAT;0
-Node;AmplifyShaderEditor.GetLocalVarNode;256;2394.016,-2741.146;Inherit;False;237;shaderTime;1;0;OBJECT;;False;1;FLOAT;0
-Node;AmplifyShaderEditor.FunctionNode;103;2715.721,-2556.586;Inherit;False;_GlitchUV;228;;12901;2addb21417fb5d745a5abfe02cbcd453;0;5;23;FLOAT;0;False;13;FLOAT2;0,0;False;22;SAMPLER2D;;False;3;FLOAT;0;False;1;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.StaticSwitch;139;5964.391,1365.661;Inherit;False;Property;_ShaderFading;Shader Fading;20;0;Create;True;0;0;0;False;0;False;0;0;0;True;;KeywordEnum;5;None;Full;Mask;Dissolve;Spread;Create;True;True;All;9;1;FLOAT;0;False;0;FLOAT;0;False;2;FLOAT;0;False;3;FLOAT;0;False;4;FLOAT;0;False;5;FLOAT;0;False;6;FLOAT;0;False;7;FLOAT;0;False;8;FLOAT;0;False;1;FLOAT;0
-Node;AmplifyShaderEditor.GetLocalVarNode;176;2993.115,-2238.526;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.StaticSwitch;62;3040.934,-2600.272;Inherit;False;Property;_EnableShine;Enable Shine;215;0;Create;True;0;0;0;False;0;False;1;0;0;True;;Toggle;2;Key0;Key1;Reference;57;True;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.RegisterLocalVarNode;123;6281.453,1414.289;Inherit;False;fullFade;-1;True;1;0;FLOAT;0;False;1;FLOAT;0
-Node;AmplifyShaderEditor.GetLocalVarNode;259;2999.016,-2403.146;Inherit;False;237;shaderTime;1;0;OBJECT;;False;1;FLOAT;0
-Node;AmplifyShaderEditor.GetLocalVarNode;177;3015.115,-2149.526;Inherit;False;157;spriteTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.GetLocalVarNode;258;2972.016,-2323.146;Inherit;False;235;shaderPosition;1;0;OBJECT;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.FunctionNode;484;3382.41,-2373.518;Inherit;False;_UberTransformUV;473;;12903;894b1de51a5f4c74cbe7828262f1344b;0;5;25;FLOAT;0;False;26;FLOAT2;0,0;False;1;FLOAT2;0,0;False;18;SAMPLER2D;0;False;3;SAMPLER2D;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.TextureCoordinatesNode;131;3266.866,-2134.612;Inherit;False;0;-1;2;3;2;SAMPLER2D;;False;0;FLOAT2;1,1;False;1;FLOAT2;0,0;False;5;FLOAT2;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
-Node;AmplifyShaderEditor.GetLocalVarNode;129;3305.944,-1988.403;Inherit;False;123;fullFade;1;0;OBJECT;;False;1;FLOAT;0
-Node;AmplifyShaderEditor.LerpOp;130;3651.881,-2106.533;Inherit;False;3;0;FLOAT2;0,0;False;1;FLOAT2;0,0;False;2;FLOAT;0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.StaticSwitch;145;3940.446,-2146.193;Inherit;False;Property;_UberFading;Uber Fading;20;0;Create;True;0;0;0;False;0;False;0;0;0;True;;KeywordEnum;4;NONE;Key1;Key2;Key3;Reference;139;True;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.SimpleRemainderNode;486;4222.693,-2046.305;Inherit;False;2;0;FLOAT2;0,0;False;1;FLOAT2;1,1;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.SimpleAddOpNode;487;4449.801,-1972.639;Inherit;False;2;2;0;FLOAT2;0,0;False;1;FLOAT2;1,1;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.SimpleRemainderNode;488;4664.06,-2056.074;Inherit;False;2;0;FLOAT2;0,0;False;1;FLOAT2;1,1;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.GetLocalVarNode;381;5159.958,-1852.951;Inherit;False;377;spriteRectMax;1;0;OBJECT;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.StaticSwitch;485;4859.071,-2156.215;Inherit;False;Property;_TilingFix;Tiling Fix;11;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Create;True;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.GetLocalVarNode;380;5166.152,-1941.533;Inherit;False;376;spriteRectMin;1;0;OBJECT;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.FunctionNode;378;5475.994,-2043.135;Inherit;False;Remap2D;-1;;12915;f79f855c0a5c94649b58f3d8127375ae;0;5;13;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;1,1;False;5;FLOAT2;0,0;False;6;FLOAT2;1,1;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.SimpleMaxOpNode;382;5739.72,-1830.532;Inherit;False;2;0;FLOAT2;0,0;False;1;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.SimpleMinOpNode;383;5870.72,-1934.532;Inherit;False;2;0;FLOAT2;0,0;False;1;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.GetLocalVarNode;452;6307.805,-1976.09;Inherit;False;450;uvAfterPixelArt;1;0;OBJECT;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.StaticSwitch;371;6107.095,-2156.984;Inherit;False;Property;_SpriteSheetFix1;Sprite Sheet Fix;9;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Reference;366;False;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.GetLocalVarNode;442;6299.205,-1884.911;Inherit;False;157;spriteTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.GetLocalVarNode;463;6361.842,-2067.504;Inherit;False;460;originalUV;1;0;OBJECT;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.FunctionNode;470;6618.802,-2035.91;Inherit;False;_PixelArtUV_2;-1;;12916;4b65626ba2313ca40a96813b19044794;0;4;21;FLOAT2;0,0;False;17;FLOAT2;0,0;False;1;FLOAT2;0,0;False;2;SAMPLER2D;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.StaticSwitch;427;7006.263,-2158.381;Inherit;False;Property;_PixelPerfectUV;Pixel Perfect UV;8;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Create;True;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.RegisterLocalVarNode;146;7280.32,-2157.36;Inherit;False;finalUV;-1;True;1;0;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.GetLocalVarNode;147;-2484.428,-386.3136;Inherit;False;146;finalUV;1;0;OBJECT;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.GetLocalVarNode;189;-2505.721,-234.4758;Inherit;False;157;spriteTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.IntNode;509;-2736,-32;Inherit;False;Property;_UIVertexColorAlwaysGammaSpace;UIVertexColorAlwaysGammaSpace;5;1;[HideInInspector];Create;True;0;0;0;True;0;False;0;0;False;0;1;INT;0
-Node;AmplifyShaderEditor.FunctionNode;471;-2266.589,-335.832;Inherit;False;_UberSample;572;;12917;1028d755b36e2b04da25c3b882a2e2ec;0;2;1;FLOAT2;0,0;False;2;SAMPLER2D;;False;1;COLOR;0
-Node;AmplifyShaderEditor.FunctionNode;513;-2400,-32;Inherit;False;UIVertex;-1;;13092;df2da7897c6c4a5489965ec6027965da;0;1;3;INT;0;False;1;FLOAT4;0
-Node;AmplifyShaderEditor.FunctionNode;494;-1944.149,-267.9059;Inherit;False;_GUIUber;0;;13093;c9d186c63c4d98140945bb82e35de84d;0;1;1;COLOR;0,0,0,0;False;1;COLOR;0
-Node;AmplifyShaderEditor.RegisterLocalVarNode;514;-1984,-32;Inherit;False;UIVertexColor;-1;True;1;0;FLOAT4;0,0,0,0;False;1;FLOAT4;0
-Node;AmplifyShaderEditor.FunctionNode;356;-1686.027,-106.7738;Inherit;False;ColorMultiply;-1;;13094;1f51da7edd80c06488c56d28bc096dec;0;2;1;COLOR;0,0,0,0;False;2;COLOR;0,0,0,0;False;1;FLOAT4;0
-Node;AmplifyShaderEditor.StaticSwitch;354;-1350.718,-125.6577;Inherit;False;Property;_Keyword0;Keyword 0;6;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Reference;342;True;True;All;9;1;COLOR;0,0,0,0;False;0;COLOR;0,0,0,0;False;2;COLOR;0,0,0,0;False;3;COLOR;0,0,0,0;False;4;COLOR;0,0,0,0;False;5;COLOR;0,0,0,0;False;6;COLOR;0,0,0,0;False;7;COLOR;0,0,0,0;False;8;COLOR;0,0,0,0;False;1;COLOR;0
-Node;AmplifyShaderEditor.GetLocalVarNode;149;-977.8615,164.14;Inherit;False;146;finalUV;1;0;OBJECT;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.RegisterLocalVarNode;191;-1018.041,-121.917;Inherit;False;originalColor;-1;True;1;0;COLOR;0,0,0,0;False;1;COLOR;0
-Node;AmplifyShaderEditor.GetLocalVarNode;179;-1036.103,27.02582;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.GetLocalVarNode;240;-683.451,-246.0232;Inherit;False;237;shaderTime;1;0;OBJECT;;False;1;FLOAT;0
-Node;AmplifyShaderEditor.GetLocalVarNode;148;-614.0953,-401.0159;Inherit;False;146;finalUV;1;0;OBJECT;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.FunctionNode;343;-737.796,35.8288;Inherit;False;_UberCustomAlpha;583;;13095;d68af6e3188f53845b23cf6e39df15fe;0;3;1;COLOR;0,0,0,0;False;6;SAMPLER2D;0;False;7;FLOAT2;0,0;False;2;FLOAT;12;COLOR;0
-Node;AmplifyShaderEditor.GetLocalVarNode;180;-687.1025,-126.9742;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.GetLocalVarNode;178;-455.0759,-519.7366;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.FunctionNode;239;-404.7228,-125.1053;Inherit;False;_UberGenerated;557;;13100;52defa3f7cca25740a6a77f065edb382;0;4;10;FLOAT;0;False;8;SAMPLER2D;0;False;7;FLOAT2;0,0;False;1;COLOR;0,0,0,0;False;1;COLOR;0
-Node;AmplifyShaderEditor.GetLocalVarNode;242;-432.6598,-617.0601;Inherit;False;235;shaderPosition;1;0;OBJECT;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.GetLocalVarNode;181;-423.344,-436.9742;Inherit;False;157;spriteTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.FunctionNode;361;-136.8644,-329.1863;Inherit;False;_UberColor;66;;13104;db48f560e502b78409f7fbe481a93597;0;6;39;FLOAT;0;False;40;FLOAT2;0,0;False;1;FLOAT2;0,0;False;24;SAMPLER2D;0;False;3;COLOR;0,0,0,0;False;5;SAMPLER2D;0,0;False;1;COLOR;0
-Node;AmplifyShaderEditor.GetLocalVarNode;183;-37.83691,-91.99512;Inherit;False;182;hologramFade;1;0;OBJECT;;False;1;FLOAT;0
-Node;AmplifyShaderEditor.ScreenPosInputsNode;502;-128,64;Float;False;0;False;0;5;FLOAT4;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
-Node;AmplifyShaderEditor.RangedFloatNode;501;-16,-16;Inherit;False;Constant;_Float2;Float 1;102;0;Create;True;0;0;0;False;0;False;0.5;0;0;0;0;1;FLOAT;0
-Node;AmplifyShaderEditor.FunctionNode;508;183.7499,-168.0946;Inherit;False;_Hologram;202;;13146;76082a965d84d0e4da33b2cff51b3691;0;5;42;FLOAT;0;False;40;FLOAT;0;False;1;COLOR;1,1,1,1;False;43;FLOAT;0;False;44;FLOAT;0;False;1;FLOAT4;0
-Node;AmplifyShaderEditor.GetLocalVarNode;161;687.0067,-317.0453;Inherit;False;154;glitchPosition;1;0;OBJECT;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.StaticSwitch;56;438.7324,-454.4984;Inherit;False;Property;_EnableHologram;Enable Hologram;200;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Create;True;True;All;9;1;COLOR;0,0,0,0;False;0;COLOR;0,0,0,0;False;2;COLOR;0,0,0,0;False;3;COLOR;0,0,0,0;False;4;COLOR;0,0,0,0;False;5;COLOR;0,0,0,0;False;6;COLOR;0,0,0,0;False;7;COLOR;0,0,0,0;False;8;COLOR;0,0,0,0;False;1;COLOR;0
-Node;AmplifyShaderEditor.GetLocalVarNode;162;704.0067,-153.0455;Inherit;False;152;glitchFade;1;0;OBJECT;;False;1;FLOAT;0
-Node;AmplifyShaderEditor.GetLocalVarNode;163;668.7452,-235.3598;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.FunctionNode;104;973.7388,-316.5438;Inherit;False;_Glitch;222;;13149;97a01281f94bcc04fbb9a7c1cd328f08;0;5;34;FLOAT;0;False;31;FLOAT2;0,0;False;33;SAMPLER2D;;False;29;FLOAT;0;False;1;COLOR;0,0,0,0;False;1;FLOAT4;0
-Node;AmplifyShaderEditor.StaticSwitch;57;1278.486,-397.6114;Inherit;False;Property;_EnableGlitch;Enable Glitch;215;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Create;True;True;All;9;1;COLOR;0,0,0,0;False;0;COLOR;0,0,0,0;False;2;COLOR;0,0,0,0;False;3;COLOR;0,0,0,0;False;4;COLOR;0,0,0,0;False;5;COLOR;0,0,0,0;False;6;COLOR;0,0,0,0;False;7;COLOR;0,0,0,0;False;8;COLOR;0,0,0,0;False;1;COLOR;0
-Node;AmplifyShaderEditor.RegisterLocalVarNode;164;250.219,-2894.672;Inherit;False;fullDistortionAlpha;-1;True;1;0;FLOAT;0;False;1;FLOAT;0
-Node;AmplifyShaderEditor.GetLocalVarNode;247;1456.499,-578.4069;Inherit;False;237;shaderTime;1;0;OBJECT;;False;1;FLOAT;0
-Node;AmplifyShaderEditor.GetLocalVarNode;171;1364.183,-273.4383;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.GetLocalVarNode;246;1400.383,-493.8317;Inherit;False;235;shaderPosition;1;0;OBJECT;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.FunctionNode;473;1656.25,-345.9998;Inherit;False;_UberEffect;233;;13153;93c7a07f758a0814998210619e8ad1cb;0;4;40;FLOAT;0;False;41;FLOAT2;0,0;False;3;COLOR;0,0,0,0;False;37;SAMPLER2D;0;False;1;COLOR;0
-Node;AmplifyShaderEditor.GetLocalVarNode;166;1853.428,-195.4143;Inherit;False;164;fullDistortionAlpha;1;0;OBJECT;;False;1;FLOAT;0
-Node;AmplifyShaderEditor.RegisterLocalVarNode;167;1037.158,-2834.03;Inherit;False;directionalDistortionAlpha;-1;True;1;0;FLOAT;0;False;1;FLOAT;0
-Node;AmplifyShaderEditor.FunctionNode;78;2104.106,-267.8359;Inherit;False;AlphaMultiply;-1;;13209;d24974f7959982d48aab81e9e7692f35;0;2;1;COLOR;0,0,0,0;False;2;FLOAT;0;False;1;FLOAT4;0
-Node;AmplifyShaderEditor.StaticSwitch;77;2492.977,-348.4961;Inherit;False;Property;_EnableFullDistortion;Enable Full Distortion;467;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Create;True;True;All;9;1;COLOR;0,0,0,0;False;0;COLOR;0,0,0,0;False;2;COLOR;0,0,0,0;False;3;COLOR;0,0,0,0;False;4;COLOR;0,0,0,0;False;5;COLOR;0,0,0,0;False;6;COLOR;0,0,0,0;False;7;COLOR;0,0,0,0;False;8;COLOR;0,0,0,0;False;1;COLOR;0
-Node;AmplifyShaderEditor.GetLocalVarNode;168;2616.17,-223.2014;Inherit;False;167;directionalDistortionAlpha;1;0;OBJECT;;False;1;FLOAT;0
-Node;AmplifyShaderEditor.FunctionNode;76;3014.405,-219.2272;Inherit;False;AlphaMultiply;-1;;13210;d24974f7959982d48aab81e9e7692f35;0;2;1;COLOR;0,0,0,0;False;2;FLOAT;0;False;1;FLOAT4;0
-Node;AmplifyShaderEditor.StaticSwitch;75;3434.708,-336.5002;Inherit;False;Property;_EnableDirectionalDistortion;Enable Directional Distortion;455;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Create;True;True;All;9;1;COLOR;0,0,0,0;False;0;COLOR;0,0,0,0;False;2;COLOR;0,0,0,0;False;3;COLOR;0,0,0,0;False;4;COLOR;0,0,0,0;False;5;COLOR;0,0,0,0;False;6;COLOR;0,0,0,0;False;7;COLOR;0,0,0,0;False;8;COLOR;0,0,0,0;False;1;COLOR;0
-Node;AmplifyShaderEditor.GetLocalVarNode;249;3627.646,-39.2937;Inherit;False;235;shaderPosition;1;0;OBJECT;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.GetLocalVarNode;169;3611.012,-138.045;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.GetLocalVarNode;479;3931.587,-267.0083;Inherit;False;157;spriteTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.GetLocalVarNode;480;3955.587,-349.0083;Inherit;False;146;finalUV;1;0;OBJECT;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.FunctionNode;248;3912.165,-179.9706;Inherit;False;_UberFading;396;;13211;f8f5d1f402d6b694f9c47ef65b4ae91d;0;3;18;FLOAT2;0,0;False;1;COLOR;0,0,0,0;False;17;SAMPLER2D;0;False;1;COLOR;0
-Node;AmplifyShaderEditor.RegisterLocalVarNode;193;-400.3044,37.52343;Inherit;False;customVertexAlpha;-1;True;1;0;FLOAT;0;False;1;FLOAT;0
-Node;AmplifyShaderEditor.FunctionNode;478;4200.417,-206.2577;Inherit;False;_UberColorFinal;39;;13226;6ac57aba23ea6404ba71b6806ea93971;0;3;14;FLOAT2;0,0;False;15;SAMPLER2D;;False;3;COLOR;0,0,0,0;False;1;COLOR;0
-Node;AmplifyShaderEditor.GetLocalVarNode;196;4178.044,-19.14569;Inherit;False;193;customVertexAlpha;1;0;OBJECT;;False;1;FLOAT;0
-Node;AmplifyShaderEditor.Vector2Node;200;3977.696,393.365;Inherit;False;Constant;_ZeroVector;Zero Vector;67;0;Create;True;0;0;0;False;0;False;0,0;0,0;0;3;FLOAT2;0;FLOAT;1;FLOAT;2
-Node;AmplifyShaderEditor.FunctionNode;344;4548.086,-90.46628;Inherit;False;AlphaMultiply;-1;;13237;d24974f7959982d48aab81e9e7692f35;0;2;1;COLOR;0,0,0,0;False;2;FLOAT;0;False;1;FLOAT4;0
-Node;AmplifyShaderEditor.GetLocalVarNode;476;3958.333,566.3407;Inherit;False;475;fixedUV;1;0;OBJECT;;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.GetLocalVarNode;515;4576,-272;Inherit;False;514;UIVertexColor;1;0;OBJECT;;False;1;FLOAT4;0
-Node;AmplifyShaderEditor.FunctionNode;199;4171.966,521.7499;Inherit;False;_Squish;552;;13238;6d6a73cc3433bad4186f7028cad3d98c;0;2;82;FLOAT2;0,0;False;1;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.FunctionNode;353;4889.3,-222.093;Inherit;False;ColorMultiply;-1;;13239;1f51da7edd80c06488c56d28bc096dec;0;2;1;COLOR;0,0,0,0;False;2;COLOR;0,0,0,0;False;1;FLOAT4;0
-Node;AmplifyShaderEditor.GetLocalVarNode;194;4768,48;Inherit;False;191;originalColor;1;0;OBJECT;;False;1;COLOR;0
-Node;AmplifyShaderEditor.GetLocalVarNode;516;4768,144;Inherit;False;514;UIVertexColor;1;0;OBJECT;;False;1;FLOAT4;0
-Node;AmplifyShaderEditor.GetLocalVarNode;124;4962.062,258.7927;Inherit;False;123;fullFade;1;0;OBJECT;;False;1;FLOAT;0
-Node;AmplifyShaderEditor.StaticSwitch;198;4453.426,400.9801;Inherit;False;Property;_EnableSquish;Enable Squish;551;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Create;False;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.StaticSwitch;342;5134.784,-128.8904;Inherit;False;Property;_VertexTintFirst;Vertex Tint First;6;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Create;False;True;All;9;1;FLOAT4;0,0,0,0;False;0;FLOAT4;0,0,0,0;False;2;FLOAT4;0,0,0,0;False;3;FLOAT4;0,0,0,0;False;4;FLOAT4;0,0,0,0;False;5;FLOAT4;0,0,0,0;False;6;FLOAT4;0,0,0,0;False;7;FLOAT4;0,0,0,0;False;8;FLOAT4;0,0,0,0;False;1;FLOAT4;0
-Node;AmplifyShaderEditor.GetLocalVarNode;251;4509.569,562.3449;Inherit;False;237;shaderTime;1;0;OBJECT;;False;1;FLOAT;0
-Node;AmplifyShaderEditor.FunctionNode;511;5034.937,70.88478;Inherit;False;ColorMultiply;-1;;13240;1f51da7edd80c06488c56d28bc096dec;0;2;1;COLOR;0,0,0,0;False;2;COLOR;0,0,0,0;False;1;FLOAT4;0
-Node;AmplifyShaderEditor.LerpOp;125;5403.405,74.92608;Inherit;False;3;0;FLOAT4;0,0,0,0;False;1;FLOAT4;0,0,0,0;False;2;FLOAT;0;False;1;FLOAT4;0
-Node;AmplifyShaderEditor.FunctionNode;424;4759.72,401.6135;Inherit;False;_UberTransformOffset;518;;13241;ee5e9e731457b2342bdb306bdb8d2401;0;2;8;FLOAT;0;False;2;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.GetLocalVarNode;141;4826.724,532.0556;Inherit;False;123;fullFade;1;0;OBJECT;;False;1;FLOAT;0
-Node;AmplifyShaderEditor.StaticSwitch;143;5663.995,-69.69315;Inherit;False;Property;_UberFading;Uber Fading;20;0;Create;True;0;0;0;False;0;False;0;0;0;True;;KeywordEnum;4;NONE;Key1;Key2;Key3;Reference;139;True;True;All;9;1;FLOAT4;0,0,0,0;False;0;FLOAT4;0,0,0,0;False;2;FLOAT4;0,0,0,0;False;3;FLOAT4;0,0,0,0;False;4;FLOAT4;0,0,0,0;False;5;FLOAT4;0,0,0,0;False;6;FLOAT4;0,0,0,0;False;7;FLOAT4;0,0,0,0;False;8;FLOAT4;0,0,0,0;False;1;FLOAT4;0
-Node;AmplifyShaderEditor.LerpOp;121;5091.355,506.223;Inherit;False;3;0;FLOAT2;0,0;False;1;FLOAT2;0,0;False;2;FLOAT;0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.FunctionNode;340;6010.595,-19.64009;Inherit;False;BakingHandler;12;;13245;f63dfe0dc7c747c43b593d357b168fa0;0;1;7;COLOR;0,0,0,0;False;1;COLOR;0
-Node;AmplifyShaderEditor.StaticSwitch;142;5362.269,308.0164;Inherit;False;Property;_UberFading;Uber Fading;20;0;Create;True;0;0;0;False;0;False;0;0;0;True;;KeywordEnum;4;NONE;Key1;Key2;Key3;Reference;139;True;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
-Node;AmplifyShaderEditor.GetLocalVarNode;187;489.4036,-2756.916;Inherit;False;157;spriteTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
-Node;AmplifyShaderEditor.TemplateMultiPassMasterNode;489;6391.947,126.1744;Float;False;True;-1;2;SpriteShadersUltimate.SSUShaderGUI;0;3;Sprite Shaders Ultimate/GUI SSU;5056123faa0c79b47ab6ad7e8bf059a4;True;Default;0;0;Default;2;True;True;3;1;False;;10;False;;3;1;False;;10;False;;False;False;False;False;False;False;False;False;False;False;False;False;True;2;False;;True;True;True;True;True;True;0;True;_ColorMask;False;False;False;False;False;False;True;True;True;0;True;_Stencil;255;True;_StencilReadMask;255;True;_StencilWriteMask;0;True;_StencilComp;0;True;_StencilOp;0;False;;0;False;;0;False;;0;False;;0;False;;0;False;;False;True;2;False;;True;0;True;unity_GUIZTestMode;False;True;5;Queue=Transparent=Queue=0;IgnoreProjector=True;RenderType=Transparent=RenderType;PreviewType=Plane;CanUseSpriteAtlas=True;False;False;0;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;True;3;False;0;;0;0;Standard;0;0;1;True;False;;False;0
-WireConnection;105;0;30;0
-WireConnection;157;0;105;0
+Version=19905
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;411;-3081.191,-3627.324;Inherit;False;157;spriteTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.TextureCoordinatesNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;363;-3105.9,-3835.053;Inherit;False;0;-1;2;3;2;SAMPLER2D;;False;0;FLOAT2;1,1;False;1;FLOAT2;0,0;False;5;FLOAT2;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;483;-2758.191,-3709.324;Inherit;False;_ScreenTiling;617;;11656;f5939d1b891718b468aa402ddf2c75e0;0;2;1;FLOAT2;0,0;False;12;SAMPLER2D;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;482;-2458.77,-3622.03;Inherit;False;_WorldTiling;612;;11657;5075a3cd4854af640aa8d277732c8893;0;2;1;FLOAT2;0,0;False;12;SAMPLER2D;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.Vector4Node, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;373;-2003.491,-3335.527;Inherit;False;Property;_SpriteSheetRect;Sprite Sheet Rect;10;0;Create;True;0;0;0;False;0;False;0,0,1,1;0,0,1,1;0;5;FLOAT4;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
+Node;AmplifyShaderEditor.TemplateShaderPropertyNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;30;1182.59,1001.108;Inherit;False;0;0;_MainTex;Shader;False;0;5;SAMPLER2D;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
+Node;AmplifyShaderEditor.RegisterLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;460;-2186.147,-3620.607;Inherit;False;originalUV;-1;True;1;0;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;469;-1956.314,-3488.134;Inherit;False;_PixelArtUV_1;-1;;11658;0e4f4d9760e013e4ea49a4cc7c42c155;0;2;1;FLOAT2;0,0;False;2;SAMPLER2D;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.DynamicAppendNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;374;-1729.456,-3326.936;Inherit;False;FLOAT2;4;0;FLOAT;0;False;1;FLOAT;0;False;2;FLOAT;0;False;3;FLOAT;0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.DynamicAppendNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;375;-1731.491,-3207.527;Inherit;False;FLOAT2;4;0;FLOAT;0;False;1;FLOAT;0;False;2;FLOAT;0;False;3;FLOAT;0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.RelayNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;105;1425.709,1004.581;Inherit;False;1;0;SAMPLER2D;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.StaticSwitch, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;449;-1697.482,-3566.466;Inherit;False;Property;_Keyword1;Keyword 1;8;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Reference;427;True;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.RegisterLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;377;-1494.584,-3224.105;Inherit;False;spriteRectMax;-1;True;1;0;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.RegisterLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;376;-1493.884,-3326.405;Inherit;False;spriteRectMin;-1;True;1;0;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.RegisterLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;157;1638.393,1000.485;Inherit;False;spriteTexture;-1;True;1;0;SAMPLER2D;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.RegisterLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;450;-1448.75,-3526.053;Inherit;False;uvAfterPixelArt;-1;True;1;0;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;370;-1198.361,-3311.903;Inherit;False;Remap2D;-1;;11660;f79f855c0a5c94649b58f3d8127375ae;0;5;13;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;1,1;False;5;FLOAT2;0,0;False;6;FLOAT2;1,1;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.TexturePropertyNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;101;2238.417,1562.63;Inherit;True;Property;_UberNoiseTexture;Uber Noise Texture;39;0;Create;True;0;0;0;False;0;False;b8d18cd117976254d94a812a0bfc336e;b8d18cd117976254d94a812a0bfc336e;False;white;Auto;Texture2D;False;-1;0;2;SAMPLER2D;0;SAMPLERSTATE;1
+Node;AmplifyShaderEditor.TexelSizeNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;438;1931.978,1144.547;Inherit;False;-1;Create;1;0;SAMPLER2D;;False;5;FLOAT4;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
+Node;AmplifyShaderEditor.StaticSwitch, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;366;-905.3608,-3353.903;Inherit;False;Property;_SpriteSheetFix;Sprite Sheet Fix;9;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Create;False;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.RelayNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;99;2506.903,1635.005;Inherit;False;1;0;SAMPLER2D;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.TextureCoordinatesNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;435;2252.064,903.7132;Inherit;False;0;-1;2;3;2;SAMPLER2D;;False;0;FLOAT2;1,1;False;1;FLOAT2;0,0;False;5;FLOAT2;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
+Node;AmplifyShaderEditor.ComponentMaskNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;432;2227.661,1200.654;Inherit;False;False;False;True;True;1;0;FLOAT4;0,0,0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;477;-582.6621,-3244.321;Inherit;False;237;shaderTime;1;0;OBJECT;;False;1;FLOAT;0
+Node;AmplifyShaderEditor.RegisterLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;475;-584.1226,-3343.809;Inherit;False;fixedUV;-1;True;1;0;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.RegisterLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;159;2660.32,1715.519;Inherit;False;uberNoiseTexture;-1;True;1;0;SAMPLER2D;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.IntNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;509;-2736,-32;Inherit;False;Property;_UIVertexColorAlwaysGammaSpace;UIVertexColorAlwaysGammaSpace;5;1;[HideInInspector];Create;True;0;0;0;True;0;False;0;0;False;0;1;INT;0
+Node;AmplifyShaderEditor.SimpleMultiplyOpNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;434;2534.932,1066.922;Inherit;False;2;2;0;FLOAT2;0,0;False;1;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;365;-372.9774,-3275.82;Inherit;False;_UberInteractive;545;;11663;f8a4d7008519ad249b29e4a9381f963f;0;2;9;FLOAT;0;False;3;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;253;-334.9839,-3014.146;Inherit;False;235;shaderPosition;1;0;OBJECT;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;184;-340.3444,-2931.6;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;147;-2484.428,-386.3136;Inherit;False;146;finalUV;1;0;OBJECT;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;189;-2505.721,-234.4758;Inherit;False;157;spriteTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;513;-2400,-32;Inherit;False;UIVertex;-1;;13092;df2da7897c6c4a5489965ec6027965da;0;1;3;INT;0;False;1;FLOAT4;0
+Node;AmplifyShaderEditor.FloorOpNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;433;2745.127,1095.848;Inherit;False;1;0;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.RelayNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;84;-178.5299,-3184.649;Inherit;False;1;0;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;79;-47.4363,-2946.944;Inherit;False;_FullDistortion;477;;11665;62960fe27c1c398408207bb462ffd10e;0;3;195;FLOAT2;0,0;False;160;FLOAT2;0,0;False;194;SAMPLER2D;;False;2;FLOAT2;174;FLOAT;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;188;476.926,-2831.78;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;254;496.0161,-2937.146;Inherit;False;235;shaderPosition;1;0;OBJECT;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;160;658.3505,-580.0461;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;244;685.5539,-740.5018;Inherit;False;237;shaderTime;1;0;OBJECT;;False;1;FLOAT;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;243;665.8691,-664.6964;Inherit;False;235;shaderPosition;1;0;OBJECT;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;471;-2266.589,-335.832;Inherit;False;_UberSample;583;;12917;1028d755b36e2b04da25c3b882a2e2ec;0;2;1;FLOAT2;0,0;False;2;SAMPLER2D;;False;1;COLOR;0
+Node;AmplifyShaderEditor.RegisterLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;514;-1984,-32;Inherit;False;UIVertexColor;-1;True;1;0;FLOAT4;0,0,0,0;False;1;FLOAT4;0
+Node;AmplifyShaderEditor.SimpleDivideOpNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;436;2945.127,1149.848;Inherit;False;2;0;FLOAT2;0,0;False;1;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.StaticSwitch, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;83;355.5295,-3077.305;Inherit;False;Property;_EnableShine;Enable Shine;476;0;Create;True;0;0;0;False;0;False;1;0;0;True;;Toggle;2;Key0;Key1;Reference;77;True;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;81;747.3577,-2918.135;Inherit;False;_DirectionalDistortion;465;;11668;30e6ac39427ee11419083602d572972f;0;3;182;FLOAT2;0,0;False;160;FLOAT2;0,0;False;181;SAMPLER2D;;False;2;FLOAT2;174;FLOAT;0
+Node;AmplifyShaderEditor.RangedFloatNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;53;1165.579,-2580.498;Inherit;False;Property;_HologramFade;Hologram: Fade;208;0;Create;True;0;0;0;False;0;False;1;0;0;1;0;1;FLOAT;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;102;919.0109,-667.4209;Inherit;False;_GlitchPre;225;;11671;b8ad29d751d87bd4d9cbf14898be6163;0;3;19;FLOAT;0;False;18;FLOAT2;0,0;False;16;SAMPLER2D;;False;2;FLOAT;15;FLOAT2;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;228;4626.359,2471.966;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;261;4535.53,1746.504;Inherit;False;235;shaderPosition;1;0;OBJECT;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;219;4515.66,1836.189;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.Vector2Node, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;229;4660.594,2553.942;Inherit;False;Property;_FadingPosition;Fading: Position;23;0;Create;True;0;0;0;False;0;False;0,0;0.2,0.2;0;3;FLOAT2;0;FLOAT;1;FLOAT;2
+Node;AmplifyShaderEditor.Vector2Node, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;208;4401.642,1937.264;Inherit;False;Property;_FadingNoiseScale;Fading: Noise Scale;26;0;Create;True;0;0;0;False;0;False;0.2,0.2;0.2,0.2;0;3;FLOAT2;0;FLOAT;1;FLOAT;2
+Node;AmplifyShaderEditor.RangedFloatNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;230;4630.415,2681.855;Inherit;False;Property;_FadingNoiseFactor;Fading: Noise Factor;25;0;Create;True;0;0;0;False;0;False;0.2;0;0;0;0;1;FLOAT;0
+Node;AmplifyShaderEditor.TexturePropertyNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;204;4801.255,1506.884;Inherit;True;Property;_FadingMask;Fading: Mask;27;0;Create;True;0;0;0;False;0;False;None;None;False;white;Auto;Texture2D;False;-1;0;2;SAMPLER2D;0;SAMPLERSTATE;1
+Node;AmplifyShaderEditor.RangedFloatNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;210;4416.092,2114.768;Inherit;False;Property;_FadingWidth;Fading: Width;24;0;Create;True;0;0;0;False;0;False;0.3;0;0;0;0;1;FLOAT;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;494;-1944.149,-267.9059;Inherit;False;_GUIUber;0;;13093;c9d186c63c4d98140945bb82e35de84d;0;1;1;COLOR;0,0,0,0;False;1;COLOR;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;356;-1686.027,-106.7738;Inherit;False;ColorMultiply;-1;;13094;1f51da7edd80c06488c56d28bc096dec;0;2;1;COLOR;0,0,0,0;False;2;COLOR;0,0,0,0;False;1;FLOAT4;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;441;3148.675,1260.326;Inherit;False;157;spriteTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.StaticSwitch, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;437;3093.581,1032.267;Inherit;False;Property;_PixelPerfectSpace;Pixel Perfect Space;7;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Create;False;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.StaticSwitch, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;82;1064.56,-3052.917;Inherit;False;Property;_EnableShine;Enable Shine;464;0;Create;True;0;0;0;False;0;False;1;0;0;True;;Toggle;2;Key0;Key1;Reference;75;True;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;174;1562.277,-2362.367;Inherit;False;157;spriteTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;255;1530.016,-2640.146;Inherit;False;237;shaderTime;1;0;OBJECT;;False;1;FLOAT;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;173;1547.656,-2458.612;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.RegisterLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;182;1537.252,-2554.561;Inherit;False;hologramFade;-1;True;1;0;FLOAT;0;False;1;FLOAT;0
+Node;AmplifyShaderEditor.ScreenPosInputsNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;500;1584,-2208;Float;False;0;False;0;5;FLOAT4;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
+Node;AmplifyShaderEditor.RangedFloatNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;499;1616,-2288;Inherit;False;Constant;_Float1;Float 1;102;0;Create;True;0;0;0;False;0;False;0.5;0;0;0;0;1;FLOAT;0
+Node;AmplifyShaderEditor.RangedFloatNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;122;3995.099,1279.389;Inherit;False;Property;_FadingFade;Fading: Fade;22;0;Create;True;0;0;0;False;0;False;1;0;0;1;0;1;FLOAT;0
+Node;AmplifyShaderEditor.RegisterLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;152;1246.533,-755.1426;Inherit;False;glitchFade;-1;True;1;0;FLOAT;0;False;1;FLOAT;0
+Node;AmplifyShaderEditor.RegisterLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;154;1243.538,-600.6849;Inherit;False;glitchPosition;-1;True;1;0;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;292;5091.561,1459.408;Inherit;False;ShaderMasker;-1;;12896;3d25b55dbfdd24f48b9bd371bdde0e97;0;2;1;FLOAT;0;False;2;SAMPLER2D;;False;1;FLOAT;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;223;4905.316,1828.167;Inherit;False;_UberDissolveFade;-1;;12897;cb957eb9b67f4f243aa8ba0547208263;0;5;21;FLOAT2;0,0;False;1;FLOAT;0;False;16;SAMPLER2D;0;False;18;FLOAT2;0,0;False;20;FLOAT;0;False;1;FLOAT;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;231;4899.456,2440.854;Inherit;False;_UberSpreadFade;-1;;12899;777ca8ab10170fb48b24b7cd1c44f075;0;7;27;FLOAT2;0,0;False;22;FLOAT;0;False;18;SAMPLER2D;0;False;25;FLOAT2;0,0;False;23;FLOAT2;0,0;False;21;FLOAT;0;False;26;FLOAT;0;False;1;FLOAT;0
+Node;AmplifyShaderEditor.StaticSwitch, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;354;-1350.718,-125.6577;Inherit;False;Property;_Keyword0;Keyword 0;6;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Reference;342;True;True;All;9;1;COLOR;0,0,0,0;False;0;COLOR;0,0,0,0;False;2;COLOR;0,0,0,0;False;3;COLOR;0,0,0,0;False;4;COLOR;0,0,0,0;False;5;COLOR;0,0,0,0;False;6;COLOR;0,0,0,0;False;7;COLOR;0,0,0,0;False;8;COLOR;0,0,0,0;False;1;COLOR;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;341;2716.61,1541.034;Inherit;False;ShaderTime;28;;11661;06a15e67904f217499045f361bad56e7;0;0;1;FLOAT;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;439;3389.449,1182.896;Inherit;False;ShaderSpace;15;;11662;be729ef05db9c224caec82a3516038dc;0;2;61;FLOAT2;0,0;False;3;SAMPLER2D;0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.RelayNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;38;1602.103,-2721.81;Inherit;False;1;0;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;507;1839.482,-2552.931;Inherit;False;_HologramUV;216;;12892;7c71b1b031ffcbe48805e17b94671163;0;7;77;FLOAT;0;False;55;FLOAT;0;False;76;SAMPLER2D;;False;37;FLOAT2;0,0;False;39;SAMPLER2D;;False;81;FLOAT;0;False;79;FLOAT;0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;153;2413.1,-2367.982;Inherit;False;152;glitchFade;1;0;OBJECT;;False;1;FLOAT;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;175;2375.652,-2434.015;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;155;2400.558,-2511.178;Inherit;False;154;glitchPosition;1;0;OBJECT;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;256;2394.016,-2741.146;Inherit;False;237;shaderTime;1;0;OBJECT;;False;1;FLOAT;0
+Node;AmplifyShaderEditor.StaticSwitch, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;139;5964.391,1365.661;Inherit;False;Property;_ShaderFading;Shader Fading;21;0;Create;True;0;0;0;False;0;False;0;0;0;True;;KeywordEnum;5;None;Full;Mask;Dissolve;Spread;Create;True;True;All;9;1;FLOAT;0;False;0;FLOAT;0;False;2;FLOAT;0;False;3;FLOAT;0;False;4;FLOAT;0;False;5;FLOAT;0;False;6;FLOAT;0;False;7;FLOAT;0;False;8;FLOAT;0;False;1;FLOAT;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;149;-977.8615,164.14;Inherit;False;146;finalUV;1;0;OBJECT;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.RegisterLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;191;-1018.041,-121.917;Inherit;False;originalColor;-1;True;1;0;COLOR;0,0,0,0;False;1;COLOR;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;179;-1036.103,27.02582;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.RegisterLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;237;2948.598,1594.428;Inherit;False;shaderTime;-1;True;1;0;FLOAT;0;False;1;FLOAT;0
+Node;AmplifyShaderEditor.RegisterLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;235;3662.626,1220.644;Inherit;False;shaderPosition;-1;True;1;0;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.StaticSwitch, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;59;2242.011,-2636.393;Inherit;False;Property;_EnableShine;Enable Shine;207;0;Create;True;0;0;0;False;0;False;1;0;0;True;;Toggle;2;Key0;Key1;Reference;56;True;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;103;2715.721,-2556.586;Inherit;False;_GlitchUV;237;;12901;2addb21417fb5d745a5abfe02cbcd453;0;5;23;FLOAT;0;False;13;FLOAT2;0,0;False;22;SAMPLER2D;;False;3;FLOAT;0;False;1;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.RegisterLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;123;6281.453,1414.289;Inherit;False;fullFade;-1;True;1;0;FLOAT;0;False;1;FLOAT;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;343;-737.796,35.8288;Inherit;False;_UberCustomAlpha;594;;13095;d68af6e3188f53845b23cf6e39df15fe;0;3;1;COLOR;0,0,0,0;False;6;SAMPLER2D;0;False;7;FLOAT2;0,0;False;2;FLOAT;12;COLOR;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;180;-687.1025,-126.9742;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;176;2993.115,-2238.526;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.StaticSwitch, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;62;3040.934,-2600.272;Inherit;False;Property;_EnableShine;Enable Shine;224;0;Create;True;0;0;0;False;0;False;1;0;0;True;;Toggle;2;Key0;Key1;Reference;57;True;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;259;2999.016,-2403.146;Inherit;False;237;shaderTime;1;0;OBJECT;;False;1;FLOAT;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;177;3015.115,-2149.526;Inherit;False;157;spriteTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;258;2972.016,-2323.146;Inherit;False;235;shaderPosition;1;0;OBJECT;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.TextureCoordinatesNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;131;3266.866,-2134.612;Inherit;False;0;-1;2;3;2;SAMPLER2D;;False;0;FLOAT2;1,1;False;1;FLOAT2;0,0;False;5;FLOAT2;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;129;3305.944,-1988.403;Inherit;False;123;fullFade;1;0;OBJECT;;False;1;FLOAT;0
+Node;AmplifyShaderEditor.SimpleRemainderNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;486;4222.693,-2046.305;Inherit;False;2;0;FLOAT2;0,0;False;1;FLOAT2;1,1;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;381;5159.958,-1852.951;Inherit;False;377;spriteRectMax;1;0;OBJECT;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;380;5166.152,-1941.533;Inherit;False;376;spriteRectMin;1;0;OBJECT;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;240;-683.451,-246.0232;Inherit;False;237;shaderTime;1;0;OBJECT;;False;1;FLOAT;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;148;-614.0953,-401.0159;Inherit;False;146;finalUV;1;0;OBJECT;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;178;-455.0759,-519.7366;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;239;-404.7228,-125.1053;Inherit;False;_UberGenerated;568;;13100;52defa3f7cca25740a6a77f065edb382;0;4;10;FLOAT;0;False;8;SAMPLER2D;0;False;7;FLOAT2;0,0;False;1;COLOR;0,0,0,0;False;1;COLOR;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;242;-432.6598,-617.0601;Inherit;False;235;shaderPosition;1;0;OBJECT;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;181;-423.344,-436.9742;Inherit;False;157;spriteTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;183;-37.83691,-91.99512;Inherit;False;182;hologramFade;1;0;OBJECT;;False;1;FLOAT;0
+Node;AmplifyShaderEditor.ScreenPosInputsNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;502;-128,64;Float;False;0;False;0;5;FLOAT4;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
+Node;AmplifyShaderEditor.RangedFloatNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;501;-16,-16;Inherit;False;Constant;_Float2;Float 1;102;0;Create;True;0;0;0;False;0;False;0.5;0;0;0;0;1;FLOAT;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;484;3382.41,-2373.518;Inherit;False;_UberTransformUV;482;;12903;894b1de51a5f4c74cbe7828262f1344b;0;5;25;FLOAT;0;False;26;FLOAT2;0,0;False;1;FLOAT2;0,0;False;18;SAMPLER2D;0;False;3;SAMPLER2D;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.LerpOp, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;130;3651.881,-2106.533;Inherit;False;3;0;FLOAT2;0,0;False;1;FLOAT2;0,0;False;2;FLOAT;0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.SimpleAddOpNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;487;4449.801,-1972.639;Inherit;False;2;2;0;FLOAT2;0,0;False;1;FLOAT2;1,1;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;378;5475.994,-2043.135;Inherit;False;Remap2D;-1;;12915;f79f855c0a5c94649b58f3d8127375ae;0;5;13;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;1,1;False;5;FLOAT2;0,0;False;6;FLOAT2;1,1;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;361;-136.8644,-329.1863;Inherit;False;_UberColor;69;;13104;db48f560e502b78409f7fbe481a93597;0;6;39;FLOAT;0;False;40;FLOAT2;0,0;False;1;FLOAT2;0,0;False;24;SAMPLER2D;0;False;3;COLOR;0,0,0,0;False;5;SAMPLER2D;0,0;False;1;COLOR;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;508;183.7499,-168.0946;Inherit;False;_Hologram;209;;13146;76082a965d84d0e4da33b2cff51b3691;0;5;42;FLOAT;0;False;40;FLOAT;0;False;1;COLOR;1,1,1,1;False;43;FLOAT;0;False;44;FLOAT;0;False;1;FLOAT4;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;161;687.0067,-317.0453;Inherit;False;154;glitchPosition;1;0;OBJECT;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;162;704.0067,-153.0455;Inherit;False;152;glitchFade;1;0;OBJECT;;False;1;FLOAT;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;163;668.7452,-235.3598;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.StaticSwitch, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;145;3940.446,-2146.193;Inherit;False;Property;_UberFading;Uber Fading;21;0;Create;True;0;0;0;False;0;False;0;0;0;True;;KeywordEnum;4;NONE;Key1;Key2;Key3;Reference;139;True;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.SimpleRemainderNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;488;4664.06,-2056.074;Inherit;False;2;0;FLOAT2;0,0;False;1;FLOAT2;1,1;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.SimpleMaxOpNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;382;5739.72,-1830.532;Inherit;False;2;0;FLOAT2;0,0;False;1;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.StaticSwitch, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;56;438.7324,-454.4984;Inherit;False;Property;_EnableHologram;Enable Hologram;207;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Create;True;True;All;9;1;COLOR;0,0,0,0;False;0;COLOR;0,0,0,0;False;2;COLOR;0,0,0,0;False;3;COLOR;0,0,0,0;False;4;COLOR;0,0,0,0;False;5;COLOR;0,0,0,0;False;6;COLOR;0,0,0,0;False;7;COLOR;0,0,0,0;False;8;COLOR;0,0,0,0;False;1;COLOR;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;104;973.7388,-316.5438;Inherit;False;_Glitch;231;;13149;97a01281f94bcc04fbb9a7c1cd328f08;0;5;34;FLOAT;0;False;31;FLOAT2;0,0;False;33;SAMPLER2D;;False;29;FLOAT;0;False;1;COLOR;0,0,0,0;False;1;FLOAT4;0
+Node;AmplifyShaderEditor.RegisterLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;164;250.219,-2894.672;Inherit;False;fullDistortionAlpha;-1;True;1;0;FLOAT;0;False;1;FLOAT;0
+Node;AmplifyShaderEditor.StaticSwitch, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;485;4859.071,-2156.215;Inherit;False;Property;_TilingFix;Tiling Fix;11;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Create;True;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.SimpleMinOpNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;383;5870.72,-1934.532;Inherit;False;2;0;FLOAT2;0,0;False;1;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;452;6307.805,-1976.09;Inherit;False;450;uvAfterPixelArt;1;0;OBJECT;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;442;6299.205,-1884.911;Inherit;False;157;spriteTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;463;6361.842,-2067.504;Inherit;False;460;originalUV;1;0;OBJECT;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.StaticSwitch, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;57;1278.486,-397.6114;Inherit;False;Property;_EnableGlitch;Enable Glitch;224;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Create;True;True;All;9;1;COLOR;0,0,0,0;False;0;COLOR;0,0,0,0;False;2;COLOR;0,0,0,0;False;3;COLOR;0,0,0,0;False;4;COLOR;0,0,0,0;False;5;COLOR;0,0,0,0;False;6;COLOR;0,0,0,0;False;7;COLOR;0,0,0,0;False;8;COLOR;0,0,0,0;False;1;COLOR;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;247;1456.499,-578.4069;Inherit;False;237;shaderTime;1;0;OBJECT;;False;1;FLOAT;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;171;1364.183,-273.4383;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;246;1400.383,-493.8317;Inherit;False;235;shaderPosition;1;0;OBJECT;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;166;1853.428,-195.4143;Inherit;False;164;fullDistortionAlpha;1;0;OBJECT;;False;1;FLOAT;0
+Node;AmplifyShaderEditor.RegisterLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;167;1037.158,-2834.03;Inherit;False;directionalDistortionAlpha;-1;True;1;0;FLOAT;0;False;1;FLOAT;0
+Node;AmplifyShaderEditor.StaticSwitch, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;371;6107.095,-2156.984;Inherit;False;Property;_SpriteSheetFix1;Sprite Sheet Fix;9;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Reference;366;False;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;470;6618.802,-2035.91;Inherit;False;_PixelArtUV_2;-1;;12916;4b65626ba2313ca40a96813b19044794;0;4;21;FLOAT2;0,0;False;17;FLOAT2;0,0;False;1;FLOAT2;0,0;False;2;SAMPLER2D;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;473;1656.25,-345.9998;Inherit;False;_UberEffect;242;;13153;93c7a07f758a0814998210619e8ad1cb;0;4;40;FLOAT;0;False;41;FLOAT2;0,0;False;3;COLOR;0,0,0,0;False;37;SAMPLER2D;0;False;1;COLOR;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;78;2104.106,-267.8359;Inherit;False;AlphaMultiply;-1;;13209;d24974f7959982d48aab81e9e7692f35;0;2;1;COLOR;0,0,0,0;False;2;FLOAT;0;False;1;FLOAT4;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;168;2616.17,-223.2014;Inherit;False;167;directionalDistortionAlpha;1;0;OBJECT;;False;1;FLOAT;0
+Node;AmplifyShaderEditor.StaticSwitch, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;427;7006.263,-2158.381;Inherit;False;Property;_PixelPerfectUV;Pixel Perfect UV;8;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Create;True;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.StaticSwitch, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;77;2492.977,-348.4961;Inherit;False;Property;_EnableFullDistortion;Enable Full Distortion;476;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Create;True;True;All;9;1;COLOR;0,0,0,0;False;0;COLOR;0,0,0,0;False;2;COLOR;0,0,0,0;False;3;COLOR;0,0,0,0;False;4;COLOR;0,0,0,0;False;5;COLOR;0,0,0,0;False;6;COLOR;0,0,0,0;False;7;COLOR;0,0,0,0;False;8;COLOR;0,0,0,0;False;1;COLOR;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;76;3014.405,-219.2272;Inherit;False;AlphaMultiply;-1;;13210;d24974f7959982d48aab81e9e7692f35;0;2;1;COLOR;0,0,0,0;False;2;FLOAT;0;False;1;FLOAT4;0
+Node;AmplifyShaderEditor.RegisterLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;146;7280.32,-2157.36;Inherit;False;finalUV;-1;True;1;0;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.StaticSwitch, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;75;3434.708,-336.5002;Inherit;False;Property;_EnableDirectionalDistortion;Enable Directional Distortion;464;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Create;True;True;All;9;1;COLOR;0,0,0,0;False;0;COLOR;0,0,0,0;False;2;COLOR;0,0,0,0;False;3;COLOR;0,0,0,0;False;4;COLOR;0,0,0,0;False;5;COLOR;0,0,0,0;False;6;COLOR;0,0,0,0;False;7;COLOR;0,0,0,0;False;8;COLOR;0,0,0,0;False;1;COLOR;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;249;3627.646,-39.2937;Inherit;False;235;shaderPosition;1;0;OBJECT;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;169;3611.012,-138.045;Inherit;False;159;uberNoiseTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;479;3931.587,-267.0083;Inherit;False;157;spriteTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;480;3955.587,-349.0083;Inherit;False;146;finalUV;1;0;OBJECT;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;248;3912.165,-179.9706;Inherit;False;_UberFading;405;;13211;f8f5d1f402d6b694f9c47ef65b4ae91d;0;3;18;FLOAT2;0,0;False;1;COLOR;0,0,0,0;False;17;SAMPLER2D;0;False;1;COLOR;0
+Node;AmplifyShaderEditor.RegisterLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;193;-400.3044,37.52343;Inherit;False;customVertexAlpha;-1;True;1;0;FLOAT;0;False;1;FLOAT;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;478;4200.417,-206.2577;Inherit;False;_UberColorFinal;40;;13226;6ac57aba23ea6404ba71b6806ea93971;0;3;14;FLOAT2;0,0;False;15;SAMPLER2D;;False;3;COLOR;0,0,0,0;False;1;COLOR;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;196;4178.044,-19.14569;Inherit;False;193;customVertexAlpha;1;0;OBJECT;;False;1;FLOAT;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;344;4548.086,-90.46628;Inherit;False;AlphaMultiply;-1;;13237;d24974f7959982d48aab81e9e7692f35;0;2;1;COLOR;0,0,0,0;False;2;FLOAT;0;False;1;FLOAT4;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;476;3958.333,566.3407;Inherit;False;475;fixedUV;1;0;OBJECT;;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;515;4576,-272;Inherit;False;514;UIVertexColor;1;0;OBJECT;;False;1;FLOAT4;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;194;4768,48;Inherit;False;191;originalColor;1;0;OBJECT;;False;1;COLOR;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;516;4768,144;Inherit;False;514;UIVertexColor;1;0;OBJECT;;False;1;FLOAT4;0
+Node;AmplifyShaderEditor.Vector2Node, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;200;3977.696,393.365;Inherit;False;Constant;_ZeroVector;Zero Vector;67;0;Create;True;0;0;0;False;0;False;0,0;0,0;0;3;FLOAT2;0;FLOAT;1;FLOAT;2
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;199;4171.966,521.7499;Inherit;False;_Squish;563;;13238;6d6a73cc3433bad4186f7028cad3d98c;0;2;82;FLOAT2;0,0;False;1;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;353;4889.3,-222.093;Inherit;False;ColorMultiply;-1;;13239;1f51da7edd80c06488c56d28bc096dec;0;2;1;COLOR;0,0,0,0;False;2;COLOR;0,0,0,0;False;1;FLOAT4;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;124;4962.062,258.7927;Inherit;False;123;fullFade;1;0;OBJECT;;False;1;FLOAT;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;511;5034.937,70.88478;Inherit;False;ColorMultiply;-1;;13240;1f51da7edd80c06488c56d28bc096dec;0;2;1;COLOR;0,0,0,0;False;2;COLOR;0,0,0,0;False;1;FLOAT4;0
+Node;AmplifyShaderEditor.StaticSwitch, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;198;4453.426,400.9801;Inherit;False;Property;_EnableSquish;Enable Squish;562;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Create;False;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.StaticSwitch, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;342;5134.784,-128.8904;Inherit;False;Property;_VertexTintFirst;Vertex Tint First;6;0;Create;True;0;0;0;False;0;False;0;0;0;True;;Toggle;2;Key0;Key1;Create;False;True;All;9;1;FLOAT4;0,0,0,0;False;0;FLOAT4;0,0,0,0;False;2;FLOAT4;0,0,0,0;False;3;FLOAT4;0,0,0,0;False;4;FLOAT4;0,0,0,0;False;5;FLOAT4;0,0,0,0;False;6;FLOAT4;0,0,0,0;False;7;FLOAT4;0,0,0,0;False;8;FLOAT4;0,0,0,0;False;1;FLOAT4;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;251;4509.569,562.3449;Inherit;False;237;shaderTime;1;0;OBJECT;;False;1;FLOAT;0
+Node;AmplifyShaderEditor.LerpOp, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;125;5403.405,74.92608;Inherit;False;3;0;FLOAT4;0,0,0,0;False;1;FLOAT4;0,0,0,0;False;2;FLOAT;0;False;1;FLOAT4;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;141;4826.724,532.0556;Inherit;False;123;fullFade;1;0;OBJECT;;False;1;FLOAT;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;424;4759.72,401.6135;Inherit;False;_UberTransformOffset;529;;13241;ee5e9e731457b2342bdb306bdb8d2401;0;2;8;FLOAT;0;False;2;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.StaticSwitch, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;143;5663.995,-69.69315;Inherit;False;Property;_UberFading;Uber Fading;21;0;Create;True;0;0;0;False;0;False;0;0;0;True;;KeywordEnum;4;NONE;Key1;Key2;Key3;Reference;139;True;True;All;9;1;FLOAT4;0,0,0,0;False;0;FLOAT4;0,0,0,0;False;2;FLOAT4;0,0,0,0;False;3;FLOAT4;0,0,0,0;False;4;FLOAT4;0,0,0,0;False;5;FLOAT4;0,0,0,0;False;6;FLOAT4;0,0,0,0;False;7;FLOAT4;0,0,0,0;False;8;FLOAT4;0,0,0,0;False;1;FLOAT4;0
+Node;AmplifyShaderEditor.LerpOp, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;121;5091.355,506.223;Inherit;False;3;0;FLOAT2;0,0;False;1;FLOAT2;0,0;False;2;FLOAT;0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.FunctionNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;340;6010.595,-19.64009;Inherit;False;BakingHandler;12;;13245;f63dfe0dc7c747c43b593d357b168fa0;0;1;7;COLOR;0,0,0,0;False;1;COLOR;0
+Node;AmplifyShaderEditor.StaticSwitch, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;142;5362.269,308.0164;Inherit;False;Property;_UberFading;Uber Fading;21;0;Create;True;0;0;0;False;0;False;0;0;0;True;;KeywordEnum;4;NONE;Key1;Key2;Key3;Reference;139;True;True;All;9;1;FLOAT2;0,0;False;0;FLOAT2;0,0;False;2;FLOAT2;0,0;False;3;FLOAT2;0,0;False;4;FLOAT2;0,0;False;5;FLOAT2;0,0;False;6;FLOAT2;0,0;False;7;FLOAT2;0,0;False;8;FLOAT2;0,0;False;1;FLOAT2;0
+Node;AmplifyShaderEditor.GetLocalVarNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;187;489.4036,-2756.916;Inherit;False;157;spriteTexture;1;0;OBJECT;;False;1;SAMPLER2D;0
+Node;AmplifyShaderEditor.TemplateMultiPassMasterNode, AmplifyShaderEditor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null;489;6391.947,126.1744;Float;False;True;-1;2;SpriteShadersUltimate.SSUShaderGUI;0;3;Sprite Shaders Ultimate/GUI SSU;5056123faa0c79b47ab6ad7e8bf059a4;True;Default;0;0;Default;2;True;True;3;1;False;;10;False;;3;1;False;;10;False;;False;False;False;False;False;False;False;False;False;False;False;False;True;2;False;;True;True;True;True;True;True;0;True;_ColorMask;False;False;False;False;False;False;True;True;True;0;True;_Stencil;255;True;_StencilReadMask;255;True;_StencilWriteMask;0;True;_StencilComp;0;True;_StencilOp;0;False;;0;False;;0;False;;0;False;;0;False;;0;False;;False;True;2;False;;True;0;True;unity_GUIZTestMode;False;True;5;Queue=Transparent=Queue=0;IgnoreProjector=True;RenderType=Transparent=RenderType;PreviewType=Plane;CanUseSpriteAtlas=True;False;False;0;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;False;True;3;False;0;;0;0;Standard;0;0;1;True;False;;False;0
 WireConnection;483;1;363;0
 WireConnection;483;12;411;0
 WireConnection;482;1;483;0
 WireConnection;482;12;411;0
 WireConnection;460;0;482;0
-WireConnection;438;0;157;0
 WireConnection;469;1;460;0
 WireConnection;469;2;411;0
-WireConnection;432;0;438;0
-WireConnection;434;0;435;0
-WireConnection;434;1;432;0
 WireConnection;374;0;373;1
 WireConnection;374;1;373;2
-WireConnection;449;1;460;0
-WireConnection;449;0;469;0
 WireConnection;375;0;373;3
 WireConnection;375;1;373;4
+WireConnection;105;0;30;0
+WireConnection;449;1;460;0
+WireConnection;449;0;469;0
 WireConnection;377;0;375;0
-WireConnection;433;0;434;0
-WireConnection;450;0;449;0
 WireConnection;376;0;374;0
+WireConnection;157;0;105;0
+WireConnection;450;0;449;0
 WireConnection;370;13;450;0
 WireConnection;370;5;376;0
 WireConnection;370;6;377;0
-WireConnection;436;0;433;0
-WireConnection;436;1;432;0
+WireConnection;438;0;157;0
 WireConnection;366;1;450;0
 WireConnection;366;0;370;0
-WireConnection;237;0;341;0
-WireConnection;437;1;435;0
-WireConnection;437;0;436;0
 WireConnection;99;0;101;0
+WireConnection;432;0;438;0
 WireConnection;475;0;366;0
-WireConnection;439;61;437;0
-WireConnection;439;3;441;0
+WireConnection;159;0;99;0
+WireConnection;434;0;435;0
+WireConnection;434;1;432;0
 WireConnection;365;9;477;0
 WireConnection;365;3;475;0
-WireConnection;159;0;99;0
-WireConnection;235;0;439;0
+WireConnection;513;3;509;0
+WireConnection;433;0;434;0
 WireConnection;84;0;365;0
 WireConnection;79;195;253;0
 WireConnection;79;160;84;0
 WireConnection;79;194;184;0
+WireConnection;471;1;147;0
+WireConnection;471;2;189;0
+WireConnection;514;0;513;0
+WireConnection;436;0;433;0
+WireConnection;436;1;432;0
 WireConnection;83;1;84;0
 WireConnection;83;0;79;174
 WireConnection;81;182;254;0
 WireConnection;81;160;83;0
 WireConnection;81;181;188;0
-WireConnection;82;1;83;0
-WireConnection;82;0;81;174
 WireConnection;102;19;244;0
 WireConnection;102;18;243;0
 WireConnection;102;16;160;0
-WireConnection;38;0;82;0
+WireConnection;494;1;471;0
+WireConnection;356;1;494;0
+WireConnection;356;2;514;0
+WireConnection;437;1;435;0
+WireConnection;437;0;436;0
+WireConnection;82;1;83;0
+WireConnection;82;0;81;174
 WireConnection;182;0;53;0
 WireConnection;152;0;102;15
 WireConnection;154;0;102;0
-WireConnection;507;77;255;0
-WireConnection;507;55;182;0
-WireConnection;507;76;173;0
-WireConnection;507;37;38;0
-WireConnection;507;39;174;0
-WireConnection;507;81;499;0
-WireConnection;507;79;500;2
 WireConnection;292;1;122;0
 WireConnection;292;2;204;0
-WireConnection;59;1;38;0
-WireConnection;59;0;507;0
 WireConnection;223;21;261;0
 WireConnection;223;1;122;0
 WireConnection;223;16;219;0
@@ -3643,19 +3671,44 @@ WireConnection;231;25;208;0
 WireConnection;231;23;229;0
 WireConnection;231;21;210;0
 WireConnection;231;26;230;0
-WireConnection;103;23;256;0
-WireConnection;103;13;155;0
-WireConnection;103;22;175;0
-WireConnection;103;3;153;0
-WireConnection;103;1;59;0
+WireConnection;354;1;494;0
+WireConnection;354;0;356;0
+WireConnection;439;61;437;0
+WireConnection;439;3;441;0
+WireConnection;38;0;82;0
+WireConnection;507;77;255;0
+WireConnection;507;55;182;0
+WireConnection;507;76;173;0
+WireConnection;507;37;38;0
+WireConnection;507;39;174;0
+WireConnection;507;81;499;0
+WireConnection;507;79;500;2
 WireConnection;139;1;122;0
 WireConnection;139;0;122;0
 WireConnection;139;2;292;0
 WireConnection;139;3;223;0
 WireConnection;139;4;231;0
+WireConnection;191;0;354;0
+WireConnection;237;0;341;0
+WireConnection;235;0;439;0
+WireConnection;59;1;38;0
+WireConnection;59;0;507;0
+WireConnection;103;23;256;0
+WireConnection;103;13;155;0
+WireConnection;103;22;175;0
+WireConnection;103;3;153;0
+WireConnection;103;1;59;0
+WireConnection;123;0;139;0
+WireConnection;343;1;191;0
+WireConnection;343;6;179;0
+WireConnection;343;7;149;0
 WireConnection;62;1;59;0
 WireConnection;62;0;103;0
-WireConnection;123;0;139;0
+WireConnection;486;0;145;0
+WireConnection;239;10;240;0
+WireConnection;239;8;180;0
+WireConnection;239;7;148;0
+WireConnection;239;1;343;0
 WireConnection;484;25;259;0
 WireConnection;484;26;258;0
 WireConnection;484;1;62;0
@@ -3664,49 +3717,10 @@ WireConnection;484;3;177;0
 WireConnection;130;0;131;0
 WireConnection;130;1;484;0
 WireConnection;130;2;129;0
-WireConnection;145;1;484;0
-WireConnection;145;0;130;0
-WireConnection;145;2;130;0
-WireConnection;145;3;130;0
-WireConnection;145;4;130;0
-WireConnection;486;0;145;0
 WireConnection;487;0;486;0
-WireConnection;488;0;487;0
-WireConnection;485;1;145;0
-WireConnection;485;0;488;0
 WireConnection;378;13;485;0
 WireConnection;378;2;380;0
 WireConnection;378;3;381;0
-WireConnection;382;0;378;0
-WireConnection;382;1;380;0
-WireConnection;383;0;382;0
-WireConnection;383;1;381;0
-WireConnection;371;1;485;0
-WireConnection;371;0;383;0
-WireConnection;470;21;463;0
-WireConnection;470;17;452;0
-WireConnection;470;1;371;0
-WireConnection;470;2;442;0
-WireConnection;427;1;371;0
-WireConnection;427;0;470;0
-WireConnection;146;0;427;0
-WireConnection;471;1;147;0
-WireConnection;471;2;189;0
-WireConnection;513;3;509;0
-WireConnection;494;1;471;0
-WireConnection;514;0;513;0
-WireConnection;356;1;494;0
-WireConnection;356;2;514;0
-WireConnection;354;1;494;0
-WireConnection;354;0;356;0
-WireConnection;191;0;354;0
-WireConnection;343;1;191;0
-WireConnection;343;6;179;0
-WireConnection;343;7;149;0
-WireConnection;239;10;240;0
-WireConnection;239;8;180;0
-WireConnection;239;7;148;0
-WireConnection;239;1;343;0
 WireConnection;361;39;240;0
 WireConnection;361;40;242;0
 WireConnection;361;1;148;0
@@ -3718,6 +3732,14 @@ WireConnection;508;40;183;0
 WireConnection;508;1;361;0
 WireConnection;508;43;502;2
 WireConnection;508;44;501;0
+WireConnection;145;1;484;0
+WireConnection;145;0;130;0
+WireConnection;145;2;130;0
+WireConnection;145;3;130;0
+WireConnection;145;4;130;0
+WireConnection;488;0;487;0
+WireConnection;382;0;378;0
+WireConnection;382;1;380;0
 WireConnection;56;1;361;0
 WireConnection;56;0;508;0
 WireConnection;104;34;244;0
@@ -3725,20 +3747,33 @@ WireConnection;104;31;161;0
 WireConnection;104;33;163;0
 WireConnection;104;29;162;0
 WireConnection;104;1;56;0
+WireConnection;164;0;79;0
+WireConnection;485;1;145;0
+WireConnection;485;0;488;0
+WireConnection;383;0;382;0
+WireConnection;383;1;381;0
 WireConnection;57;1;56;0
 WireConnection;57;0;104;0
-WireConnection;164;0;79;0
+WireConnection;167;0;81;0
+WireConnection;371;1;485;0
+WireConnection;371;0;383;0
+WireConnection;470;21;463;0
+WireConnection;470;17;452;0
+WireConnection;470;1;371;0
+WireConnection;470;2;442;0
 WireConnection;473;40;247;0
 WireConnection;473;41;246;0
 WireConnection;473;3;57;0
 WireConnection;473;37;171;0
-WireConnection;167;0;81;0
 WireConnection;78;1;473;0
 WireConnection;78;2;166;0
+WireConnection;427;1;371;0
+WireConnection;427;0;470;0
 WireConnection;77;1;473;0
 WireConnection;77;0;78;0
 WireConnection;76;1;77;0
 WireConnection;76;2;168;0
+WireConnection;146;0;427;0
 WireConnection;75;1;77;0
 WireConnection;75;0;76;0
 WireConnection;248;18;249;0
@@ -3754,12 +3789,12 @@ WireConnection;199;82;200;0
 WireConnection;199;1;476;0
 WireConnection;353;1;344;0
 WireConnection;353;2;515;0
+WireConnection;511;1;194;0
+WireConnection;511;2;516;0
 WireConnection;198;1;200;0
 WireConnection;198;0;199;0
 WireConnection;342;1;353;0
 WireConnection;342;0;344;0
-WireConnection;511;1;194;0
-WireConnection;511;2;516;0
 WireConnection;125;0;511;0
 WireConnection;125;1;342;0
 WireConnection;125;2;124;0
@@ -3781,4 +3816,4 @@ WireConnection;142;4;121;0
 WireConnection;489;0;340;0
 WireConnection;489;1;142;0
 ASEEND*/
-//CHKSM=60A092F9518D41FAAE9D7ED6EAE5DEE12DACD2A4
+//CHKSM=63D3A94177976A01DBD4C633273F1070E673EC76

@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 8a3e8e1270d3f40688b73ded8c1e3087
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  preprocessorOverride: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 263644
+  packageName: vFolders 2.0
+  packageVersion: 2.0.11
+  assetPath: Assets/Plugins/vFolders/VFoldersOutline.shader
+  uploadId: 694822

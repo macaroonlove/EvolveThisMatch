@@ -5,3 +5,10 @@ AssemblyDefinitionImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 245000
+  packageName: vInspector
+  packageVersion: 1.2.32
+  assetPath: Assets/Plugins/vInspector/VInspector.asmdef
+  uploadId: 669916

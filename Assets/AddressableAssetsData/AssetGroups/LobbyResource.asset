@@ -165,6 +165,11 @@ MonoBehaviour:
     m_SerializedLabels:
     - LobbyResource
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8d6bae82df8401a438c4b50bdd8f1e43
+    m_Address: "GachaBackground_\uD53D\uC5C5\uC778\uBB3C\uC18C\uD658"
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8eb803bbb7f34cb41b2eb5ff9831a34b
     m_Address: BoundMuscleStrandIcon
     m_ReadOnly: 0
